@@ -6,13 +6,17 @@ EcoCollect is an environmental services and circular economy project. It covers 
 
 - [Integrated development specification](docs/EcoCollect_Integrated_Development_Specification.md)
 - [Baghdad integration and development plan](docs/EcoCollect_Integrated_Development_Plan.md)
+- [Consolidation plan for the four projects](docs/EcoCollect_Consolidation_Plan.md)
+- [Run the Baghdad public evidence dossier](docs/Baghdad_Reference_Run.md)
 
 The specification records the earlier Samawah reference case. The development plan governs the Baghdad implementation sequence.
 
-## Companion projects
+## How the projects work together
 
-- Cylinder Seal provides civic-work models, investment screening and benefit auditing. [Repository](https://github.com/modernecotech/cylinder_seal)
-- OpenSourceRail provides Baghdad planning data, GIS exchange and engineering delivery methods. [Repository](https://github.com/modernecotech/OpenSourceRail)
-- OpenSourceDataCentre provides deployment, commissioning and recovery methods. [Repository](https://github.com/modernecotech/OpenSourceDataCentre)
+EcoCollect is the proposed field service layer. It connects municipal needs to funded work, verifies what was delivered and records where collected materials went.
 
-The first milestone is one auditable Baghdad service case that links a funded task, verified work, material handoff, reconciled settlement and deployment evidence.
+- **Cylinder Seal** provides civic-work, investment and benefit-audit models for assessing service evidence and reconciling what was funded, paid and achieved. [Cylinder Seal](https://github.com/modernecotech/cylinder_seal)
+- **OpenSourceRail** provides Baghdad planning data and methods for comparing access, lifecycle costs and local supplier options. [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail)
+- **OpenSourceDataCentre** provides hosting, deployment and recovery methods for operating the services and protecting their records. [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre)
+
+The runnable Baghdad baseline links published municipal records to mapped geography, a civic-work intake review and a verified local backup restore. A full service case depends on authorised funding, work, receiving and payment records. [Run and verification instructions](docs/Baghdad_Reference_Run.md)
