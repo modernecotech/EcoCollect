@@ -75,6 +75,10 @@ The windows below start when the responsible people take up the work. Field mile
 
 Keep wider product work accountable to an actual user. A retailer needs a costed sample day before adopting refill or wash services. Water treatment needs a bounded operator brief and water accounting needs an authority-led study. A hosting customer needs onboarding, support, price basis, export and exit terms. Independent-site recovery and restricted tenant isolation need separate commissioning evidence. Cylinder Seal's wider application needs database and dashboard checks and an explanation of which economic options depend on institutional changes. Choose the next experiment when a participant can use its result.
 
+### Release evidence from December 2026
+
+The [publication exercise](https://github.com/modernecotech/OpenSourceDataCentre/tree/510d03eb4950bc3db7e261e751bcbb8b6e29dd5e/docs/commissioning/evidence/baghdad-publication) promoted the reviewed Rail exporter update and returned to the previous snapshot. Both public images and databases came from successful CI runs. EcoCollect replay and OSDC recovery use the same [versioned receipt validator](https://github.com/modernecotech/platform-automation/tree/v1.0.0). The first field decision remains with the procurement custodian and service owner. Their authority and linked work records are needed for verified delivery, custody and settlement. [Public case and outstanding records](Baghdad_Collection_Case.md)
+
 ## Front README structure and publishing order
 
 Each README keeps its own introduction and adds a visible **How the projects work together** section. The section explains who does what, how the project connects to the other three and what the first Baghdad case is intended to show. It links to relevant work already present in that repo.
@@ -92,7 +96,14 @@ Use `main` as the delivery branch in all four repositories. Fetch it before inte
 
 ## Release checks
 
-These jobs run on every pull request. Use their GitHub check names when configuring required status checks.
+Each repository runs these checks on pull requests and branches matching `verify-main/**`. With one maintainer, the release rule requires the GitHub Actions checks and allows zero external approvals. For direct delivery, push the intended commit to a fresh verification branch, wait for all required checks on that SHA, then fast-forward `main` to the same commit. A new commit needs its own checks.
+
+```bash
+git push origin HEAD:refs/heads/verify-main/my-change
+# After the required GitHub checks pass for this exact HEAD:
+git push origin HEAD:main
+```
+
 
 | Project | GitHub checks | Responsible role and scope |
 | --- | --- | --- |

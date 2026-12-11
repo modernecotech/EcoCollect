@@ -4,3 +4,4 @@ jsonschema-specifications==2025.9.1
 referencing==0.37.0
 rfc3986-validator==0.1.1
 rpds-py==2026.6.3
+modernecotech-execution-receipts @ git+https://github.com/modernecotech/platform-automation.git@dab8c069b41c034ea628e950c220dcc6caef7e98
