@@ -25,12 +25,12 @@ The [Baghdad v1 schemas](../contracts/baghdad-v1.schema.json) describe the curre
 
 ## Test a companion upgrade
 
-Run the accepted replay first. Then supply a full companion commit to the candidate replay. This example tests the OpenSourceRail exporter at the commit reviewed for Rail CI while retaining the accepted geography source.
+Run the accepted replay first. Then supply a full companion commit to the candidate replay. The current baseline includes the Rail exporter tested in the [recorded upgrade run](https://github.com/modernecotech/EcoCollect/actions/runs/48803375175). This example tests a newer OSDC companion while retaining the accepted geography source.
 
 ```bash
 python3 tools/baghdad-dossier.py replay build/accepted
-python3 tools/baghdad-dossier.py replay build/rail-upgrade --accepted build/accepted \
-  --candidate OpenSourceRail 948411c8b00ee8b9bdc42314d97269c1bd654386
+python3 tools/baghdad-dossier.py replay build/osdc-upgrade --accepted build/accepted \
+  --candidate OpenSourceDataCentre 14e6ebeb0ae802b5c5b542391b99142156f3c3e4
 ```
 
 The candidate must preserve the case inputs, evidence classes, civic-work review and controls, and verified restore. A new Rail data commit requires an explicit `--geography-source-revision`. Its release must retain the expected layer kinds and observed or proposed labels. Review changed geography and provenance before updating the accepted manifest. Candidate results have their own digest and receipt. The same checks are available by running EcoCollect CI manually with an exact companion commit from the reviewed repository. [EcoCollect CI](https://github.com/modernecotech/EcoCollect/actions/workflows/ci.yml)
@@ -99,3 +99,5 @@ The schema checks validate the packet and receipt shapes and reject unsupported 
 Read the [resident case](Baghdad_Collection_Case.md) in the repository or open `/baghdad` on the running public service. The loader checks the accepted dossier before publishing it. The page also checks its reviewed bundle identifier against PostgreSQL on each request. When promoting a new dossier, review the case text and update both its displayed digest and its leading bundle marker. A mismatch returns HTTP 503.
 
 The **Baghdad API and recovery** job uses the accepted artifact from the same workflow run, the application's Dockerfile and a pinned OSDC deployment checkout. It compares the public JSON with the dossier, checks database permissions and verifies identical API and resident-page responses after restoration. The OSDC workflow runs the same rehearsal against its pinned EcoCollect release. [Deployment and test procedure](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/backup-restore-test.md#regular-integration-check)
+
+Both service jobs validate replay and recovery receipts against the same v1 contract and retain a portable release package. Stage the previous and proposed packages to rehearse changing the public endpoint and returning it to the previous snapshot. [Publication and rollback procedure](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/backup-restore-test.md#publish-a-baghdad-snapshot-and-return-to-the-previous-release)

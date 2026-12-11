@@ -1,4 +1,4 @@
-<!-- bundle-sha256: 691fecf4fbb0ea88dcc51ea8b86638e2704358e9ffa0f82fe9c12010b611a0d4 -->
+<!-- bundle-sha256: 764646d31ab9d23268333e12f1a42442003fcce1f78ef32df1d778f06afa209c -->
 
 # Has collection in Karrada been documented?
 
@@ -27,4 +27,4 @@ For a **missed collection or payment dispute**, the case has no confirmed local 
 
 ## Which evidence does this page describe?
 
-The accepted public bundle has SHA-256 `691fecf4fbb0ea88dcc51ea8b86638e2704358e9ffa0f82fe9c12010b611a0d4`. Its civic-work review records `awaiting_partner_records` and settlement `not_evidenced`. A reviewer can check the file integrity and replay the case from its [accepted reference](https://github.com/modernecotech/EcoCollect/blob/fad9cf43488b04e1f7e0ec784ff9ee9bd59a4ed6/data/baghdad/reference-run.json).
+The accepted public bundle has SHA-256 `764646d31ab9d23268333e12f1a42442003fcce1f78ef32df1d778f06afa209c`. Its civic-work review records `awaiting_partner_records` and settlement `not_evidenced`. A reviewer can check the file integrity and replay the case from its [accepted reference](https://github.com/modernecotech/EcoCollect/blob/25b0dd5afe8c9439d390d1615aa56407e3f5708f/data/baghdad/reference-run.json).
