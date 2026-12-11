@@ -12,18 +12,13 @@ import subprocess
 import tempfile
 import zipfile
 
+from civic_work import RECORDS, review_intake
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "data/baghdad/municipal-services-2025.json"
+PUBLIC_LEADS = ROOT / "data/baghdad/public-case-leads.json"
 REPOS = ("cylinder_seal", "OpenSourceRail", "OpenSourceDataCentre")
-RECORDS = (
-    "local_authority",
-    "funded_commitment",
-    "assignment",
-    "independent_verification",
-    "receiving_receipt",
-    "provider_confirmation",
-)
 PATH_COMPONENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
 
@@ -63,6 +58,29 @@ def check_baseline(baseline):
         tonnes = Decimal(area["annual_collected_tonnes"])
         if not tonnes.is_finite() or tonnes < 0:
             raise ValueError(f"invalid collected tonnage for {area['id']}")
+
+
+def check_public_leads(registry, baseline):
+    areas = {area["id"] for area in baseline["reporting_areas"]}
+    if (
+        registry["schema"] != "ecocollect.public-case-leads.v1"
+        or registry["data_class"] != "public"
+        or registry["baseline_case_id"] != baseline["case_id"]
+        or not registry["leads"]
+    ):
+        raise ValueError("expected a public leads register for this baseline")
+    ids = set()
+    for lead in registry["leads"]:
+        if (
+            not PATH_COMPONENT.fullmatch(lead["id"])
+            or lead["id"] in ids
+            or lead["reporting_area_id"] not in areas
+            or lead["status"] != "requires_custodian_confirmation"
+            or not lead["sources"]
+            or any(not source["url"].startswith("https://") for source in lead["sources"])
+        ):
+            raise ValueError("invalid or duplicate public lead")
+        ids.add(lead["id"])
 
 
 def member(root, name):
@@ -122,6 +140,9 @@ def verify(output):
     geo = read_json(output / "geo/geo-release.json")
     expected = ["municipal-baseline.json", "civic-work-intake.json", "civic-work-review.json"]
     expected.extend(geo_files(output, geo))
+    if PUBLIC_LEADS.name in names:
+        check_public_leads(read_json(output / PUBLIC_LEADS.name), baseline)
+        expected.append(PUBLIC_LEADS.name)
     if names != sorted(expected):
         raise ValueError("bundle inventory differs from the case contract")
     review = read_json(output / "civic-work-review.json")
@@ -178,6 +199,16 @@ def write_report(output, baseline, geo, review, deployment, revisions):
         "The two rows are separate published reporting areas. They describe aggregate collection coverage and recorded tonnage.",
         "",
         " · ".join(f"[{source['title']}]({source['url']})" for source in baseline["sources"].values()),
+    ])
+    if (output / PUBLIC_LEADS.name).is_file():
+        report.extend(["", "## Public leads for follow-up", ""])
+        for lead in read_json(output / PUBLIC_LEADS.name)["leads"]:
+            report.append(f"**{lead['title']}** requires custodian confirmation. {lead['open_question']}")
+            report.append("")
+            for source in lead["sources"]:
+                report.append(f"- {source['date']}. {source['observation']} [{source['title']}]({source['url']})")
+        report.extend(["", "The leads stay separate from the operational evidence review."])
+    report.extend([
         "",
         "## Geography, civic work and recovery",
         "",
@@ -208,6 +239,8 @@ def build(workspace, output):
         shutil.copyfile(BASELINE, baseline_file)
         baseline = read_json(baseline_file)
         check_baseline(baseline)
+        shutil.copyfile(PUBLIC_LEADS, stage / PUBLIC_LEADS.name)
+        check_public_leads(read_json(stage / PUBLIC_LEADS.name), baseline)
         intake_file = stage / "civic-work-intake.json"
         write_json(intake_file, {
             "schema": "civic-work.evidence.v1",
@@ -216,12 +249,8 @@ def build(workspace, output):
             "records": dict.fromkeys(RECORDS),
         })
         run(workspace / "OpenSourceRail", "./osr", "gis", "release-baghdad", "--output", str(stage / "geo"))
-        review = run(
-            workspace / "cylinder_seal", "cargo", "run", "--quiet", "--locked", "-p", "cs-civic-work",
-            "--bin", "ecocollect-review", "--", str(intake_file),
-        )
-        write_json(stage / "civic-work-review.json", json.loads(review))
-        files = ["municipal-baseline.json", "civic-work-intake.json", "civic-work-review.json"]
+        write_json(stage / "civic-work-review.json", review_intake(workspace, intake_file))
+        files = ["municipal-baseline.json", PUBLIC_LEADS.name, "civic-work-intake.json", "civic-work-review.json"]
         files.extend(geo_files(stage, read_json(stage / "geo/geo-release.json")))
         write_json(stage / "bundle.json", {
             "schema": "ecocollect.bundle.v1",

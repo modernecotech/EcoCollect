@@ -20,3 +20,5 @@ EcoCollect is the proposed field service layer. It connects municipal needs to f
 - **OpenSourceDataCentre** provides hosting, deployment and recovery methods for operating the services and protecting their records. [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre)
 
 The runnable Baghdad baseline links published municipal records to mapped geography, a civic-work intake review and a verified local backup restore. A full service case depends on authorised funding, work, receiving and payment records. [Run and verification instructions](docs/Baghdad_Reference_Run.md)
+
+The Karrada collection lead now has a source register, and an offline reviewer checks the links in an authorised field packet. The reviewer produces a restricted receipt for document review and reconciliation. [Field intake](docs/Baghdad_Reference_Run.md#review-a-restricted-field-packet)

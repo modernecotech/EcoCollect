@@ -27,6 +27,8 @@ The data is transcribed from the Iraq Commission of Statistics and Geographic In
 
 The coverage figures describe published reporting areas. Use a locally reviewed boundary and verified schedules before drawing conclusions about any district or collection route. Confirm access restrictions, availability and authorised receiving points with the responsible operator. The rail layer describes a proposal. Its source geometry stays available for planning comparisons.
 
+The [public leads register](../data/baghdad/public-case-leads.json) records the Karrada collection lead. A May 2025 report described a signed contract, while a July report described signing as forthcoming. The dossier keeps the lead open for confirmation by the procurement custodian. The reported contract provides a place to ask for records and leaves the authority, funding, custody and settlement slots open. [May report](https://www.kalimaiq.org/news/details/39184) · [July report](https://www.azzaman-iraq.com/vrsfls/cntnt/file/66857.pdf#page=3)
+
 ## Evidence handoff for the first field case
 
 | Required record | Custodian or reviewer | Minimum information to obtain under authorised access |
@@ -39,3 +41,24 @@ The coverage figures describe published reporting areas. Use a locally reviewed 
 | Provider confirmation | Payment provider and finance reconciler | Linked transaction and funding references, amount, currency, effective time and reconciled outcome or reversal. |
 
 Keep originals with their custodians. Review the access and publication scope before bringing opaque references into the integration. `civic-work-review.json` shows which inputs are missing. A supplied reference enters document review. Settlement moves through an authorised reconciliation process using provider records. The public backup path handles approved aggregate records and planning artifacts.
+
+## Review a restricted field packet
+
+The field reviewer accepts a JSON object with `schema` set to `ecocollect.field-case.v1`, `data_class` set to `restricted`, a steward-assigned `case_id`, `reporting_area_id`, the SHA-256 of `data/baghdad/municipal-services-2025.json` and a `records` object. Choose one of the reporting area IDs in the baseline. Put `null` in each of the six named slots whose source record is pending. For a supplied record, include its opaque `id`, `custodian_id`, `source_sha256` and a `links` object. The source digest identifies the original held by the custodian. An authorised reviewer compares that digest with the original during document review.
+
+| Record slot | Required linked record IDs |
+| --- | --- |
+| `local_authority` | Empty `links` object |
+| `funded_commitment` | `local_authority` |
+| `assignment` | `local_authority`, `funded_commitment` |
+| `independent_verification` | `assignment` |
+| `receiving_receipt` | `assignment` |
+| `provider_confirmation` | `funded_commitment`, `assignment`, `independent_verification` |
+
+Run the public baseline once to prepare the pinned Cargo dependencies. Use existing restricted storage outside the project checkouts and choose a fresh output file.
+
+```bash
+python3 tools/field-case.py /secure/path/field-case.json --output /secure/path/field-review.json
+```
+
+The reviewer checks present links, rejects reused or conflicting record IDs and checks that the assignment and verifier declare separate custodians. It runs Cylinder Seal offline and writes a restricted receipt with owner-only permissions. Pending source records stay pending. A complete packet goes to document review, and a provider reference goes to reconciliation. The receipt contains case and status metadata and digests. The public bundle builder has its own fixed public input list.

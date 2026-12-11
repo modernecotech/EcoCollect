@@ -1,0 +1,28 @@
+{
+  "schema": "ecocollect.public-case-leads.v1",
+  "data_class": "public",
+  "baseline_case_id": "baghdad-municipal-services-2025",
+  "leads": [
+    {
+      "id": "karrada-solid-waste-2025",
+      "title": "Karrada municipal solid-waste collection",
+      "reporting_area_id": "baghdad-mayoralty",
+      "status": "requires_custodian_confirmation",
+      "sources": [
+        {
+          "title": "Kalima report on the Karrada announcement",
+          "date": "2025-05-04",
+          "url": "https://www.kalimaiq.org/news/details/39184",
+          "observation": "Reports the mayor's announcement of a signed solid-waste collection contract for the Karrada municipal area."
+        },
+        {
+          "title": "Azzaman reporting on the Karrada contract",
+          "date": "2025-07-27",
+          "url": "https://www.azzaman-iraq.com/vrsfls/cntnt/file/66857.pdf#page=3",
+          "observation": "Describes signing a Karrada solid-waste collection contract as forthcoming."
+        }
+      ],
+      "open_question": "Obtain the authoritative contract or procurement register entry and determine whether the two reports concern the same agreement. Confirm its dates, scope and current operating status with the custodian."
+    }
+  ]
+}

@@ -39,6 +39,9 @@ class BaghdadDossierTests(unittest.TestCase):
         review = json.loads((self.reference / "civic-work-review.json").read_text())
         self.assertEqual(review["status"], "awaiting_partner_records")
         self.assertEqual(review["settlement_status"], "not_evidenced")
+        self.assertIn("local_authority", review["missing_records"])
+        leads = json.loads((self.reference / "public-case-leads.json").read_text())["leads"]
+        self.assertIn("karrada-solid-waste-2025", {lead["id"] for lead in leads})
 
     def test_modified_source_is_rejected(self):
         target = self.root / "changed-source"

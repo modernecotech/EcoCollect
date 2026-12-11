@@ -14,11 +14,12 @@
     "civic-work.evidence.v1",
     "civic-work.review.v1",
     "ecocollect.bundle.v1",
-    "deployment.evidence.v1"
+    "deployment.evidence.v1",
+    "ecocollect.public-case-leads.v1"
   ],
-  "bundle_sha256": "cb15f32c729ec6aee8f94501e455476884a25579b3c03a79569ab3db2dc0628d",
-  "backup_sha256": "33132b9b11ed5eaa8b9279fd61f82763007006985f4ba010e3928beb5bf2e8a8",
-  "restore_verified_files": 8,
+  "bundle_sha256": "29e505d7715783b905b353cc6692ccbc840cbbdeef41c1043c4aab43d1d727bd",
+  "backup_sha256": "6b6e45467e24e019b470cb47cafed6f23aaa6c75f4af12cb04b9a9c2fbc18e85",
+  "restore_verified_files": 9,
   "civic_work_status": "awaiting_partner_records",
   "settlement_status": "not_evidenced"
 }
