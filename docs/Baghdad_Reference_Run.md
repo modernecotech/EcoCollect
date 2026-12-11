@@ -52,7 +52,7 @@ In May 2025, Kalima reported a signed Karrada collection contract. In early July
 
 The EcoCollect container loads the accepted public dossier into PostgreSQL and serves it at `GET /api/v1/baghdad/evidence`. The `/healthz` route checks that the service can read the expected evidence snapshot. The response retains the civic-work and settlement status from the accepted dossier.
 
-OpenSourceDataCentre provides the deployment and recovery rehearsal on a local Docker host. The API uses a read-only database identity and the rehearsal restores the service into a second isolated environment. [Deployment and recovery procedure](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/backup-restore-test.md#baghdad-public-api-recovery)
+OpenSourceDataCentre provides the deployment and recovery rehearsal. The API uses a read-only database identity. The accepted snapshot recovered onto a fresh Debian guest with its own Docker Engine and returned the same response. [Deployment and recovery procedure](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/backup-restore-test.md#baghdad-public-api-recovery) · [Clean-host recovery evidence](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/evidence/baghdad-clean-host-recovery.json)
 
 ## Evidence handoff for the first field case
 
