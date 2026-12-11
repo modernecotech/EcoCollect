@@ -2,6 +2,8 @@
 
 EcoCollect is an environmental services and circular economy project. It covers work scheduling, materials custody, service verification and environmental monitoring. Baghdad is the reference city for development, using published municipal data and authorised operational records.
 
+[Read the Karrada collection case](docs/Baghdad_Collection_Case.md) to see what a resident can establish about funding, collection, custody and payment. [Find your task in the four-project roadmap](docs/EcoCollect_Consolidation_Plan.md#from-the-public-case-to-an-operating-service) to use a service, supply work, compare investments or operate the software.
+
 ## Project documents
 
 - [Integrated development specification](docs/EcoCollect_Integrated_Development_Specification.md)

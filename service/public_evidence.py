@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import markdown
 import psycopg
 from psycopg.types.json import Jsonb
 
@@ -69,7 +70,7 @@ def load(dossier):
 
 class EvidenceHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path not in ("/healthz", "/api/v1/baghdad/evidence"):
+        if self.path not in ("/healthz", "/api/v1/baghdad/evidence", "/baghdad"):
             self.respond(HTTPStatus.NOT_FOUND, {"status": "not_found"})
             return
         try:
@@ -83,14 +84,34 @@ class EvidenceHandler(BaseHTTPRequestHandler):
             self.respond(HTTPStatus.SERVICE_UNAVAILABLE, {"status": "unavailable"})
             return
         bundle_sha256, payload = row
+        if self.path == "/baghdad":
+            case = (ROOT / "docs/Baghdad_Collection_Case.md").read_text(encoding="utf-8")
+            if case.splitlines()[0] != f"<!-- bundle-sha256: {bundle_sha256} -->":
+                self.respond(HTTPStatus.SERVICE_UNAVAILABLE, {"status": "case_page_awaiting_review"})
+                return
+            article = markdown.markdown(case, extensions=["tables"])
+            page = (
+                '<!doctype html><html lang="en"><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<title>Karrada collection case | EcoCollect</title>'
+                '<style>body{max-width:54rem;margin:auto;padding:1.2rem;font:1rem/1.6 system-ui}'
+                'table{border-collapse:collapse}td,th{padding:.55rem;text-align:left;vertical-align:top;'
+                'border-bottom:1px solid #aaa}code{overflow-wrap:anywhere}</style>'
+                f'<main>{article}<p><a href="/api/v1/baghdad/evidence">View the public data</a></p></main></html>'
+            )
+            self.send_body(HTTPStatus.OK, "text/html; charset=utf-8", page.encode("utf-8"))
+            return
         if self.path == "/healthz":
             payload = {"status": "ready", "bundle_sha256": bundle_sha256}
         self.respond(HTTPStatus.OK, payload)
 
     def respond(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        self.send_body(status, "application/json", body)
+
+    def send_body(self, status, content_type, body):
         self.send_response(status)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)

@@ -93,3 +93,9 @@ python3 tools/check-contracts.py --kind field-review /secure/path/field-review.j
 The reviewer checks present links, rejects reused or conflicting record IDs and checks that the assignment and verifier declare separate custodians. It runs Cylinder Seal offline and writes a restricted receipt with owner-only permissions. Pending source records stay pending. A complete packet goes to document review, and a provider reference goes to reconciliation. The receipt contains case and status metadata and digests. The public bundle builder has its own fixed public input list.
 
 The schema checks validate the packet and receipt shapes and reject unsupported versions. Correction and reversal events belong to the authorised reconciliation process and require their own contract before they can enter this exchange.
+
+## Read or operate the case page
+
+Read the [resident case](Baghdad_Collection_Case.md) in the repository or open `/baghdad` on the running public service. The loader checks the accepted dossier before publishing it. The page also checks its reviewed bundle identifier against PostgreSQL on each request. When promoting a new dossier, review the case text and update both its displayed digest and its leading bundle marker. A mismatch returns HTTP 503.
+
+The **Baghdad API and recovery** job uses the accepted artifact from the same workflow run, the application's Dockerfile and a pinned OSDC deployment checkout. It compares the public JSON with the dossier, checks database permissions and verifies identical API and resident-page responses after restoration. The OSDC workflow runs the same rehearsal against its pinned EcoCollect release. [Deployment and test procedure](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/backup-restore-test.md#regular-integration-check)

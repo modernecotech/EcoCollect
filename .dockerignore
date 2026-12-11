@@ -8,6 +8,8 @@
 !tools/baghdad_contracts.py
 !tools/civic_work.py
 !tools/companions.py
+!docs/
+!docs/Baghdad_Collection_Case.md
 !data/
 !data/baghdad/
 !data/baghdad/reference-run.json

@@ -69,3 +69,34 @@ jobs:
           name: baghdad-upgrade-candidate
           path: build/upgrade-dossier
           if-no-files-found: error
+
+  baghdad-service:
+    name: Baghdad API and recovery
+    needs: baghdad
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: eco
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: modernecotech/OpenSourceDataCentre
+          ref: abd4232be4d028d42fb8a2630dc2fee1d7ed9504
+          path: osdc
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: baghdad-public-dossier
+          path: dossier
+      - name: Build and restore the public service and resident page
+        run: osdc/scripts/check-ecocollect-service.sh eco dossier "$RUNNER_TEMP/baghdad-service" --check-case-page
+      - name: Retain service diagnostics and recovery receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ecocollect-baghdad-service
+          path: |
+            ${{ runner.temp }}/baghdad-service/rehearsal.log
+            ${{ runner.temp }}/baghdad-service/recovery/service-recovery.json

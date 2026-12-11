@@ -36,20 +36,44 @@ Use the same dossier to answer broader investment questions. Compare current ser
 
 Keep the public dossier to approved summaries, artifact references and source provenance. Leave detailed payroll, private reports, supplier submissions, credentials and operational controls with their custodians. An existing safety system, settlement provider or infrastructure control plane remains authoritative for its own operations. Shared event delivery should produce a single effect on replay and retain a correction trail. The technical rules and acceptance tests live in the [Baghdad development plan](EcoCollect_Integrated_Development_Plan.md#3-contracts-to-build-first).
 
-## Work in this order
+## From the public case to an operating service
 
-1. **Align the public entry points.** Review the four README sections with their maintainers. Record each project's public repository, current maturity and contribution to the Baghdad case. Verify the navigation between the four projects.
-2. **Inventory data and owners.** Identify the authorities, operators, funders, custodians and reviewers for the first case. Pin Baghdad source revisions and identify where real records can be accessed under approved terms. Record what each project can export or import today and who will own changes to each handoff.
-3. **Build one trace across the four projects.** Assemble an initial dossier from real public Baghdad records and existing planning data. Add one authorised service case when its funding, work, receiving and payment records are available. Reuse existing civic-work checks, GIS exports and commissioning evidence formats. Replay in isolation and publish only approved evidence. Compare the planned result with actual records and explain differences.
-4. **Make the trace repeatable.** Add contract tests in the owning repositories, a compatibility manifest linking tested revisions and a single way to rerun the dossier. Check failed and duplicate deliveries, incomplete evidence, changed planning revisions, restore and independent operation during outages. Record replay limits and operator fallback procedures.
-5. **Run a controlled field pilot and decide whether to expand.** Scope work to an authorised Baghdad service area using real partner and receiving records, funded obligations and independent verification. Compare service reliability, worker settlement, custody and environmental measures against the baseline. Add nearby service areas, local manufacturing packages or further water and hosting workloads when the corresponding readiness gates pass. Keep Baghdad as the reference case while making geography and authority configurable.
+Help communities turn public resources into reliable services, productive local businesses and maintainable infrastructure. A resident should be able to find what was promised, a workshop should be able to quote for a defined job, and a funder should be able to compare recurring costs against observed results.
 
-| Milestone | Accountable lead | Acceptance |
+**Baghdad is the reference for the joint programme.** Karrada is a lead for records review. The older EcoCollect Samawah specification and Cylinder Seal's Samawah / Al-Muthanna civic-work pilot proposal have separate scopes. A field launch in either location requires a named local authority, operating budget and service owner. [Cylinder Seal pilot proposal](https://github.com/modernecotech/cylinder_seal/blob/253388b04fb87ad502367e85d11829a2fe999ce2/PILOT_DESIGN.md)
+
+| Start here | First task |
+| --- | --- |
+| Understand the programme | Use the project table above to identify who makes the decision you care about. |
+| Use a service | Read the [Karrada collection case](Baghdad_Collection_Case.md). Check whether your question concerns published evidence, a missed collection or a payment dispute. |
+| Supply or deliver work | Examine a [Rail supplier package](https://github.com/modernecotech/OpenSourceRail/blob/main/docs/book/47-three-products.md) with a workshop. Identify which drawing, inspection or repair requirement it needs before quoting. |
+| Plan or fund a project | Use the [investment and operating plan](EcoCollect_Integrated_Development_Plan.md) to compare existing provision, rehabilitation and new build with the same demand and cost assumptions. |
+| Build or operate the system | [Replay the accepted dossier](Baghdad_Reference_Run.md) and exercise the database restore before publishing a release. |
+
+### Three journeys to demonstrate
+
+| Journey and responsible roles | Handoffs to demonstrate | How to decide it works |
 | --- | --- | --- |
-| Public introductions aligned | Each repository maintainer | One visible, project-specific integration section per README. Companion links resolve and the wording separates available project capabilities from the planned shared case. |
-| Common Baghdad case specified | EcoCollect integration lead and Baghdad data steward | Versioned source list, responsible owners, authorised data scope, first case boundary and open inputs. |
-| Four-project evidence trace | Integration lead with all four maintainers | One dossier ties supply of evidence to each owning project. Replayed records produce consistent results. Settlement and service outcomes appear at their supported status. |
-| Ready for field service | Responsible field operator, funding owner and independent reviewer | Verified authority, operating budget, receiving route, service continuity, provider reconciliation and recovery evidence for the agreed scope. |
+| Neighbourhood collection · EcoCollect and a municipal service owner | Resident requests service in person or remotely. Dispatcher assigns funded work. Independent verifier checks delivery. Facility records acceptance or rejection. Finance reconciles payment. A named desk handles a missed collection or disputed decision. | Trace one authorised job and one exception. Ask a resident and worker to find the next action unaided. Record handoff time, unresolved complaints, payment delay, operating cost and observed service change. |
+| Supply and maintain an asset · Rail engineering owner, buyer and workshop | Issue one revision-controlled drawing, quantities, tooling and training needs, inspection criteria, payment terms and repair instructions. Workshop quotes or identifies a capability gap. | Buyer can compare quotations on the same scope. Inspector and maintainer can identify acceptance evidence and the person responsible for repairs. |
+| Choose an investment · Municipality, community representatives and Cylinder Seal assessment lead | Compare existing provision, rehabilitation and a new facility. Record capital and recurring costs, maintenance, beneficiaries, funding and uncertainties. OSDC supplies the digital operating cost. | A decision-maker can explain the selected option, what would change the decision under lower funding or higher demand, and who can challenge it. |
+
+For each journey, record the place, decision owner, beneficiaries, alternatives, service commitment, due date, cost and acceptance conditions. Keep a dated history of decisions, corrections and disputed items. Name the support route, response expectation, maintenance owner, recurring funding and replacement responsibility. Mark each result with its evidence date and maturity (proposal, calculation, software demonstration, commissioned installation or operating service). Describe the actual check, such as file integrity, independent delivery inspection, reconciled payment or measured benefit.
+
+### Delivery order and acceptance
+
+The windows below start when the responsible people take up the work. Field milestones depend on partner authority and access to records.
+
+| Window | Owner and deliverable | Completion evidence |
+| --- | --- | --- |
+| First two weeks | Maintainer publishes the common entry points, Baghdad case and capability labels. Platform and service maintainers run the API and restore checks on both releases. | A newcomer can find their task. CI builds the image, loads accepted data, verifies responses and privileges and restores a fresh database. A failed rehearsal retains diagnostics. Confirm required check names on each main branch and record the review arrangement appropriate to its maintainer count. |
+| Weeks 2–4 | EcoCollect lead tests the case walkthrough with residents, dispatchers, workers and receiving staff, including assisted and offline use. OSDC defines publication and rollback. | Record task completion and unclear handoffs. A release descriptor identifies dossier hash, image digest, profile digest, schema, CI run and recovery receipt. Load a candidate into a separate database, switch the published service, then return to the previous image and database and verify its response digest. |
+| Weeks 4–8 | Municipal service owner, funder, verifier, receiving facility and finance reconciler trace one authorised job. | Link authority, funding, assignment, independent decision, custody and reconciled payment. Walk a dispute through correction, escalation and resolution. Record only approved public outcomes. |
+| Weeks 6–10 | Rail and Cylinder Seal leads demonstrate one supplier package and one investment comparison. | A workshop responds against the issued revision. A decision-maker explains the selected option and its recurring costs. Map applicable contracting and project fields to OCDS and OC4IDS before expanding the common record. |
+| Weeks 8–12 | Service owner packages a district kit with forms, training, equipment, operating costs and a printable commitments report. | A second team identifies local dependencies and completes a rehearsal with recorded assistance. |
+| After two demonstrated users | EcoCollect and OSDC maintainers pilot a common versioned execution-receipt schema and validator for replay and recovery. | Both pipelines accept their known-good receipts and reject incompatible or incomplete ones. Agree maintainership, compatibility and rollback before extracting shared automation. |
+
+Keep wider product work accountable to an actual user. A retailer needs a costed sample day before adopting refill or wash services. Water treatment needs a bounded operator brief and water accounting needs an authority-led study. A hosting customer needs onboarding, support, price basis, export and exit terms. Independent-site recovery and restricted tenant isolation need separate commissioning evidence. Cylinder Seal's wider application needs database and dashboard checks and an explanation of which economic options depend on institutional changes. Choose the next experiment when a participant can use its result.
 
 ## Front README structure and publishing order
 
@@ -72,9 +96,9 @@ These jobs run on every pull request. Use their GitHub check names when configur
 
 | Project | GitHub checks | Responsible role and scope |
 | --- | --- | --- |
-| EcoCollect | `baghdad` | Integration maintainer for accepted pins, public handoffs, restore and restricted intake tests. |
+| EcoCollect | `baghdad`, `Baghdad API and recovery` | Integration maintainer for accepted pins, public handoffs, restore and restricted intake tests. |
 | Cylinder Seal | `civic-work-and-analytics` | Economic software maintainer for the civic-work adapter and analytics library. |
 | OpenSourceRail | `live-coherence`, `report` | Rail maintainers for specification coherence and standards evidence. Engineering workflows with path filters supply additional evidence for the relevant change. |
-| OpenSourceDataCentre | `Assurance Evidence Bundle`, `Dependency Vulnerability Audit` | Platform maintainers for workspace verification, scanner coverage and the independent dependency audit. |
+| OpenSourceDataCentre | `Assurance Evidence Bundle`, `Dependency Vulnerability Audit`, `Baghdad API and recovery` | Platform maintainers for workspace verification, scanner coverage and the independent dependency audit. |
 
 For an EcoCollect companion upgrade, run the candidate replay before changing the accepted manifest and attach the resulting execution receipt to the review. The accepted baseline runs on the proposed manifest in normal CI. [Upgrade replay](Baghdad_Reference_Run.md#test-a-companion-upgrade)

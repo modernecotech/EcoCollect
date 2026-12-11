@@ -5,6 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PSYCOPG_IMPL=binary
 COPY service/requirements.txt service/requirements.txt
 RUN python3 -m pip install --no-cache-dir -r service/requirements.txt
 
+COPY docs/Baghdad_Collection_Case.md docs/Baghdad_Collection_Case.md
 COPY service/public_evidence.py service/public_evidence.py
 COPY tools/baghdad-dossier.py tools/baghdad_contracts.py tools/civic_work.py tools/companions.py tools/
 COPY data/baghdad/reference-run.json data/baghdad/reference-run.json
