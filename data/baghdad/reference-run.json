@@ -4,7 +4,7 @@
   "scope": "public_evidence_bundle",
   "companion_revisions": {
     "cylinder_seal": "253388b04fb87ad502367e85d11829a2fe999ce2",
-    "OpenSourceRail": "8566e140a8bbaf2c872d746586455826fe7822da",
+    "OpenSourceRail": "948411c8b00ee8b9bdc42314d97269c1bd654386",
     "OpenSourceDataCentre": "7835da2b171a37248a9f2705291d354388953475"
   },
   "geography_source_revision": "1cdae0af9195221b8d133f994990fcc6c3a178bc",
@@ -17,8 +17,8 @@
     "deployment.evidence.v1",
     "ecocollect.public-case-leads.v1"
   ],
-  "bundle_sha256": "691fecf4fbb0ea88dcc51ea8b86638e2704358e9ffa0f82fe9c12010b611a0d4",
-  "backup_sha256": "c007dade32c417bcb171b866917eb158fd6fdf8ee7e3b3dc227715c90d4dcdc4",
+  "bundle_sha256": "764646d31ab9d23268333e12f1a42442003fcce1f78ef32df1d778f06afa209c",
+  "backup_sha256": "29e3adf394b47af8a4eb9667f40ee611dbdcdfedb09fc840ff42ee288235c79f",
   "restore_verified_files": 9,
   "civic_work_status": "awaiting_partner_records",
   "settlement_status": "not_evidenced"
