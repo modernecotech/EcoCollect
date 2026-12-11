@@ -13,3 +13,10 @@
 !data/
 !data/baghdad/
 !data/baghdad/reference-run.json
+!twin/
+!twin/requirements-model.txt
+!twin/model.py
+!twin/dashboard.py
+!twin/dashboard.html
+!twin/data/
+!twin/data/**

@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baghdad service twins</title>
+<style>
+body{font:1rem/1.55 system-ui;color:#173b37;background:#f7f6f1;margin:0}main{max-width:74rem;margin:auto;padding:2rem}h1{font:3rem Georgia,serif;margin:0}h2{font:1.6rem Georgia,serif;margin:1.8rem 0 .6rem}label{display:inline-block;margin:0 1rem .5rem 0}select,input{font:inherit;padding:.28em}table{border-collapse:collapse;width:100%;background:white}th,td{padding:.5em;text-align:left;border-bottom:1px solid #d4dbd5}th{color:#234c45}section{overflow:auto}canvas{display:block;width:100%;height:230px;background:#fff;border-bottom:1px solid #ccd6cd}figcaption{font-size:.93rem;margin:.4rem 0}figure{margin:1rem 0}dl{display:grid;grid-template-columns:minmax(12rem,1fr) 2fr;max-width:55rem}dt,dd{padding:.3em;margin:0;border-bottom:1px solid #ccd6cd}p{max-width:75ch}
+</style><main><h1>Baghdad service twins</h1>
+<p id="scope"></p><label>Disruption <select id="shock"></select></label>
+<h2>Compare investments</h2><p>Median of simulated years. Closing backlog includes tonnes still awaiting an accepted receiving receipt. Backlog tonne-days counts how long material waits. Costs refer to the district collection contract and investment.</p>
+<section><table><thead><tr><th>Investment</th><th>Closing backlog, t<br>5th / median / 95th</th><th>Backlog tonne-days</th><th>Committed USD</th><th>Pending USD</th><th>Cancelled rail trips</th><th>Hosting downtime, h</th></tr></thead><tbody id="results"></tbody></table></section>
+<h2>When does the backlog build up?</h2>
+<figure><canvas id="history" aria-label="Daily tonnes awaiting receipt in trial zero; exact values are in the day selector below"></canvas><figcaption id="legend"></figcaption></figure>
+<h2>Trace a simulated work order</h2><p>The ledger shows trial zero. Each order covers one district-day. Verification and settlement dates fall within the simulated year unless labelled as due.</p>
+<label>Investment <select id="option"></select></label><label>Day of year <input id="day" type="number" min="1" max="365" value="181"></label><dl id="order"></dl>
+<h2>Evidence and assumptions</h2><p>Annual collection tonnes come from the 2025 Mayoralty report. Airport temperatures drive a scenario assumption about haul capacity. Rail trips describe a proposed service. Repair slots, collection prices, funding, outages and disputes are modelling choices. The percentile range covers simulated variability at those settings.</p>
+<a href="https://github.com/modernecotech/EcoCollect/tree/main/twin">Sources, equations and replay instructions</a></main>
+<script type="application/json" id="data">TWIN_DATA</script>
+<script>
+const {scenarios,orders}=JSON.parse(document.querySelector('#data').textContent);
+const el=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('en',{maximumFractionDigits:2});
+for(const [key,id] of [['shock','shock'],['option','option']]) for(const v of new Set(scenarios.map(s=>s[key]))) el(id).add(new Option(v,v));
+const colors=['#125e56','#ad550c','#514eac'];
+function historyChart(shock,day){
+ const canvas=el('history'), w=canvas.clientWidth, h=230, ratio=window.devicePixelRatio||1;
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+ const options=[...el('option').options].map(o=>o.value);
+ const series=options.map(o=>orders.filter(r=>r.shock===shock&&r.option===o).map(r=>r.backlog_kg/1000));
+ const max=Math.max(1,...series.flat()),x=i=>55+i*(w-70)/364,y=v=>196-v*168/max;
+ ctx.font='12px system-ui';ctx.fillStyle='#173b37';
+ for(const frac of [0,0.5,1]){const yy=y(frac*max);ctx.fillText(fmt(Math.round(frac*max)),2,yy+4);ctx.strokeStyle='#dde5df';ctx.beginPath();ctx.moveTo(55,yy);ctx.lineTo(w-15,yy);ctx.stroke()}
+ for(const [i,label] of [[0,'Jan'],[90,'Apr'],[181,'Jul'],[273,'Oct'],[364,'Dec']])ctx.fillText(label,Math.min(w-24,x(i)),219);
+ series.forEach((values,n)=>{ctx.beginPath();ctx.strokeStyle=colors[n];ctx.lineWidth=1.6;values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke()});
+ if(day>=1&&day<=365){ctx.beginPath();ctx.strokeStyle='#667';ctx.lineWidth=1;ctx.moveTo(x(day-1),20);ctx.lineTo(x(day-1),198);ctx.stroke()}
+ el('legend').replaceChildren(...options.map((option,n)=>{const span=document.createElement('span');span.style.color=colors[n];span.textContent='● '+option+'   ';return span}));
+}
+function refresh(){
+ historyChart(el('shock').value,Number(el('day').value));
+ const selected=scenarios.filter(s=>s.shock===el('shock').value),s=selected[0];
+ el('scope').textContent='Simulated 2025 operations · '+s.district+' · '+s.trials+' trials per option · '+fmt(s.annual_input_t)+' tonnes of annual collection requests.';
+ el('results').replaceChildren();
+ for(const r of selected){const t=r.outcomes,b=t.closing_backlog_t,row=document.createElement('tr');
+ for(const value of [r.option,[b.p05,b.p50,b.p95].map(fmt).join(' / '),fmt(t.backlog_tonne_days.p50),fmt(t.committed_including_capital_usd.p50),fmt(t.pending_usd.p50),fmt(t.rail_cancelled_trips.p50),fmt(r.hosting.downtime_hours)]){const c=document.createElement('td');c.textContent=value;row.append(c)}el('results').append(row)}
+ const list=orders.filter(r=>r.option===el('option').value&&r.shock===el('shock').value);const rec=list[Number(el('day').value)-1];el('order').replaceChildren();
+ for(const [key,value] of Object.entries(rec||{})){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=key.replaceAll('_',' ');b.textContent=value??'—';el('order').append(a,b)}
+}
+window.addEventListener('resize',refresh);
+for(const id of ['shock','option','day'])el(id).addEventListener('input',refresh);refresh();
+</script></html>

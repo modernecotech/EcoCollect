@@ -1,6 +1,10 @@
 <!-- bundle-sha256: 764646d31ab9d23268333e12f1a42442003fcce1f78ef32df1d778f06afa209c -->
 
-# Has collection in Karrada been documented?
+# Karrada collection · digital twin and public evidence
+
+**Explore a simulated year.** The digital twin takes the district’s reported collection volume and generates funded work orders, receiving receipts, independent reviews, disputes and settlements. You can compare three investment options and inspect the daily ledger without waiting for partner records. [Run the simulation and inspect its assumptions](https://github.com/modernecotech/EcoCollect/tree/main/twin)
+
+## What has been documented in the district?
 
 **Case status as of 11 December 2026 · Awaiting partner records.** Baghdad Mayoralty reports that its Karrada municipal department collected **254,067 tonnes in 2025**. That annual figure gives residents a measure of district activity. To answer whether a particular street was served on a particular day, the case still needs a dated work order and evidence of its completion. [Mayoralty statistical report, printed page 9](https://api.amanatbaghdad.gov.iq/files/2bcd79ee-b221-4c17-9c4e-73edb58a814a.pdf#page=10)
 

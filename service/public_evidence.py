@@ -70,6 +70,13 @@ def load(dossier):
 
 class EvidenceHandler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path == "/baghdad/twin":
+            page = ROOT / "service/baghdad-twin.html"
+            if page.is_file():
+                self.send_body(HTTPStatus.OK, "text/html; charset=utf-8", page.read_bytes())
+            else:
+                self.respond(HTTPStatus.SERVICE_UNAVAILABLE, {"status": "twin_dashboard_unbuilt"})
+            return
         if self.path not in ("/healthz", "/api/v1/baghdad/evidence", "/baghdad"):
             self.respond(HTTPStatus.NOT_FOUND, {"status": "not_found"})
             return
@@ -97,7 +104,7 @@ class EvidenceHandler(BaseHTTPRequestHandler):
                 '<style>body{max-width:54rem;margin:auto;padding:1.2rem;font:1rem/1.6 system-ui}'
                 'table{border-collapse:collapse}td,th{padding:.55rem;text-align:left;vertical-align:top;'
                 'border-bottom:1px solid #aaa}code{overflow-wrap:anywhere}</style>'
-                f'<main>{article}<p><a href="/api/v1/baghdad/evidence">View the public data</a></p></main></html>'
+                f'<main>{article}<p><a href="/baghdad/twin">Explore the simulated service year</a></p><p><a href="/api/v1/baghdad/evidence">View the public data</a></p></main></html>'
             )
             self.send_body(HTTPStatus.OK, "text/html; charset=utf-8", page.encode("utf-8"))
             return

@@ -1,0 +1,30 @@
+{
+  "scope": "Synthetic one-year operating assumptions at Karrada scale, USD in constant scenario prices",
+  "trucks": 30,
+  "crew_roster": 140,
+  "crew_per_truck": 2,
+  "hours_per_shift": 8,
+  "payload_kg": 9000,
+  "trips_per_truck_day": 3,
+  "receiving_kg_day": 780000,
+  "price_cents_per_kg": 2,
+  "annual_funding_margin": 1.08,
+  "daily_demand_cv": 0.12,
+  "truck_failure_probability": 0.035,
+  "train_failure_probability": 0.018,
+  "workshop_slots_day": 2,
+  "quality_rejection_probability": 0.04,
+  "rejected_load_fraction": 0.1,
+  "dispute_probability": 0.08,
+  "dispute_review_days": 5,
+  "payment_lag_days": 3,
+  "heat_threshold_c": 40,
+  "capacity_loss_per_hot_degree": 0.012,
+  "peak_capacity_loss": 0.25,
+  "it_load_kw": 2,
+  "options": {
+    "existing": {"investment_usd": 0, "lead_days": 0, "repair_slots_added": 0, "trucks_added": 0, "receiver_kg_added": 0},
+    "rehabilitation": {"investment_usd": 35000, "lead_days": 21, "repair_slots_added": 1, "trucks_added": 0, "receiver_kg_added": 0},
+    "expansion": {"investment_usd": 250000, "lead_days": 60, "repair_slots_added": 0, "trucks_added": 5, "receiver_kg_added": 100000}
+  }
+}

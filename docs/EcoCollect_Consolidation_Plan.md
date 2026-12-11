@@ -1,5 +1,7 @@
 # Consolidation plan for the four projects
 
+**Current delivery mode · digital twins.** The four-project simulator runs without partner authorisation or field records. It uses public quantities and explicit assumptions to trace a complete simulated year, including disrupted service, repairs, receiving, disputes and payment. Gates for an actual field pilot apply if a partner later chooses to operate one. [Run, compare and challenge the twins](../twin/README.md)
+
 Bring EcoCollect, Cylinder Seal, OpenSourceRail and OpenSourceDataCentre together through shared project records, reusable delivery methods and a clear public introduction in each repository. Baghdad is the reference city. Start with actual municipal records and the existing OpenSourceRail Baghdad planning baseline, then use authorised operational records to prove the handoffs. Each project keeps its own repository, installation, release process and decision owners. The [Baghdad development plan](EcoCollect_Integrated_Development_Plan.md) defines the interfaces, backlog and field gates.
 
 The first public baseline connects published municipal rows, mapped geography, civic-work intake status and a restore receipt. EcoCollect owns the versioned Baghdad interface schemas and tests the public handoffs in CI against exact companion commits. The field-service trace depends on the authorised records listed in the [Baghdad reference run](Baghdad_Reference_Run.md).

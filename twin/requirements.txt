@@ -1,0 +1,3 @@
+-r requirements-model.txt
+duckdb==2.0.1
+mcp==2.3.0
