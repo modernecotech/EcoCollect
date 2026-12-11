@@ -4,6 +4,24 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      companion:
+        description: Companion repository to test
+        required: true
+        type: choice
+        options:
+          - OpenSourceRail
+          - cylinder_seal
+          - OpenSourceDataCentre
+      revision:
+        description: Exact companion commit SHA
+        required: true
+        type: string
+      geography_source_revision:
+        description: Exact data commit if a Rail candidate changes the Baghdad source
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -24,13 +42,8 @@ jobs:
           rustup toolchain install 1.100.0 --profile minimal
           rustup default 1.100.0
           python3 -m pip install -r requirements-ci.txt
-      - name: Prepare pinned companion checkouts
-        run: python3 tools/companions.py
       - name: Build and verify public Baghdad dossier
-        run: |
-          python3 tools/baghdad-dossier.py build build/ci-dossier
-          python3 tools/baghdad-dossier.py verify --reference build/ci-dossier
-          python3 tools/check-contracts.py build/ci-dossier
+        run: python3 tools/baghdad-dossier.py replay build/ci-dossier
       - name: Test public and restricted evidence paths
         run: python3 -m unittest discover -s tests -v
       - name: Upload verified public dossier
@@ -38,4 +51,21 @@ jobs:
         with:
           name: baghdad-public-dossier
           path: build/ci-dossier
+          if-no-files-found: error
+      - name: Replay proposed companion upgrade
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          COMPANION: ${{ inputs.companion }}
+          CANDIDATE_REVISION: ${{ inputs.revision }}
+          GEOGRAPHY_SOURCE_REVISION: ${{ inputs.geography_source_revision }}
+        run: |
+          python3 tools/baghdad-dossier.py replay build/upgrade-dossier \
+            --accepted build/ci-dossier --candidate "$COMPANION" "$CANDIDATE_REVISION" \
+            --geography-source-revision "$GEOGRAPHY_SOURCE_REVISION"
+      - name: Upload verified candidate dossier
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: baghdad-upgrade-candidate
+          path: build/upgrade-dossier
           if-no-files-found: error

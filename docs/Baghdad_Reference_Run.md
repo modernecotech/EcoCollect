@@ -15,11 +15,25 @@ python3 tools/check-contracts.py build/baghdad
 python3 -m unittest discover -s tests -v
 ```
 
+With the validation dependencies installed, `python3 tools/baghdad-dossier.py replay build/baghdad` prepares the pins, builds and verifies the dossier, and writes `execution-receipt.json`. This receipt records the EcoCollect revision, whether its checkout was clean, companion and data revisions, tool versions, input and output digests, and the checks that passed. It travels alongside the canonical bundle and restore receipt.
+
 Use a fresh output path to build another dossier. For a different checkout layout, pass the same `--workspace` to the preparation and build commands. Existing checkouts at that location must match the pinned revisions and have clean tracked files. Verification uses the dossier files directly and can run without the companion checkouts. Use plain `verify` for older dossiers. Start reading at `build/baghdad/README.md`.
 
 The [reference run manifest](../data/baghdad/reference-run.json) records the tested companion commits, the OpenSourceRail publication ID and the locally verified bundle and archive hashes. The reference check compares the canonical bundle digest. The restore check compares the archive with its receipt and verifies every restored file. [EcoCollect CI](https://github.com/modernecotech/EcoCollect/actions/workflows/ci.yml) runs these checks and uploads the public dossier from each successful build.
 
 The [Baghdad v1 schemas](../contracts/baghdad-v1.schema.json) describe the current file interfaces, including the restricted field packet and review receipt. The dossier check validates each public interface by filename. The restricted reviewer checks evidence links and custody relationships offline.
+
+## Test a companion upgrade
+
+Run the accepted replay first. Then supply a full companion commit to the candidate replay. This example tests the OpenSourceRail exporter at the commit reviewed for Rail CI while retaining the accepted geography source.
+
+```bash
+python3 tools/baghdad-dossier.py replay build/accepted
+python3 tools/baghdad-dossier.py replay build/rail-upgrade --accepted build/accepted \
+  --candidate OpenSourceRail 948411c8b00ee8b9bdc42314d97269c1bd654386
+```
+
+The candidate must preserve the case inputs, evidence classes, civic-work review and controls, and verified restore. A new Rail data commit requires an explicit `--geography-source-revision`. Its release must retain the expected layer kinds and observed or proposed labels. Review changed geography and provenance before updating the accepted manifest. Candidate results have their own digest and receipt. The same checks are available by running EcoCollect CI manually with an exact companion commit from the reviewed repository. [EcoCollect CI](https://github.com/modernecotech/EcoCollect/actions/workflows/ci.yml)
 
 | Producer | Output | What the run verifies |
 | --- | --- | --- |
@@ -63,7 +77,11 @@ The field reviewer accepts a JSON object with `schema` set to `ecocollect.field-
 Run the public baseline once to prepare the pinned Cargo dependencies. Use existing restricted storage outside the project checkouts and choose a fresh output file.
 
 ```bash
+python3 tools/check-contracts.py --kind field-case /secure/path/field-case.json
 python3 tools/field-case.py /secure/path/field-case.json --output /secure/path/field-review.json
+python3 tools/check-contracts.py --kind field-review /secure/path/field-review.json
 ```
 
 The reviewer checks present links, rejects reused or conflicting record IDs and checks that the assignment and verifier declare separate custodians. It runs Cylinder Seal offline and writes a restricted receipt with owner-only permissions. Pending source records stay pending. A complete packet goes to document review, and a provider reference goes to reconciliation. The receipt contains case and status metadata and digests. The public bundle builder has its own fixed public input list.
+
+The schema checks validate the packet and receipt shapes and reject unsupported versions. Correction and reversal events belong to the authorised reconciliation process and require their own contract before they can enter this exchange.

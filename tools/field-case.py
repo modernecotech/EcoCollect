@@ -10,6 +10,7 @@ import re
 import subprocess
 import tempfile
 
+from baghdad_contracts import read_restricted
 from civic_work import RECORDS, review_intake
 from companions import REPOSITORIES, default_workspace, verify_workspace
 
@@ -18,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "data/baghdad/municipal-services-2025.json"
 ID_PATTERN = re.compile(r"[A-Za-z0-9_.:-]{1,128}")
 DIGEST_PATTERN = re.compile(r"[a-f0-9]{64}")
-MAX_PACKET_BYTES = 32 * 1024
 LINKS = {
     "local_authority": (),
     "funded_commitment": ("local_authority",),
@@ -100,12 +100,7 @@ def review_case(source, output, workspace):
         raise FileExistsError("choose a new receipt path")
     if not source.is_file():
         raise ValueError("expected a regular field packet file")
-    with source.open("rb") as stream:
-        raw = stream.read(MAX_PACKET_BYTES + 1)
-    if len(raw) > MAX_PACKET_BYTES:
-        raise ValueError("field packet exceeds 32 KiB")
-
-    packet = json.loads(raw)
+    raw, packet = read_restricted(source)
     intake = intake_for(packet)
     verify_workspace(workspace, ("cylinder_seal",))
     with tempfile.TemporaryDirectory(prefix=".ecocollect-field-", dir=output.parent) as temp:

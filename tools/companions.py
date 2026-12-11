@@ -44,15 +44,36 @@ def reference():
     return record
 
 
-def default_workspace():
+def candidate_reference(choices, geography_source_revision=None):
     record = reference()
+    revisions = record["companion_revisions"]
+    changed = set()
+    for name, revision in choices:
+        if name not in REPOSITORIES or name in changed or not COMMIT.fullmatch(revision):
+            raise ValueError("each candidate must name a different companion and its exact Git commit")
+        if revision == revisions[name]:
+            raise ValueError(f"{name} candidate already matches the accepted revision")
+        revisions[name] = revision
+        changed.add(name)
+    if geography_source_revision:
+        if "OpenSourceRail" not in changed or not COMMIT.fullmatch(geography_source_revision):
+            raise ValueError("a new geography source requires a Rail candidate and an exact Git commit")
+        record["geography_source_revision"] = geography_source_revision
+    return record
+
+
+def default_workspace(record=None):
+    if record is None:
+        record = reference()
     pins = {**record["companion_revisions"], "geography_source_revision": record["geography_source_revision"]}
     fingerprint = hashlib.sha256(json.dumps(pins, sort_keys=True).encode("utf-8")).hexdigest()
     return ROOT / "build/companions" / fingerprint[:16]
 
 
-def verify_workspace(workspace, names=REPOSITORIES):
-    revisions = reference()["companion_revisions"]
+def verify_workspace(workspace, names=REPOSITORIES, *, record=None):
+    if record is None:
+        record = reference()
+    revisions = record["companion_revisions"]
     for name in names:
         repo = workspace / name
         if not repo.is_dir():
@@ -64,11 +85,12 @@ def verify_workspace(workspace, names=REPOSITORIES):
     return {name: revisions[name] for name in names}
 
 
-def prepare(workspace):
+def prepare(workspace, record=None):
+    if record is None:
+        record = reference()
     if workspace.exists() or workspace.is_symlink():
-        verify_workspace(workspace)
+        verify_workspace(workspace, record=record)
         return
-    record = reference()
     workspace.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".ecocollect-companions-", dir=workspace.parent) as temp:
         stage = Path(temp) / "companions"
@@ -88,7 +110,7 @@ def prepare(workspace):
                 git(repo, "sparse-checkout", "set", "--no-cone", "--stdin", stdin="\n".join(RAIL_FILES) + "\n")
             git(repo, *fetch, "origin", *dict.fromkeys(refs))
             git(repo, "checkout", "--quiet", "--detach", revision)
-        verify_workspace(stage)
+        verify_workspace(stage, record=record)
         stage.rename(workspace)
 
 

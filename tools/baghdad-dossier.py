@@ -4,16 +4,20 @@
 import argparse
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
+from importlib.metadata import version
 import json
 from pathlib import Path
+import platform
 import re
 import shutil
 import subprocess
 import tempfile
 import zipfile
+import zlib
 
+from baghdad_contracts import check_public_dossier
 from civic_work import RECORDS, review_intake
-from companions import default_workspace, reference, verify_workspace
+from companions import REFERENCE, candidate_reference, default_workspace, git, prepare, reference, verify_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -226,12 +230,14 @@ def write_report(output, baseline, geo, review, deployment, revisions):
     (output / "README.md").write_text("\n".join(report), encoding="utf-8")
 
 
-def build(workspace, output):
+def build(workspace, output, record=None):
     if output.exists() or output.is_symlink():
         raise FileExistsError(f"output already exists: {output}")
     output.parent.mkdir(parents=True, exist_ok=True)
-    revisions = verify_workspace(workspace)
-    source_revision = reference()["geography_source_revision"]
+    if record is None:
+        record = reference()
+    revisions = verify_workspace(workspace, record=record)
+    source_revision = record["geography_source_revision"]
 
     with tempfile.TemporaryDirectory(prefix=".baghdad-", dir=output.parent) as temporary:
         stage = Path(temporary) / "dossier"
@@ -271,6 +277,101 @@ def build(workspace, output):
         stage.rename(output)
 
 
+def verify_reference(output, record):
+    baseline, geo, review, deployment = verify(output)
+    bundle = read_json(output / "bundle.json")
+    if (
+        digest(output / "bundle.json") != record["bundle_sha256"]
+        or bundle["companion_revisions"] != record["companion_revisions"]
+        or baseline["case_id"] != record["case_id"]
+        or geo["source_revision"] != record["geography_source_revision"]
+        or geo["publication_id"] != record["geography_publication_id"]
+        or review["status"] != record["civic_work_status"]
+        or review["settlement_status"] != record["settlement_status"]
+        or deployment["verified_files"] != record["restore_verified_files"]
+    ):
+        raise ValueError("the canonical bundle differs from the checked-in reference run")
+
+
+def verify_upgrade(output, accepted, record, pins):
+    _, geo, review, deployment = verify(output)
+    accepted_geo = read_json(accepted / "geo/geo-release.json")
+    layers = [(layer["kind"], layer["status"]) for layer in geo["layers"]]
+    expected_layers = [(layer["kind"], layer["status"]) for layer in accepted_geo["layers"]]
+    if (
+        read_json(output / "bundle.json")["companion_revisions"] != pins["companion_revisions"]
+        or geo["source_revision"] != pins["geography_source_revision"]
+        or sorted(layers) != sorted(expected_layers)
+        or (geo["source_revision"] == record["geography_source_revision"] and geo != accepted_geo)
+        or review != read_json(accepted / "civic-work-review.json")
+        or deployment["verified_files"] != record["restore_verified_files"]
+    ):
+        raise ValueError("candidate changed the accepted geography, civic-work controls or restore contract")
+    for path in ("municipal-baseline.json", PUBLIC_LEADS.name, "civic-work-intake.json"):
+        if digest(output / path) != digest(accepted / path):
+            raise ValueError(f"candidate changed the accepted case input {path}")
+
+
+def write_execution_receipt(output, workspace, pins, accepted_bundle_sha256, final_check):
+    cylinder = workspace / "cylinder_seal"
+    files = ["bundle.json", "deployment/deployment-evidence.json", "deployment/public-dossier.zip"]
+    write_json(output / "execution-receipt.json", {
+        "schema": "ecocollect.execution-receipt.v1",
+        "scope": "public_evidence_bundle",
+        "ecocollect_revision": git(ROOT, "rev-parse", "HEAD"),
+        "ecocollect_worktree_clean": not git(ROOT, "status", "--porcelain"),
+        "companion_revisions": pins["companion_revisions"],
+        "geography_source_revision": pins["geography_source_revision"],
+        "toolchain": {
+            "platform": f"{platform.system()} {platform.machine()}",
+            "git": git(ROOT, "--version"),
+            "python": platform.python_version(),
+            "rustc": run(cylinder, "rustc", "--version").strip(),
+            "cargo": run(cylinder, "cargo", "--version").strip(),
+            "jsonschema": version("jsonschema"),
+            "zlib": zlib.ZLIB_RUNTIME_VERSION,
+        },
+        "accepted_reference_sha256": digest(REFERENCE),
+        "accepted_bundle_sha256": accepted_bundle_sha256,
+        "inputs": {path.relative_to(ROOT).as_posix(): digest(path) for path in (BASELINE, PUBLIC_LEADS)},
+        "outputs": {name: digest(output / name) for name in files},
+        "checks": {name: "passed" for name in (
+            "companion_revisions", "public_contracts", "dossier_and_restore_integrity", final_check,
+        )},
+    })
+
+
+def replay(args):
+    record = reference()
+    candidate = bool(args.candidate)
+    if bool(args.accepted) != candidate or (args.geography_source_revision and not candidate):
+        raise ValueError("candidate replay requires --candidate and --accepted together")
+    pins = candidate_reference(args.candidate, args.geography_source_revision) if candidate else record
+    accepted = args.accepted.resolve(strict=True) if candidate else None
+    if accepted is not None:
+        verify_reference(accepted, record)
+
+    output = args.output.absolute()
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"output already exists: {output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    workspace = (args.workspace or default_workspace(pins)).resolve()
+    prepare(workspace, pins)
+
+    with tempfile.TemporaryDirectory(prefix=".baghdad-replay-", dir=output.parent) as temp:
+        stage = Path(temp) / "dossier"
+        build(workspace, stage, pins)
+        check_public_dossier(stage)
+        if accepted is None:
+            verify_reference(stage, record)
+            final_check = "accepted_baseline"
+        else:
+            verify_upgrade(stage, accepted, record, pins)
+            final_check = "candidate_compatibility"
+        write_execution_receipt(stage, workspace, pins, record["bundle_sha256"], final_check)
+        stage.rename(output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
@@ -280,28 +381,27 @@ def main():
     verifier = subcommands.add_parser("verify")
     verifier.add_argument("--reference", action="store_true", help="Check the canonical bundle against the reference run")
     verifier.add_argument("output", type=Path)
+    runner = subcommands.add_parser("replay", help="Prepare, verify and record an accepted or upgrade run")
+    runner.add_argument("output", type=Path)
+    runner.add_argument("--workspace", type=Path)
+    runner.add_argument("--candidate", nargs=2, action="append", default=[], metavar=("COMPANION", "COMMIT"))
+    runner.add_argument("--accepted", type=Path, help="Verified accepted dossier to compare with an upgrade")
+    runner.add_argument("--geography-source-revision", help="Exact geography data commit for a Rail upgrade")
     args = parser.parse_args()
 
     try:
         if args.command == "build":
             build((args.workspace or default_workspace()).resolve(), args.output.absolute())
+        elif args.command == "replay":
+            replay(args)
         else:
             output = args.output.resolve(strict=True)
-            baseline, geo, review, deployment = verify(output)
             if args.reference:
-                record = reference()
-                bundle = read_json(output / "bundle.json")
-                if (
-                    digest(output / "bundle.json") != record["bundle_sha256"]
-                    or bundle["companion_revisions"] != record["companion_revisions"]
-                    or baseline["case_id"] != record["case_id"]
-                    or geo["source_revision"] != record["geography_source_revision"]
-                    or geo["publication_id"] != record["geography_publication_id"]
-                    or review["status"] != record["civic_work_status"]
-                    or review["settlement_status"] != record["settlement_status"]
-                    or deployment["verified_files"] != record["restore_verified_files"]
-                ):
-                    raise ValueError("the canonical bundle differs from the checked-in reference run")
+                verify_reference(output, reference())
+            else:
+                verify(output)
+    except ImportError:
+        parser.exit(1, "Install requirements-ci.txt to replay and check Baghdad contracts\n")
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, zipfile.BadZipFile) as error:
         parser.exit(1, f"Baghdad dossier: {error}\n")
     print(f"{args.command} complete: {args.output}")

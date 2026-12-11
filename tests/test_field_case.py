@@ -10,6 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWER = ROOT / "tools/field-case.py"
+CHECKER = ROOT / "tools/check-contracts.py"
 BASELINE = ROOT / "data/baghdad/municipal-services-2025.json"
 LEADS = ROOT / "data/baghdad/public-case-leads.json"
 SLOTS = (
@@ -34,11 +35,20 @@ class FieldCaseTests(unittest.TestCase):
             "records": dict.fromkeys(SLOTS),
         }
 
-    def review(self, packet):
+    def packet_file(self, packet):
         source = self.root / "packet.json"
         source.write_text(json.dumps(packet))
+        return source
+
+    def review(self, packet):
         return subprocess.run(
-            [sys.executable, REVIEWER, source, "--output", self.receipt], capture_output=True, text=True
+            [sys.executable, REVIEWER, self.packet_file(packet), "--output", self.receipt],
+            capture_output=True, text=True,
+        )
+
+    def check_schema(self, kind, path):
+        return subprocess.run(
+            [sys.executable, CHECKER, "--kind", kind, path], capture_output=True, text=True,
         )
 
     def test_public_registry_is_rejected_as_operational_input(self):
@@ -53,6 +63,7 @@ class FieldCaseTests(unittest.TestCase):
         self.assertEqual(receipt["case_id"], self.lead["id"])
         self.assertEqual(receipt["missing_records"], list(SLOTS))
         self.assertEqual(receipt["settlement_status"], "not_evidenced")
+        self.assertEqual(self.check_schema("field-review", self.receipt).returncode, 0)
         self.assertEqual(stat.S_IMODE(self.receipt.stat().st_mode), 0o600)
         self.assertNotEqual(self.review(self.packet).returncode, 0)
 
@@ -69,6 +80,61 @@ class FieldCaseTests(unittest.TestCase):
         result = self.review(self.packet)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("points to a different local_authority", result.stderr)
+        self.assertFalse(self.receipt.exists())
+
+    def test_complete_contract_fixture_reaches_document_review_and_reconciliation(self):
+        # The records exist only in this test directory and exercise intake state.
+        dependencies = ((), (0,), (0, 1), (2,), (2,), (1, 2, 3))
+        records = self.packet["records"]
+        for index, (slot, links) in enumerate(zip(SLOTS, dependencies, strict=True)):
+            records[slot] = {
+                "id": f"test-record-{index}",
+                "custodian_id": f"test-custodian-{index}",
+                "source_sha256": self.packet["baseline_sha256"],
+                "links": {SLOTS[parent]: f"test-record-{parent}" for parent in links},
+            }
+        self.packet["case_id"] = "contract-test"
+        result = self.check_schema("field-case", self.packet_file(self.packet))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.review(self.packet)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.check_schema("field-review", self.receipt)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        review = json.loads(self.receipt.read_text())
+        self.assertEqual(review["status"], "document_review_required")
+        self.assertEqual(review["settlement_status"], "reconciliation_required")
+        self.assertEqual(review["missing_records"], [])
+        review["settlement_status"] = "not_evidenced"
+        self.receipt.write_text(json.dumps(review))
+        self.assertNotEqual(self.check_schema("field-review", self.receipt).returncode, 0)
+
+        records["receiving_receipt"]["id"] = records["assignment"]["id"]
+        self.receipt = self.root / "duplicate-review.json"
+        result = self.review(self.packet)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("duplicate operational record ID", result.stderr)
+        self.assertFalse(self.receipt.exists())
+
+    def test_incompatible_packets_fail_without_echoing_private_values(self):
+        for changes in (
+            {"schema": "ecocollect.field-case.v2"},
+            {"records": []},
+            {"reversal": "private-provider-reference"},
+        ):
+            with self.subTest(changes=changes):
+                packet = self.packet | changes
+                result = self.check_schema("field-case", self.packet_file(packet))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("private-provider-reference", result.stderr)
+                self.assertNotEqual(self.review(packet).returncode, 0)
+        source = self.packet_file(self.packet)
+        source.write_text(source.read_text().replace('"data_class":', '"data_class": "public", "data_class":', 1))
+        self.assertNotEqual(self.check_schema("field-case", source).returncode, 0)
+        result = subprocess.run(
+            [sys.executable, REVIEWER, source, "--output", self.receipt], capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("duplicate JSON member", result.stderr)
         self.assertFalse(self.receipt.exists())
 
     def test_restricted_receipt_cannot_be_written_into_repo(self):

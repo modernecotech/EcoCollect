@@ -243,6 +243,18 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["schema", "data_class", "case_id", "reporting_area_id", "packet_sha256", "baseline_sha256", "status", "missing_records", "settlement_status"],
+      "allOf": [
+        {
+          "if": {"properties": {"missing_records": {"minItems": 1}}},
+          "then": {"properties": {"status": {"const": "awaiting_partner_records"}}},
+          "else": {"properties": {"status": {"const": "document_review_required"}}}
+        },
+        {
+          "if": {"properties": {"missing_records": {"contains": {"const": "provider_confirmation"}}}},
+          "then": {"properties": {"settlement_status": {"const": "not_evidenced"}}},
+          "else": {"properties": {"settlement_status": {"const": "reconciliation_required"}}}
+        }
+      ],
       "properties": {
         "schema": {"const": "ecocollect.field-case-review.v1"},
         "data_class": {"const": "restricted"},

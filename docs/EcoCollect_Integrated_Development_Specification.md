@@ -1,5 +1,7 @@
 # EcoCollect — Integrated Environmental and National Development System
 
+> **Historical Samawah specification.** The [Baghdad development plan](EcoCollect_Integrated_Development_Plan.md) governs implementation. Start with the [Baghdad reference run](Baghdad_Reference_Run.md) for the current evidence and interfaces.
+
 **Master development specification and implementation brief**  
 **Version:** 0.1 — consolidated concept and development baseline  
 **Date:** 10 December 2026  

@@ -4,6 +4,13 @@ Bring EcoCollect, Cylinder Seal, OpenSourceRail and OpenSourceDataCentre togethe
 
 The first public baseline connects published municipal rows, mapped geography, civic-work intake status and a restore receipt. EcoCollect owns the versioned Baghdad interface schemas and tests the public handoffs in CI against exact companion commits. The field-service trace depends on the authorised records listed in the [Baghdad reference run](Baghdad_Reference_Run.md).
 
+| Project | Working evidence | Remaining gate |
+| --- | --- | --- |
+| EcoCollect | Accepted Baghdad dossier, companion upgrade replay and restricted intake checks. [Runbook](Baghdad_Reference_Run.md) | Authorised field delivery, custody, reconciliation and measured outcomes. |
+| Cylinder Seal | Civic-work assessment and analytics-library CI. [Workflow](https://github.com/modernecotech/cylinder_seal/blob/main/.github/workflows/ci.yml) | Wider application and database verification for deployed components. |
+| OpenSourceRail | Versioned Baghdad geography, planning evidence and reproducible publication. [GIS exchange](https://github.com/modernecotech/OpenSourceRail/blob/main/docs/gis/README.md) | Survey, engineering and railway acceptance for the proposed works. |
+| OpenSourceDataCentre | Infrastructure design, assurance CI and a public archive restore receipt. [Current maturity](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/README.md#current-maturity) | A deployed EcoCollect service, tested tenant access and timed service recovery on a clean host. |
+
 ## What the projects can do together
 
 | Project | Responsibility | What the other projects can use |
@@ -58,3 +65,16 @@ Each README keeps its own introduction and adds a visible **How the projects wor
 Use EcoCollect's public repository as the shared reference for the consolidation plan and Baghdad runbook. Review public wording and licences with the maintainers. Link joint announcements to reviewed work, a tagged cross-project manifest and the appropriate public dossier. Check the rendered GitHub pages, README anchors and source links at each release. [EcoCollect on GitHub](https://github.com/modernecotech/EcoCollect)
 
 Use `main` as the delivery branch in all four repositories. Fetch it before integrating, stage the intended release files, and run the project and cross-repository checks. Keep unrelated working-tree edits separate. Deliver through a fast-forward or the repository's required merge process, then verify that GitHub `main` contains the tested commit. Record released companion revisions in the next EcoCollect reference manifest.
+
+## Release checks
+
+These jobs run on every pull request. Use their GitHub check names when configuring required status checks.
+
+| Project | GitHub checks | Responsible role and scope |
+| --- | --- | --- |
+| EcoCollect | `baghdad` | Integration maintainer for accepted pins, public handoffs, restore and restricted intake tests. |
+| Cylinder Seal | `civic-work-and-analytics` | Economic software maintainer for the civic-work adapter and analytics library. |
+| OpenSourceRail | `live-coherence`, `report` | Rail maintainers for specification coherence and standards evidence. Engineering workflows with path filters supply additional evidence for the relevant change. |
+| OpenSourceDataCentre | `Assurance Evidence Bundle`, `Dependency Vulnerability Audit` | Platform maintainers for workspace verification, scanner coverage and the independent dependency audit. |
+
+For an EcoCollect companion upgrade, run the candidate replay before changing the accepted manifest and attach the resulting execution receipt to the review. The accepted baseline runs on the proposed manifest in normal CI. [Upgrade replay](Baghdad_Reference_Run.md#test-a-companion-upgrade)

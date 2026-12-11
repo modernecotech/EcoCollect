@@ -1,43 +1,31 @@
-"""Check the Baghdad dossier's JSON interfaces against their published schemas."""
+"""Check public dossier or restricted evidence JSON against the Baghdad schemas."""
 
 import argparse
-import json
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
-
-
-SCHEMA_PATH = Path(__file__).resolve().parents[1] / "contracts/baghdad-v1.schema.json"
-ARTIFACT_SCHEMAS = {
-    "geo/geo-release.json": "geoRelease",
-    "civic-work-intake.json": "civicIntake",
-    "civic-work-review.json": "civicReview",
-    "bundle.json": "publicBundle",
-    "deployment/deployment-evidence.json": "deploymentEvidence",
-    "public-case-leads.json": "publicLeads",
-}
+from baghdad_contracts import PUBLIC_ARTIFACTS, check_public_dossier, check_restricted_file
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dossier", type=Path)
+    parser.add_argument("path", type=Path)
+    parser.add_argument("--kind", choices=("dossier", "field-case", "field-review"), default="dossier")
     args = parser.parse_args()
 
     try:
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        Draft202012Validator.check_schema(schema)
-        formats = FormatChecker(formats=("date", "uri"))
-        for relative_path, definition in ARTIFACT_SCHEMAS.items():
-            artifact = json.loads((args.dossier / relative_path).read_text(encoding="utf-8"))
-            validator = Draft202012Validator(
-                {"$defs": schema["$defs"], "$ref": f"#/$defs/{definition}"},
-                format_checker=formats,
-            )
-            for error in validator.iter_errors(artifact):
-                parser.exit(1, f"{relative_path} at {error.json_path}: {error.message}\n")
+        if args.kind == "dossier":
+            check_public_dossier(args.path)
+            print(f"Validated {len(PUBLIC_ARTIFACTS)} public Baghdad interfaces")
+        else:
+            definition = {"field-case": "fieldCase", "field-review": "fieldReview"}[args.kind]
+            check_restricted_file(args.path, definition)
+            print("Validated restricted Baghdad evidence structure")
+    except ImportError:
+        parser.exit(1, "Install requirements-ci.txt to check Baghdad contracts\n")
     except (KeyError, OSError, ValueError) as error:
-        parser.exit(1, f"Baghdad contract check: {error}\n")
-    print(f"Validated {len(ARTIFACT_SCHEMAS)} public Baghdad interfaces")
+        if args.kind == "dossier":
+            parser.exit(1, f"Baghdad contract check: {error}\n")
+        parser.exit(1, f"Restricted Baghdad {args.kind} failed structural validation\n")
 
 
 if __name__ == "__main__":
