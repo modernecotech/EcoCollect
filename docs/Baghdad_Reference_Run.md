@@ -48,6 +48,8 @@ The coverage figures describe published reporting areas. Use a locally reviewed 
 
 In May 2025, Kalima reported a signed Karrada collection contract. In early July, the Iraqi Media Network relayed the municipality's account of a signed three-year contract and a handover. Al-Mada named the reported operator. Later in July, Azzaman described signing as forthcoming. The procurement custodian must confirm which agreement covers the reported handover and provide the records for field review. [Public leads register](../data/baghdad/public-case-leads.json) · [May report](https://www.kalimaiq.org/news/details/39184) · [Al-Mada handover report](https://almadapaper.net/wp-content/uploads/2025/07/080720255938.pdf#page=4) · [Azzaman July report](https://www.azzaman-iraq.com/vrsfls/cntnt/file/66857.pdf#page=3)
 
+Baghdad Mayoralty's 2025 statistical report lists **254,067 tonnes of waste collected** for the Karrada municipal department. This is a full-year municipal total. Attribution to a particular contract, work order or receiving facility requires the linked records from the responsible custodians. Use the figure as public district context when reviewing a field packet. [Mayoralty statistical report, printed page 9](https://api.amanatbaghdad.gov.iq/files/2bcd79ee-b221-4c17-9c4e-73edb58a814a.pdf#page=10)
+
 ## Serve the accepted dossier
 
 The EcoCollect container loads the accepted public dossier into PostgreSQL and serves it at `GET /api/v1/baghdad/evidence`. The `/healthz` route checks that the service can read the expected evidence snapshot. The response retains the civic-work and settlement status from the accepted dossier.
