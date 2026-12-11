@@ -46,7 +46,7 @@ Help communities turn public resources into reliable services, productive local 
 | --- | --- |
 | Understand the programme | Use the project table above to identify who makes the decision you care about. |
 | Use a service | Read the [Karrada collection case](Baghdad_Collection_Case.md). Check whether your question concerns published evidence, a missed collection or a payment dispute. |
-| Supply or deliver work | Examine a [Rail supplier package](https://github.com/modernecotech/OpenSourceRail/blob/main/docs/book/47-three-products.md) with a workshop. Identify which drawing, inspection or repair requirement it needs before quoting. |
+| Supply or deliver work | Examine a [Rail supplier package](https://github.com/modernecotech/OpenSourceRail/blob/948411c8b00ee8b9bdc42314d97269c1bd654386/cities/Baghdad/engineering/simulation/audit-production-guide.md) with a workshop. Identify which drawing, inspection or repair requirement it needs before quoting. |
 | Plan or fund a project | Use the [investment and operating plan](EcoCollect_Integrated_Development_Plan.md) to compare existing provision, rehabilitation and new build with the same demand and cost assumptions. |
 | Build or operate the system | [Replay the accepted dossier](Baghdad_Reference_Run.md) and exercise the database restore before publishing a release. |
 
