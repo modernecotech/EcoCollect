@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!service/
+!service/public_evidence.py
+!service/requirements.txt
+!tools/
+!tools/baghdad-dossier.py
+!tools/baghdad_contracts.py
+!tools/civic_work.py
+!tools/companions.py
+!data/
+!data/baghdad/
+!data/baghdad/reference-run.json

@@ -8,6 +8,7 @@ EcoCollect is an environmental services and circular economy project. It covers 
 - [Baghdad integration and development plan](docs/EcoCollect_Integrated_Development_Plan.md)
 - [Consolidation plan for the four projects](docs/EcoCollect_Consolidation_Plan.md)
 - [Run the Baghdad public evidence dossier](docs/Baghdad_Reference_Run.md)
+- [Deploy and restore the public evidence API](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/backup-restore-test.md#baghdad-public-api-recovery)
 
 The specification records the earlier Samawah reference case. The development plan governs the Baghdad implementation sequence.
 

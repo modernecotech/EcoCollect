@@ -9,7 +9,7 @@ The first public baseline connects published municipal rows, mapped geography, c
 | EcoCollect | Accepted Baghdad dossier, companion upgrade replay and restricted intake checks. [Runbook](Baghdad_Reference_Run.md) | Authorised field delivery, custody, reconciliation and measured outcomes. |
 | Cylinder Seal | Civic-work assessment and analytics-library CI. [Workflow](https://github.com/modernecotech/cylinder_seal/blob/main/.github/workflows/ci.yml) | Wider application and database verification for deployed components. |
 | OpenSourceRail | Versioned Baghdad geography, planning evidence and reproducible publication. [GIS exchange](https://github.com/modernecotech/OpenSourceRail/blob/main/docs/gis/README.md) | Survey, engineering and railway acceptance for the proposed works. |
-| OpenSourceDataCentre | Infrastructure design, assurance CI and a public archive restore receipt. [Current maturity](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/README.md#current-maturity) | A deployed EcoCollect service, tested tenant access and timed service recovery on a clean host. |
+| OpenSourceDataCentre | Infrastructure design, assurance CI and a PostgreSQL-backed public API recovery rehearsal. [Recovery procedure](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/backup-restore-test.md#baghdad-public-api-recovery) | Cross-host recovery for the agreed service, restricted tenant access and approved recovery objectives. |
 
 ## What the projects can do together
 
