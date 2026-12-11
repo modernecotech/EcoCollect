@@ -13,12 +13,12 @@ import tempfile
 import zipfile
 
 from civic_work import RECORDS, review_intake
+from companions import default_workspace, reference, verify_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "data/baghdad/municipal-services-2025.json"
 PUBLIC_LEADS = ROOT / "data/baghdad/public-case-leads.json"
-REPOS = ("cylinder_seal", "OpenSourceRail", "OpenSourceDataCentre")
 PATH_COMPONENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
 
@@ -230,7 +230,8 @@ def build(workspace, output):
     if output.exists() or output.is_symlink():
         raise FileExistsError(f"output already exists: {output}")
     output.parent.mkdir(parents=True, exist_ok=True)
-    revisions = {name: run(workspace / name, "git", "rev-parse", "HEAD").strip() for name in REPOS}
+    revisions = verify_workspace(workspace)
+    source_revision = reference()["geography_source_revision"]
 
     with tempfile.TemporaryDirectory(prefix=".baghdad-", dir=output.parent) as temporary:
         stage = Path(temporary) / "dossier"
@@ -248,7 +249,10 @@ def build(workspace, output):
             "baseline_sha256": digest(baseline_file),
             "records": dict.fromkeys(RECORDS),
         })
-        run(workspace / "OpenSourceRail", "./osr", "gis", "release-baghdad", "--output", str(stage / "geo"))
+        run(
+            workspace / "OpenSourceRail", "./osr", "gis", "release-baghdad",
+            "--source-revision", source_revision, "--output", str(stage / "geo"),
+        )
         write_json(stage / "civic-work-review.json", review_intake(workspace, intake_file))
         files = ["municipal-baseline.json", PUBLIC_LEADS.name, "civic-work-intake.json", "civic-work-review.json"]
         files.extend(geo_files(stage, read_json(stage / "geo/geo-release.json")))
@@ -271,17 +275,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
     builder = subcommands.add_parser("build")
-    builder.add_argument("--workspace", type=Path, default=ROOT.parent)
+    builder.add_argument("--workspace", type=Path)
     builder.add_argument("output", type=Path)
     verifier = subcommands.add_parser("verify")
+    verifier.add_argument("--reference", action="store_true", help="Check the canonical bundle against the reference run")
     verifier.add_argument("output", type=Path)
     args = parser.parse_args()
 
     try:
         if args.command == "build":
-            build(args.workspace.resolve(), args.output.absolute())
+            build((args.workspace or default_workspace()).resolve(), args.output.absolute())
         else:
-            verify(args.output.resolve(strict=True))
+            output = args.output.resolve(strict=True)
+            baseline, geo, review, deployment = verify(output)
+            if args.reference:
+                record = reference()
+                bundle = read_json(output / "bundle.json")
+                if (
+                    digest(output / "bundle.json") != record["bundle_sha256"]
+                    or bundle["companion_revisions"] != record["companion_revisions"]
+                    or baseline["case_id"] != record["case_id"]
+                    or geo["source_revision"] != record["geography_source_revision"]
+                    or geo["publication_id"] != record["geography_publication_id"]
+                    or review["status"] != record["civic_work_status"]
+                    or review["settlement_status"] != record["settlement_status"]
+                    or deployment["verified_files"] != record["restore_verified_files"]
+                ):
+                    raise ValueError("the canonical bundle differs from the checked-in reference run")
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, zipfile.BadZipFile) as error:
         parser.exit(1, f"Baghdad dossier: {error}\n")
     print(f"{args.command} complete: {args.output}")

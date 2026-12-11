@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 
 from civic_work import RECORDS, review_intake
+from companions import REPOSITORIES, default_workspace, verify_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,7 +92,7 @@ def intake_for(packet):
 
 
 def review_case(source, output, workspace):
-    repositories = [ROOT, *(workspace / name for name in ("cylinder_seal", "OpenSourceRail", "OpenSourceDataCentre"))]
+    repositories = [ROOT, *(base / name for base in (ROOT.parent, workspace) for name in REPOSITORIES)]
     output = output.parent.resolve(strict=True) / output.name
     if any(output.is_relative_to(repo.resolve()) for repo in repositories):
         raise ValueError("write the restricted receipt outside the project checkouts")
@@ -106,6 +107,7 @@ def review_case(source, output, workspace):
 
     packet = json.loads(raw)
     intake = intake_for(packet)
+    verify_workspace(workspace, ("cylinder_seal",))
     with tempfile.TemporaryDirectory(prefix=".ecocollect-field-", dir=output.parent) as temp:
         temporary = Path(temp)
         intake_path = temporary / "intake.json"
@@ -147,10 +149,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--workspace", type=Path, default=ROOT.parent)
+    parser.add_argument("--workspace", type=Path)
     args = parser.parse_args()
     try:
-        review_case(args.packet, args.output, args.workspace.resolve())
+        review_case(args.packet, args.output, (args.workspace or default_workspace()).resolve())
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Field intake: {error}\n")
     print("Restricted field review written")

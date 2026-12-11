@@ -16,13 +16,25 @@
           "observation": "Reports the mayor's announcement of a signed solid-waste collection contract for the Karrada municipal area."
         },
         {
+          "title": "Iraqi Media Network relay of the Iraqi News Agency interview",
+          "date": "2025-07-07",
+          "url": "https://news.imn.iq/3986-%D8%A3%D9%85%D8%A7%D9%86%D8%A9-%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF-%D8%AF%D8%AE%D9%88%D9%84-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AE%D8%B5%D8%AE%D8%B5%D8%A9-%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%81%D8%A9-%D8%AD%D9%8A%D8%B2-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%81%D9%8A-%D9%85%D9%86%D8%B7%D9%82%D8%AA%D9%8A%D9%86.html",
+          "observation": "Quotes Baghdad's municipal media director reporting a Karrada handover to a private operator and a signed three-year contract."
+        },
+        {
+          "title": "Al-Mada reporting on the Karrada handover",
+          "date": "2025-07-08",
+          "url": "https://almadapaper.net/wp-content/uploads/2025/07/080720255938.pdf#page=4",
+          "observation": "Names كاردينيا as the company reported to have taken over Karrada cleaning services. The report attributes the handover to the municipal media director."
+        },
+        {
           "title": "Azzaman reporting on the Karrada contract",
           "date": "2025-07-27",
           "url": "https://www.azzaman-iraq.com/vrsfls/cntnt/file/66857.pdf#page=3",
           "observation": "Describes signing a Karrada solid-waste collection contract as forthcoming."
         }
       ],
-      "open_question": "Obtain the authoritative contract or procurement register entry and determine whether the two reports concern the same agreement. Confirm its dates, scope and current operating status with the custodian."
+      "open_question": "Obtain the authoritative contract or procurement register entry. Confirm which announcements refer to the same agreement and which agreement, if any, covers the reported July handover. Confirm its dates, scope and current operating status with the custodian."
     }
   ]
 }

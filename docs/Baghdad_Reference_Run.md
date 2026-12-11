@@ -4,17 +4,22 @@ The public evidence run joins real municipal statistics, actual mapped road and 
 
 ## Run it
 
-Use Python 3.13 and Cargo with `cylinder_seal`, `OpenSourceRail` and `OpenSourceDataCentre` beside `EcoCollect`. The first Cargo build may download the dependencies pinned by Cylinder Seal. Run these commands from the EcoCollect checkout.
+Use Python 3.13, Git and Rust 1.100.0. Run these commands from the EcoCollect checkout. The preparation command fetches the exact companion commits into a versioned directory under `build/companions`. The first Cargo build may download the dependencies pinned by Cylinder Seal.
 
 ```bash
+python3 tools/companions.py
 python3 tools/baghdad-dossier.py build build/baghdad
-python3 tools/baghdad-dossier.py verify build/baghdad
+python3 tools/baghdad-dossier.py verify --reference build/baghdad
+python3 -m pip install -r requirements-ci.txt
+python3 tools/check-contracts.py build/baghdad
 python3 -m unittest discover -s tests -v
 ```
 
-Use a fresh path to build another dossier. For a different checkout layout, pass `--workspace` to `build`. Verification uses the dossier files directly and can run without the companion checkouts. Start reading at `build/baghdad/README.md`.
+Use a fresh output path to build another dossier. For a different checkout layout, pass the same `--workspace` to the preparation and build commands. Existing checkouts at that location must match the pinned revisions and have clean tracked files. Verification uses the dossier files directly and can run without the companion checkouts. Use plain `verify` for older dossiers. Start reading at `build/baghdad/README.md`.
 
-The [reference run manifest](../data/baghdad/reference-run.json) records the tested companion commits, the OpenSourceRail publication ID and the verified bundle hashes. Compare it with the new run's bundle manifest before attributing any differences to the municipal data.
+The [reference run manifest](../data/baghdad/reference-run.json) records the tested companion commits, the OpenSourceRail publication ID and the locally verified bundle and archive hashes. The reference check compares the canonical bundle digest. The restore check compares the archive with its receipt and verifies every restored file. [EcoCollect CI](https://github.com/modernecotech/EcoCollect/actions/workflows/ci.yml) runs these checks and uploads the public dossier from each successful build.
+
+The [Baghdad v1 schemas](../contracts/baghdad-v1.schema.json) describe the current file interfaces, including the restricted field packet and review receipt. The dossier check validates each public interface by filename. The restricted reviewer checks evidence links and custody relationships offline.
 
 | Producer | Output | What the run verifies |
 | --- | --- | --- |
@@ -27,7 +32,7 @@ The data is transcribed from the Iraq Commission of Statistics and Geographic In
 
 The coverage figures describe published reporting areas. Use a locally reviewed boundary and verified schedules before drawing conclusions about any district or collection route. Confirm access restrictions, availability and authorised receiving points with the responsible operator. The rail layer describes a proposal. Its source geometry stays available for planning comparisons.
 
-The [public leads register](../data/baghdad/public-case-leads.json) records the Karrada collection lead. A May 2025 report described a signed contract, while a July report described signing as forthcoming. The dossier keeps the lead open for confirmation by the procurement custodian. The reported contract provides a place to ask for records and leaves the authority, funding, custody and settlement slots open. [May report](https://www.kalimaiq.org/news/details/39184) · [July report](https://www.azzaman-iraq.com/vrsfls/cntnt/file/66857.pdf#page=3)
+In May 2025, Kalima reported a signed Karrada collection contract. In early July, the Iraqi Media Network relayed the municipality's account of a signed three-year contract and a handover. Al-Mada named the reported operator. Later in July, Azzaman described signing as forthcoming. The procurement custodian must confirm which agreement covers the reported handover and provide the records for field review. [Public leads register](../data/baghdad/public-case-leads.json) · [May report](https://www.kalimaiq.org/news/details/39184) · [Al-Mada handover report](https://almadapaper.net/wp-content/uploads/2025/07/080720255938.pdf#page=4) · [Azzaman July report](https://www.azzaman-iraq.com/vrsfls/cntnt/file/66857.pdf#page=3)
 
 ## Evidence handoff for the first field case
 

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/modernecotech/EcoCollect/main/contracts/baghdad-v1.schema.json",
+  "title": "Baghdad evidence interfaces",
+  "oneOf": [
+    {"$ref": "#/$defs/geoRelease"},
+    {"$ref": "#/$defs/civicIntake"},
+    {"$ref": "#/$defs/civicReview"},
+    {"$ref": "#/$defs/publicBundle"},
+    {"$ref": "#/$defs/deploymentEvidence"},
+    {"$ref": "#/$defs/publicLeads"},
+    {"$ref": "#/$defs/fieldCase"},
+    {"$ref": "#/$defs/fieldReview"}
+  ],
+  "$defs": {
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"},
+    "path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*$"},
+    "area": {"enum": ["baghdad-mayoralty", "baghdad-outskirts"]},
+    "recordKind": {
+      "enum": ["local_authority", "funded_commitment", "assignment", "independent_verification", "receiving_receipt", "provider_confirmation"]
+    },
+    "recordSlots": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/recordKind"},
+      "required": ["local_authority", "funded_commitment", "assignment", "independent_verification", "receiving_receipt", "provider_confirmation"]
+    },
+    "missingRecords": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/recordKind"}},
+    "reviewStatus": {"enum": ["awaiting_partner_records", "document_review_required"]},
+    "settlementStatus": {"enum": ["not_evidenced", "reconciliation_required"]},
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "geoRelease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "city", "crs", "source_revision", "candidate_id", "evaluation_id", "publication_id", "source_files_sha256", "layers"],
+      "properties": {
+        "schema": {"const": "geo.release.v1"},
+        "city": {"const": "Baghdad"},
+        "crs": {"const": "OGC:CRS84"},
+        "source_revision": {"$ref": "#/$defs/commit"},
+        "candidate_id": {"$ref": "#/$defs/id"},
+        "evaluation_id": {"$ref": "#/$defs/id"},
+        "publication_id": {"$ref": "#/$defs/digest"},
+        "source_files_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/path"},
+          "additionalProperties": {"$ref": "#/$defs/digest"}
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "path", "sha256", "source_path", "status", "feature_count"],
+            "properties": {
+              "kind": {"enum": ["rail_planning", "roads", "water"]},
+              "path": {"$ref": "#/$defs/path"},
+              "sha256": {"$ref": "#/$defs/digest"},
+              "source_path": {"$ref": "#/$defs/path"},
+              "status": {"enum": ["observed", "proposed"]},
+              "feature_count": {"type": "integer", "minimum": 0},
+              "attribution": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["license", "name", "url"],
+                  "properties": {
+                    "license": {"type": "string", "minLength": 1},
+                    "name": {"type": "string", "minLength": 1},
+                    "url": {"type": "string", "format": "uri", "pattern": "^https://"}
+                  }
+                }
+              },
+              "source_build": {"type": "string"},
+              "use": {"type": "string"}
+            },
+            "if": {"properties": {"kind": {"const": "rail_planning"}}},
+            "then": {"properties": {"status": {"const": "proposed"}}},
+            "else": {"required": ["attribution", "source_build"], "properties": {"status": {"const": "observed"}}}
+          }
+        }
+      }
+    },
+    "civicIntake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "case_id", "baseline_sha256", "records"],
+      "properties": {
+        "schema": {"const": "civic-work.evidence.v1"},
+        "case_id": {"$ref": "#/$defs/id"},
+        "baseline_sha256": {"$ref": "#/$defs/digest"},
+        "records": {
+          "$ref": "#/$defs/recordSlots",
+          "additionalProperties": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]}
+        }
+      }
+    },
+    "civicReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "case_id", "baseline_sha256", "status", "missing_records", "settlement_status", "program_controls"],
+      "properties": {
+        "schema": {"const": "civic-work.review.v1"},
+        "case_id": {"$ref": "#/$defs/id"},
+        "baseline_sha256": {"$ref": "#/$defs/digest"},
+        "status": {"$ref": "#/$defs/reviewStatus"},
+        "missing_records": {"$ref": "#/$defs/missingRecords"},
+        "settlement_status": {"$ref": "#/$defs/settlementStatus"},
+        "program_controls": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_hours_per_week", "duplicate_risk_hold_threshold_bps", "requires_local_authority", "requires_supervisor", "requires_geotagged_evidence", "allow_payment_without_verification"],
+          "properties": {
+            "max_hours_per_week": {"type": "integer", "minimum": 0},
+            "duplicate_risk_hold_threshold_bps": {"type": "integer", "minimum": 0, "maximum": 10000},
+            "requires_local_authority": {"type": "boolean"},
+            "requires_supervisor": {"type": "boolean"},
+            "requires_geotagged_evidence": {"type": "boolean"},
+            "allow_payment_without_verification": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "publicBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "case_id", "data_class", "companion_revisions", "files"],
+      "properties": {
+        "schema": {"const": "ecocollect.bundle.v1"},
+        "case_id": {"$ref": "#/$defs/id"},
+        "data_class": {"const": "public"},
+        "companion_revisions": {
+          "type": "object",
+          "propertyNames": {"enum": ["cylinder_seal", "OpenSourceRail", "OpenSourceDataCentre"]},
+          "required": ["cylinder_seal", "OpenSourceRail", "OpenSourceDataCentre"],
+          "additionalProperties": {"$ref": "#/$defs/commit"}
+        },
+        "files": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/file"}}
+      }
+    },
+    "deploymentEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "case_id", "environment", "scope", "control_id", "status", "bundle_sha256", "backup_sha256", "verified_files"],
+      "properties": {
+        "schema": {"const": "deployment.evidence.v1"},
+        "case_id": {"$ref": "#/$defs/id"},
+        "environment": {"const": "local_existing_host"},
+        "scope": {"const": "public_evidence_bundle"},
+        "control_id": {"const": "COM_BACKUP"},
+        "status": {"const": "restore_verified"},
+        "bundle_sha256": {"$ref": "#/$defs/digest"},
+        "backup_sha256": {"$ref": "#/$defs/digest"},
+        "verified_files": {"type": "integer", "minimum": 1}
+      }
+    },
+    "publicLeads": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "data_class", "baseline_case_id", "leads"],
+      "properties": {
+        "schema": {"const": "ecocollect.public-case-leads.v1"},
+        "data_class": {"const": "public"},
+        "baseline_case_id": {"$ref": "#/$defs/id"},
+        "leads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "reporting_area_id", "status", "sources", "open_question"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "title": {"type": "string", "minLength": 1},
+              "reporting_area_id": {"$ref": "#/$defs/area"},
+              "status": {"const": "requires_custodian_confirmation"},
+              "open_question": {"type": "string", "minLength": 1},
+              "sources": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["title", "date", "url", "observation"],
+                  "properties": {
+                    "title": {"type": "string", "minLength": 1},
+                    "date": {"type": "string", "format": "date"},
+                    "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+                    "observation": {"type": "string", "minLength": 1}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fieldRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "custodian_id", "source_sha256", "links"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "custodian_id": {"$ref": "#/$defs/id"},
+        "source_sha256": {"$ref": "#/$defs/digest"},
+        "links": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/recordKind"},
+          "additionalProperties": {"$ref": "#/$defs/id"}
+        }
+      }
+    },
+    "fieldCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "data_class", "case_id", "reporting_area_id", "baseline_sha256", "records"],
+      "properties": {
+        "schema": {"const": "ecocollect.field-case.v1"},
+        "data_class": {"const": "restricted"},
+        "case_id": {"$ref": "#/$defs/id"},
+        "reporting_area_id": {"$ref": "#/$defs/area"},
+        "baseline_sha256": {"$ref": "#/$defs/digest"},
+        "records": {
+          "$ref": "#/$defs/recordSlots",
+          "additionalProperties": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/fieldRecord"}]}
+        }
+      }
+    },
+    "fieldReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "data_class", "case_id", "reporting_area_id", "packet_sha256", "baseline_sha256", "status", "missing_records", "settlement_status"],
+      "properties": {
+        "schema": {"const": "ecocollect.field-case-review.v1"},
+        "data_class": {"const": "restricted"},
+        "case_id": {"$ref": "#/$defs/id"},
+        "reporting_area_id": {"$ref": "#/$defs/area"},
+        "packet_sha256": {"$ref": "#/$defs/digest"},
+        "baseline_sha256": {"$ref": "#/$defs/digest"},
+        "status": {"$ref": "#/$defs/reviewStatus"},
+        "missing_records": {"$ref": "#/$defs/missingRecords"},
+        "settlement_status": {"$ref": "#/$defs/settlementStatus"}
+      }
+    }
+  }
+}

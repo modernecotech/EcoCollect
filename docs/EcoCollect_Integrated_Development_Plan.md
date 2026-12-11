@@ -49,7 +49,7 @@ The companion repos also exchange portfolio inputs through the dossier. OSR cont
 
 ## 3. Contracts to build first
 
-Start with files and an authenticated evidence export. Add automated outbox and inbox delivery once the same records can be replayed from a pinned manifest. Keep the initial schema, fixtures from approved records, compatibility matrix and integration runner together in `EcoCollect/specs/integration/` and `EcoCollect/integrations/`. Each companion maintains its own adapter mapping and tests near the producer or consumer. Extract a standalone shared package only when multiple implementations need it, with agreed ownership, licences and versioning.
+The [Baghdad v1 schemas](../contracts/baghdad-v1.schema.json) describe the initial file handoffs. The [reference run](Baghdad_Reference_Run.md) replays public evidence against exact companion revisions and checks the resulting files. Each companion maintains its domain logic, adapter mapping and tests near the producer or consumer. Start the operational exchange with an authenticated evidence export and add automated outbox and inbox delivery once approved private records can be replayed from a pinned manifest. The table below sets out the planned operational payloads.
 
 | Contract | First payload and direction | Boundary and fail behaviour |
 | --- | --- | --- |

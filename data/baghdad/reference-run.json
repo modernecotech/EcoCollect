@@ -3,9 +3,9 @@
   "case_id": "baghdad-municipal-services-2025",
   "scope": "public_evidence_bundle",
   "companion_revisions": {
-    "cylinder_seal": "015b6c9da1529b883a4dbf7b07712dd92110e82b",
-    "OpenSourceRail": "e15c3dcee09112ae22db5610196d0dd04aa7384f",
-    "OpenSourceDataCentre": "057daecb7a60bfe98943942c96c1059282a86a15"
+    "cylinder_seal": "253388b04fb87ad502367e85d11829a2fe999ce2",
+    "OpenSourceRail": "8566e140a8bbaf2c872d746586455826fe7822da",
+    "OpenSourceDataCentre": "7835da2b171a37248a9f2705291d354388953475"
   },
   "geography_source_revision": "1cdae0af9195221b8d133f994990fcc6c3a178bc",
   "geography_publication_id": "b9ed32b34392a7b0e79ac7dd113fcd0a7454e8c299ab887d8560ba40cb1b49ff",
@@ -17,8 +17,8 @@
     "deployment.evidence.v1",
     "ecocollect.public-case-leads.v1"
   ],
-  "bundle_sha256": "29e505d7715783b905b353cc6692ccbc840cbbdeef41c1043c4aab43d1d727bd",
-  "backup_sha256": "6b6e45467e24e019b470cb47cafed6f23aaa6c75f4af12cb04b9a9c2fbc18e85",
+  "bundle_sha256": "691fecf4fbb0ea88dcc51ea8b86638e2704358e9ffa0f82fe9c12010b611a0d4",
+  "backup_sha256": "c007dade32c417bcb171b866917eb158fd6fdf8ee7e3b3dc227715c90d4dcdc4",
   "restore_verified_files": 9,
   "civic_work_status": "awaiting_partner_records",
   "settlement_status": "not_evidenced"
