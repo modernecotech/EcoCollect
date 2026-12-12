@@ -1,14 +1,16 @@
 # EcoCollect
 
-EcoCollect simulates how a community funds, delivers and maintains environmental services. Its Baghdad digital twins connect collection and material custody to civic-work finance, a proposed railway and a locally operated data service. Published data sets the baseline. The simulator supplies the people, work orders, assets, disputes and payments for each scenario.
+EcoCollect models waste collection, material recovery and the cash, electricity, water and labour needed to keep services running. Published records set the scale. The work orders, households, disruptions and payments in the scenarios are simulated.
 
-**[Baghdad and Kisumu city workbench](studies/city-twins-r2/GUIDE.md).** Explore the full proposed Baghdad railway, compare neighbourhood collection and recovery options, and follow their effects on budgets, workshops and households. [Download the offline Arabic–English release](https://github.com/modernecotech/EcoCollect/releases/download/city-twins-2026-12-r2/City-Twins-2026-12-R2.zip), extract it and open `index.html`. The [source register](studies/city-twins-r2/sources.json) identifies the observations and assumptions behind the simulated results.
+## Choose a scale
 
-**[Explore the Baghdad digital twins](twin/README.md).** Compare existing provision, workshop rehabilitation and fleet expansion through a receiving closure, equipment failure, budget cut or power outage. The public service image serves the interactive dashboard at `/baghdad/twin`.
+| Question | Start here | Scope |
+| --- | --- | --- |
+| Can Karrada keep collecting during a closure, outage or budget cut? | [Baghdad district dashboard](twin/README.md) at `/baghdad/twin` | One service year. Trucks and the proposed Airport rail service compete for repair slots. |
+| What would change if the city bought a different collection service? | [Baghdad and Kisumu workbench](studies/city-twins-r2/GUIDE.md) and [sources](studies/city-twins-r2/sources.json) | City Twins R2 covers 2027–2046. Its Baghdad account includes the full proposed metropolitan railway and the local records service. |
+| Which investments keep working when power or funding runs short? | [Iraq resource model](national/README.md) and [national comparison](https://github.com/modernecotech/cylinder_seal/tree/main/national) | For 2027–2051, Cylinder Seal imports one reconciled Baghdad account. Adding district simulations to it would duplicate services. |
 
-[Read the public Karrada evidence](docs/Baghdad_Collection_Case.md) to see the data behind the simulation. [Find your task in the four-project roadmap](docs/EcoCollect_Consolidation_Plan.md#from-the-public-case-to-an-operating-service).
-
-**[Iraq national resource study](national/README.md).** The national comparison uses the reconciled Baghdad account from City Twins R2. EcoCollect supplies the physical assumptions and resource equations. The original city release remains independently reproducible.
+For offline city comparisons, [download the Arabic–English release](https://github.com/modernecotech/EcoCollect/releases/download/city-twins-2026-12-r2/City-Twins-2026-12-R2.zip), extract it and open `index.html`. For the underlying records, see the [public Karrada evidence](docs/Baghdad_Collection_Case.md) and [four-project roadmap](docs/EcoCollect_Consolidation_Plan.md#from-the-public-case-to-an-operating-service).
 
 ## Project documents
 
@@ -22,11 +24,13 @@ The specification records the earlier Samawah reference case. The development pl
 
 ## How the projects work together
 
-EcoCollect is the proposed field service layer. It connects municipal needs to funded work, verifies what was delivered and records where collected materials went.
+Trace a power shortage from [the electricity allocation](national/README.md#how-shortages-affect-computing) to [the equipment a host can replace five years later](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready#what-happens-after-power-returns).
 
-- **Cylinder Seal** provides civic-work, investment and benefit-audit models for assessing service evidence and reconciling what was funded, paid and achieved. [Cylinder Seal](https://github.com/modernecotech/cylinder_seal)
-- **OpenSourceRail** provides Baghdad planning data and methods for comparing access, lifecycle costs and local supplier options. [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail)
-- **OpenSourceDataCentre** provides hosting, deployment and recovery methods for operating the services and protecting their records. [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre)
+- **EcoCollect** estimates how much power and water each activity receives and how much returned material can displace purchases.
+- **[OpenSourceRail](https://github.com/modernecotech/OpenSourceRail/tree/main/cities/Baghdad)** supplies the Baghdad network used in the city account. National comparisons carry its costs and energy once.
+- **[OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre)** tests recovery of the public evidence service. Its separate business AI model uses delivered electricity and collected fees.
+- **[Cylinder Seal](https://github.com/modernecotech/cylinder_seal/tree/main/national)** connects service delivery to cash, jobs and households. Compare [maintenance and replacement](https://github.com/modernecotech/cylinder_seal/tree/main/national/upkeep) with [pairs sharing one budget](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy).
+- **[platform-automation](https://github.com/modernecotech/platform-automation/blob/main/execution_receipts/transition.py)** checks balances and shortage responses. Passing these checks leaves the local prices, skills and demand to be verified.
 
 The runnable Baghdad baseline links published municipal records to mapped geography, a civic-work intake review and a verified local backup restore. A full service case depends on authorised funding, work, receiving and payment records. [Run and verification instructions](docs/Baghdad_Reference_Run.md)
 

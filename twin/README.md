@@ -4,6 +4,12 @@ What happens to collections, train services and payments if a receiving facility
 
 **Open the dashboard.** On the deployed EcoCollect service, visit `/baghdad/twin`. For offline use, download `baghdad-digital-twin` from a successful CI run and open `index.html`. Pick a disruption to compare investments, then select an option and day to see the work order and its receiving and settlement records. [EcoCollect CI artifacts](https://github.com/modernecotech/EcoCollect/actions/workflows/ci.yml)
 
+## Which Baghdad model should I use?
+
+Use this dashboard to follow one district's daily queue and payments. Each run includes the same proposed Airport service. Adding districts would count that service several times. The [City Twins R2 workbench](../studies/city-twins-r2/GUIDE.md) reconciles a local service with the full metropolitan railway. The [national account](../national/README.md) takes one R2 case through 2051.
+
+A district outage delays recording and settlement. The [recorded restore time](https://github.com/modernecotech/OpenSourceDataCentre/blob/main/docs/commissioning/evidence/baghdad-clean-host-recovery.json) covers a staged recovery with files already transferred. The outage and battery duration are assumptions. For the separate question of how electricity rationing limits business AI and equipment renewal, use the [national power example](../national/README.md#how-shortages-affect-computing).
+
 ## What the reference run shows
 
 At the published Karrada collection volume, all three options have zero median backlog at year end under normal conditions. Looking at **when** the service falls behind changes the decision. The table shows medians from 128 simulated years per option using seed 2025. A tonne arriving today and still waiting at the end of tomorrow contributes two tonne-days.
