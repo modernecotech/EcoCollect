@@ -8,6 +8,8 @@ EcoCollect simulates how a community funds, delivers and maintains environmental
 
 [Read the public Karrada evidence](docs/Baghdad_Collection_Case.md) to see the data behind the simulation. [Find your task in the four-project roadmap](docs/EcoCollect_Consolidation_Plan.md#from-the-public-case-to-an-operating-service).
 
+**[Iraq national resource study](national/README.md).** The national comparison uses the reconciled Baghdad account from City Twins R2. EcoCollect supplies the physical assumptions and resource equations. The original city release remains independently reproducible.
+
 ## Project documents
 
 - [Integrated development specification](docs/EcoCollect_Integrated_Development_Specification.md)
