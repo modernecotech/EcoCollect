@@ -2,6 +2,8 @@
 
 EcoCollect models waste collection, material recovery and the cash, electricity, water and labour needed to keep services running. Published records set the scale. The work orders, households, disruptions and payments in the scenarios are simulated.
 
+Follow [one season of restoration](national/README.md#how-much-of-a-restored-site-survives) from funded work to surviving habitat in the [national society comparison](https://github.com/modernecotech/cylinder_seal/tree/main/national/society).
+
 ## Choose a scale
 
 | Question | Start here | Scope |

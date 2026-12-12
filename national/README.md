@@ -46,3 +46,9 @@ PYTHONPATH=national python3 -B ../OpenSourceDataCentre/scripts/iraq_power_exampl
 ```
 
 To regenerate only the five extension rows, run `python3 -B national/extend_city.py` and review `git diff -- national/city-tail.csv`. The [national snapshot manifest](https://github.com/modernecotech/cylinder_seal/blob/main/national/inputs/snapshots.json) records accepted revisions. After an intentional model revision, refresh snapshots in Cylinder Seal, rerun its tests and regenerate comparisons. Keep the released R2 files and receipts intact.
+
+## How much of a restored site survives?
+
+The [habitat account](habitat.py) carries mature, newly treated and degraded hectares between seasons. Start with 60 healthy hectares on a 100 ha site. At 10% loss, 54 survive. Even a crew able to treat 90 hectares can start only 46. With half establishing and no further losses, next season opens up to 77 healthy hectares. The [test](../tests/test_habitat.py) checks this lag and the site boundary.
+
+[Cylinder Seal’s society comparison](https://github.com/modernecotech/cylinder_seal/tree/main/national/society) supplies funded work, available hours, drought pressure and establishment assumptions. These are illustrative equivalent hectares. Interpreting them as changes to an actual Iraqi marsh would require mapped extent, field observations, water quality and a local succession model.
