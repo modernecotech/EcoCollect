@@ -1,0 +1,10 @@
+# Simulation service catalogue
+
+| Edition | Status and user | Onboarding and support | Price basis and exit |
+|---|---|---|---|
+| Portable local | Executed on one workstation; open the Arabic or English HTML offline. | Extract the archive. Use the five public views or replay with Python. Assisted sessions can use the printable brief and the district kit. The local operator retains the files and chooses a support contact. | No hosted subscription or committed price. Software, time, hardware and electricity are local costs. All CSV, Parquet, JSON, GeoJSON, source references and receipts can be copied to other equipment. |
+| Shared institution | Sizing scenario for a university or planning office; the loopback container and database rehearsal run locally. | Provide a maintained host and administrator, name a steward and reviewer, choose retention and record-access policy, and test restoration using the same scientific release. | The workload table models compute cores, bandwidth, storage, grid electricity, cooling, support hours and replacement allowance for an assumed study rate. An actual quote would also need internet, hardware, premises, backup and operator terms. |
+| Regional service | Capacity and cost scenario. A region can vary analyst concurrency, archived studies and retention. | Establish an accountable operator; size the service using measured workloads, separated tenant permissions and recovery objectives. Periodic scientific replay and request handling have different verification criteria. | Local profile inputs and workload assumptions determine the modeled annual cost. The [local two-tenant exercise](../tenant-check.json) tests database row isolation. Independent-host recovery, production identity management, staffing and service-level commitments require separate verification. Export the same documented formats. |
+
+[Workload and model outputs](../results/workload.csv) · [Deployment profile](profile.json) · [Native database drill](../recovery.json) · [Institutional workflows and governance checks](../governance-check.json)
+

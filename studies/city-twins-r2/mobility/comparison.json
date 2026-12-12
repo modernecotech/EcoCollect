@@ -1,0 +1,29 @@
+{
+  "six_minutes": {
+    "assumed_requested_journeys": 3360170,
+    "served_journeys": 3335052,
+    "left_after_final_opportunity": 25118,
+    "queue_person_minutes": 47081136.0,
+    "workings": 2880,
+    "train_km": 126091.601277575,
+    "grid_kwh": 2680224.5391563517
+  },
+  "twelve_minutes": {
+    "assumed_requested_journeys": 3360170,
+    "served_journeys": 2665801,
+    "left_after_final_opportunity": 694369,
+    "queue_person_minutes": 441884046.0,
+    "workings": 1440,
+    "train_km": 63045.8006387875,
+    "grid_kwh": 1340112.2695781759
+  },
+  "six_minutes_with_failure": {
+    "assumed_requested_journeys": 3360170,
+    "served_journeys": 3270859,
+    "left_after_final_opportunity": 89311,
+    "queue_person_minutes": 84018462.0,
+    "workings": 2560,
+    "train_km": 112081.42335784444,
+    "grid_kwh": 2382421.8125834237
+  }
+}

@@ -1,0 +1,246 @@
+[
+  {
+    "files": [
+      "metropolitan/inputs/baghdad.json"
+    ],
+    "classification": "reported and transcribed",
+    "date_or_period": "2025",
+    "units": "metric tonnes collected",
+    "coverage": "17 Baghdad municipal reporting rows; Karrada used to scale the new operational sample",
+    "source": "https://api.amanatbaghdad.gov.iq/files/2bcd79ee-b221-4c17-9c4e-73edb58a814a.pdf#page=10",
+    "transformation_and_applicability": "254067/365 t/day, 8% scenario sample. The three study origins illustrate operating geography and do not allocate measured demand. Direct primary PDF fetch failed again during this release.",
+    "licence": "Municipal reuse terms unresolved; source and pinned EcoCollect transcription identified."
+  },
+  {
+    "files": [
+      "data/baghdad-stations.csv",
+      "configs/baghdad.json"
+    ],
+    "classification": "historical municipal questionnaire and historical composition",
+    "date_or_period": "JICA January 2022; composition January–August 2021",
+    "units": "t/day; % arriving at disposal",
+    "coverage": "Baghdad, 9 formal transfer stations",
+    "source": "https://openjicareport.jica.go.jp/pdf/12367256.pdf",
+    "transformation_and_applicability": "Table 4-9 supplies design and survey throughput. Fig. 4-6 gives 42% organic, 21% plastic, 21% paper, 5% metals, 5% glass, 6% other. Historical wet/dry composition transferred to modeled incoming loads. Karrada throughput share and facility location are illustrative. Matched table columns via web source; full PDF download timed out.",
+    "licence": "Extracted facts. Publisher rights apply to original report."
+  },
+  {
+    "files": [
+      "configs/kisumu.json"
+    ],
+    "classification": "reported estimate",
+    "date_or_period": "2022 report",
+    "units": "400 t/day generated",
+    "coverage": "city of Kisumu",
+    "source": "https://www.kenyanews.go.ke/kisumu-partners-on-waste-management/",
+    "transformation_and_applicability": "Independent cross-reference: NEMA ESIA works package 2 lot 1, November 2021, https://www.nema.go.ke/images/Docs/EIA_1970-1979/ESIA_1971%20%20WORKS%20PACKAGE%202%20LOT%201_NOVEMBER%202021-min.pdf ; 12% model sample. Generation and collection use different denominators.",
+    "licence": "Reported public numeric fact."
+  },
+  {
+    "files": [
+      "configs/kisumu.json"
+    ],
+    "classification": "historical composition estimate",
+    "date_or_period": "2024 report",
+    "units": "mass %",
+    "coverage": "Kisumu urban generation",
+    "source": "https://www.wiego.org/sites/default/files/reports/files/First%20report%20Recycling%20Networks%20%26%20Waste%20Governance%20Recycling%20Networks.pdf#page=37",
+    "transformation_and_applicability": "65% organic. Remaining 26% dry and 9% residual split is an assumption.",
+    "licence": "Historical estimate with attribution."
+  },
+  {
+    "files": [
+      "configs/KE.json",
+      "configs/kisumu.json"
+    ],
+    "classification": "historical case values transferred to scenario",
+    "date_or_period": "8 February 2023",
+    "units": "KES/kg; KES/household/month; opening hours",
+    "coverage": "Maendeleo centre and reported household fee range, Kisumu",
+    "source": "https://maarifa.cog.go.ke/index.php/county-initiatives/kisumu-county-establishes-maendeleo-waste-recovery-center-enhance-waste-recovery",
+    "transformation_and_applicability": "Transfers 22 buy / 35 sell to eligible dry output and informal purchases; 07:00–18:00 window; sample cohort fees 100,300,500 from reported 100–500 range. Centre coordinates and citywide prices are unverified. No inflation adjustment.",
+    "licence": "Derived parameters attributed to Council of Governors, Kenya."
+  },
+  {
+    "files": [
+      "data/tigris.csv"
+    ],
+    "classification": "observed historical monthly mean discharge",
+    "date_or_period": "water years 1974, 1990 and 2002",
+    "units": "m³/s",
+    "coverage": "USGS IRQ_T18, Tigris at Baghdad",
+    "source": "https://pubs.usgs.gov/ds/540/pdf/ds540.pdf#page=122",
+    "transformation_and_applicability": "Selected three complete historical series. October to September, monthly discharge × actual seconds × hypothetical authority share. Do not infer a present water entitlement or a whole-basin forecast.",
+    "licence": "USGS public-domain federal publication."
+  },
+  {
+    "files": [
+      "data/station-membership.csv"
+    ],
+    "classification": "derived spatial intersection",
+    "date_or_period": "municipal layer updated April 2025",
+    "units": "point-in-polygon class",
+    "coverage": "15 Baghdad municipal polygons and 256 proposed station points",
+    "source": "https://www.arcgis.com/home/item.html?id=4d6dbe2857e74ca4a8851bc915372063",
+    "transformation_and_applicability": "Source layer from web map a7880dfac9dd468696e1ac4c46d55e51, owner CIP_2024. Original source SHA-256 69c87fc667e8a7867139665b6e9c0ae839c6b7c34c24c8f584a9da8ffb1ef3ee. Recompute with boundaries.py and the layer download. Boundary date/authority, differing reporting rows and edge conventions limit interpretation.",
+    "licence": "Source has no explicit licence field. Only derived site memberships distributed."
+  },
+  {
+    "files": [
+      "configs/programme.json"
+    ],
+    "classification": "transferred emission factor",
+    "date_or_period": "15 January 2025",
+    "units": "kg CO2 per US gallon",
+    "coverage": "mobile diesel combustion",
+    "source": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf#page=2",
+    "transformation_and_applicability": "10.21 kg CO2/US gal divided by 3.785411784 for kg/L; applied to modeled fuel only. Vehicle manufacture, fuel supply and landfill emissions excluded.",
+    "licence": "US EPA public source."
+  },
+  {
+    "files": [
+      "metropolitan/inputs/rail.json"
+    ],
+    "classification": "derived engineering and service planning",
+    "date_or_period": "publication b9ed32b3, constant 2026 prices",
+    "units": "km, stations, trainsets, GWh, USD",
+    "coverage": "full proposed Baghdad network",
+    "source": "https://github.com/modernecotech/OpenSourceRail/blob/b09c4baba5da2f2bd29751f7176107cfa57427a6/cities/Baghdad/METROPOLITAN-DELIVERY.md",
+    "transformation_and_applicability": "Four cumulative phases reuse the same asset IDs. All depots and tooling priced at first rail phase, stations by count, vehicles by fleet, remaining scopes by km. The full phase recovers the original installed cost. No field acceptance or engineering approval.",
+    "licence": "See metropolitan/inputs/rail-licensing.md."
+  },
+  {
+    "files": [
+      "data/kisumu-lines.csv",
+      "data/kisumu-energy_budget.csv"
+    ],
+    "classification": "derived planning study",
+    "date_or_period": "OpenSourceRail b09c4ba",
+    "units": "km, places/h, kWh/year",
+    "coverage": "5 local railway planning lines, Kisumu",
+    "source": "https://github.com/modernecotech/OpenSourceRail/blob/b09c4baba5da2f2bd29751f7176107cfa57427a6/cities/catalogue/east-africa/Kenya/Kisumu/engineering/outline",
+    "transformation_and_applicability": "Local outline tables retained with source IDs. Separate from the small services case; no Baghdad railway capacity transferred to Kenya.",
+    "licence": "OpenSourceRail path-specific terms."
+  },
+  {
+    "files": [
+      "configs/IQ.json",
+      "configs/KE.json",
+      "configs/policy.json",
+      "configs/factory.json",
+      "configs/programme.json",
+      "configs/mobility.json"
+    ],
+    "classification": "scenario assumption except separately sourced entries",
+    "date_or_period": "constant scenario prices, 2026",
+    "units": "units encoded in field names",
+    "coverage": "bounded hypothetical studies",
+    "source": "local configuration",
+    "transformation_and_applicability": "Fares, incomes, deployment, financing, exchange rates, material capture, detours, wages, shop productivity, qualification, opens, macro policy and treatment are editable assumptions. No assertion about current tax law or supplier qualification. Electricity = OSDC country example USD price times scenario exchange rate.",
+    "licence": "New scenario configuration. Referenced OSDC profiles are linked in the earlier source register."
+  },
+  {
+    "files": [
+      "data/baghdad-map.json.gz"
+    ],
+    "classification": "mapped, generalised",
+    "date_or_period": "source PMTiles build 20261024",
+    "units": "WGS84 degrees",
+    "coverage": "city extract",
+    "source": "https://github.com/modernecotech/OpenSourceRail/blob/b09c4baba5da2f2bd29751f7176107cfa57427a6/cities/catalogue/west-asia/Iraq/Baghdad/map-context.json.gz",
+    "transformation_and_applicability": "Retain roads, places and boundaries. Connected component minimises largest snapping gap. Straight connectors and bidirectional access are scenario assumptions. Archive source digest 21ab8f69f933ee84e32158f3b5de54d29d5fea8518183457856d2745e6c78168",
+    "licence": [
+      {
+        "license": "ODbL Produced Work",
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "license": "Public domain",
+        "name": "Natural Earth",
+        "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+      },
+      {
+        "license": "Basemap compilation; source attribution retained",
+        "name": "Protomaps",
+        "url": "https://protomaps.com"
+      }
+    ]
+  },
+  {
+    "files": [
+      "data/baghdad-weather.json"
+    ],
+    "classification": "gridded reanalysis",
+    "date_or_period": "2023–2025",
+    "units": "monthly mean mm/day and °C",
+    "coverage": "single MERRA-2 grid point near baghdad",
+    "source": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=44.42&latitude=33.3&start=2023&end=2025&format=JSON",
+    "transformation_and_applicability": "Retain complete POWER API response. Compare 2023–24 seasonal mean against withheld 2025. Repeat 2025 monthly forcing in the scenario.",
+    "licence": "NASA POWER / MERRA-2, acknowledge NASA POWER project."
+  },
+  {
+    "files": [
+      "data/baghdad-station.json"
+    ],
+    "classification": "station observation",
+    "date_or_period": "2025",
+    "units": "°C daily mean",
+    "coverage": "GSOD BAGHDAD INTERNATIONAL AIRPORT, IZ",
+    "source": "https://noaa-gsod-pds.s3.amazonaws.com/2025/40650099999.csv",
+    "transformation_and_applicability": "Daily temperature F to C, rounded to 0.001. Retain raw SHA and station coordinates. Compare adequately observed months (≥15 days) to the gridded mean. Source products may share underlying observations.",
+    "licence": "NOAA NCEI GSOD public data."
+  },
+  {
+    "files": [
+      "data/kisumu-map.json.gz"
+    ],
+    "classification": "mapped, generalised",
+    "date_or_period": "source PMTiles build 20261024",
+    "units": "WGS84 degrees",
+    "coverage": "city extract",
+    "source": "https://github.com/modernecotech/OpenSourceRail/blob/b09c4baba5da2f2bd29751f7176107cfa57427a6/cities/catalogue/east-africa/Kenya/Kisumu/map-context.json.gz",
+    "transformation_and_applicability": "Retain roads, places and boundaries. Connected component minimises largest snapping gap. Straight connectors and bidirectional access are scenario assumptions. Archive source digest 2dd145d1f36393147aadb2ffc83632571307da8b9f823244f36b118d54f04b26",
+    "licence": [
+      {
+        "license": "ODbL Produced Work",
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "license": "Public domain",
+        "name": "Natural Earth",
+        "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+      },
+      {
+        "license": "Basemap compilation; source attribution retained",
+        "name": "Protomaps",
+        "url": "https://protomaps.com"
+      }
+    ]
+  },
+  {
+    "files": [
+      "data/kisumu-weather.json"
+    ],
+    "classification": "gridded reanalysis",
+    "date_or_period": "2023–2025",
+    "units": "monthly mean mm/day and °C",
+    "coverage": "single MERRA-2 grid point near kisumu",
+    "source": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=34.76&latitude=-0.1&start=2023&end=2025&format=JSON",
+    "transformation_and_applicability": "Retain complete POWER API response. Compare 2023–24 seasonal mean against withheld 2025. Repeat 2025 monthly forcing in the scenario.",
+    "licence": "NASA POWER / MERRA-2, acknowledge NASA POWER project."
+  },
+  {
+    "files": [
+      "data/kisumu-station.json"
+    ],
+    "classification": "station observation",
+    "date_or_period": "2025",
+    "units": "°C daily mean",
+    "coverage": "GSOD KISUMU, KE",
+    "source": "https://noaa-gsod-pds.s3.amazonaws.com/2025/63708099999.csv",
+    "transformation_and_applicability": "Daily temperature F to C, rounded to 0.001. Retain raw SHA and station coordinates. Compare adequately observed months (≥15 days) to the gridded mean. Source products may share underlying observations.",
+    "licence": "NOAA NCEI GSOD public data."
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "uri": "https://example.invalid/simulation/ocds",
+  "version": "1.1",
+  "publishedDate": "2027-01-01T00:00:00Z",
+  "publisher": {
+    "name": "City twins simulation publisher"
+  },
+  "releases": [
+    {
+      "ocid": "ocds-213czf-SIM-BGD-R2",
+      "id": "ocds-213czf-SIM-BGD-R2-planning-1",
+      "date": "2027-01-01T00:00:00Z",
+      "tag": [
+        "planning"
+      ],
+      "initiationType": "tender",
+      "language": "en",
+      "parties": [
+        {
+          "id": "sim-buyer",
+          "name": "Simulated Baghdad infrastructure buyer",
+          "roles": [
+            "buyer"
+          ]
+        }
+      ],
+      "buyer": {
+        "id": "sim-buyer",
+        "name": "Simulated Baghdad infrastructure buyer"
+      },
+      "planning": {
+        "rationale": "Simulated planning exercise for track and walkways on the existing metropolitan plan.",
+        "budget": {
+          "id": "SIM-track",
+          "projectID": "oc4ids-bu9hgi-SIM-BGD-R2",
+          "amount": {
+            "amount": 628487825,
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  ]
+}

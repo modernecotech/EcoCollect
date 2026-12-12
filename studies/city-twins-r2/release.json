@@ -1,0 +1,60 @@
+{
+  "schema": "city-twin.release/2",
+  "id": "city-twins-2026-12-r2",
+  "date": "2026-12-11",
+  "data_class": "simulation",
+  "application_image_id": "sha256:8a5612679fc712d0dd49d060d3daa1e77819c7290a1c6cccd5a496a5d3526bdf",
+  "base_image": "python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+  "deployment_profile_sha256": "ccdd65659b368bf5013303c7eec559b036b4ea721115677cde29878a459e2b5f",
+  "dockerfile_sha256": "71f4b905f62a4468c0c4b75c7386d00346b3c3688bb11888dc8283d7b615bb78",
+  "dataset_register_sha256": "04a7700bc2a41976fb7703202afd1cbf69b2febc77a3d077aa0d5eb1cfac6b9a",
+  "scenario_input_sha256": {
+    "IQ.json": "022429866141e7cfa7f7193438ed07ebb46f6389bf6b1fc96aadcc2df8388f81",
+    "KE.json": "ef72b5e9be9a1a4aeaae1826d454d3d8cfe01e1f5d55975e8a0c47c1b500a483",
+    "baghdad.json": "b4a996cd0123d9ce6e8542b5805d7a7d2d2fa2d6327ad536006d56394c985520",
+    "benchmark-basis.json": "1e6ad4f3fe2f776ab81bc7d01295d9e12fcff871eb1d1a09c28fbd0f56566f79",
+    "factory.json": "6f06a52ec4505e77c5ac32337fad9bfed2d4c91d6529cd76ec2c670136b8b463",
+    "kisumu.json": "7016726290895ac4face5ee8b36357a13214b14ef0b8dba4d5dbd5fb1787b8e0",
+    "mobility.json": "da7d79b971e57c2209138ff3059075181c27bf6ed77dd9c6f2328c5db398f863",
+    "policy.json": "146c812f8ba76b615f3bb2b3d41bc83fdccc46cb763f1057102903c3529a7f85",
+    "programme.json": "3f5e908473717c5a4293cf1ff63396ebef89017e95f435d666126ec811e406dd"
+  },
+  "domain_inputs": {
+    "baghdad-map.json.gz": "d0d3239af5987ac3ce1bc2dd706c4f316396eef2a281571e5268084dd7297ddc",
+    "baghdad-station.json": "18aac048d28fd9a9a6f8402bac41be8036920e4d2d4c9a8852c8ebb004486003",
+    "baghdad-stations.csv": "344c0dde4a37664b61a51509c78f5ac45ec90f34a3fc8ce6b50e6f5247242ccb",
+    "baghdad-weather.json": "be29e9f516a17abdda24afc824be0f1d76bff8d3a2425c17cd930955c799d064",
+    "kisumu-map.json.gz": "7e5fdcf3a7a8ca6f7be2ddbf3c6b4aa697b77b2b4f5948ef76da652136e7c5f4",
+    "kisumu-station.json": "a483e90dedbe6756991a533bdd26e81c246577ad8e50d59d9360d791aaa68b29",
+    "kisumu-weather.json": "c34fd2dd35485180fb203e84e036b0609658716a1aaccd6f028b67b284b910c1",
+    "tigris.csv": "fae85dd1f7362ef80e157dd6aac3e121c020e5d1405b8a7077974584a090eb55"
+  },
+  "metropolitan_parent_sha256": "4d8cf99bc5fb5573284772c4791b8b9139e7b5358fb8f9c5f1cda407169a9acd",
+  "result_receipt_sha256": "547ce2ec03c355ecc250600cb691b3485ad507e42d0c3767515c0b870538f5b7",
+  "postgres_rehearsal_sha256": "8646e92cfb0061363ec8d25de634d866dceb44982e00bbef961464f8e672842a",
+  "public_api_sha256": "c6d95e0c5eaecb53a68f0ada6c9ff1217dd0ea4a4a15cf45074ae8d84c6fa849",
+  "schema_versions": [
+    "city-twin.run/2",
+    "city-twin.publication/2",
+    "OCDS 1.1.5",
+    "OC4IDS 0.9.5"
+  ],
+  "upstream_github_evidence_sha256": "4be5d8b1ceb22061c5bf523915462f5902ec86d9a458a3b9534e0f08389a9820",
+  "local_test_evidence": "validation.json",
+  "rollback": "Activate the archived predecessor or re-promote its content-addressed database snapshot. recovery.json records both switches.",
+  "operational_scope": "Scientific release and locally tested image. No upstream repository publication or image registry push.",
+  "supplement_sha256": {
+    "mobility/assumptions.json": "1934554ab2d6346246b7ab32091fa5febf79fc56c78e1d03883c7976f4d2a105",
+    "mobility/line_day.py": "4f77ee92a5d105fd7ec1db8667fd3fa839d318988a1ee231f2474ea9dfbf5625",
+    "mobility/comparison.json": "efbee360ba7b52e589ff110bec08d81d15201e3923965b24775b4174be864675",
+    "mobility/planning-day.csv": "58ce8dc17c464c0a819fa8ae9768b295fffb5e382b9340ab442337a8a0e32eb6",
+    "mobility/hourly.csv": "a06c60fb1db169a6ed80a653bbcd063f2d6ee2617d3df6584e6c4e1f0995c10f",
+    "tenant-check.json": "ded719320d1ed3d9a8c0023f17c33966300eebf311378ead1f980c1e409674fe",
+    "portability-check.json": "13664dc5531e495b10ed0a739578b358e54529cf3770d887435a1400de6ee3df",
+    "dispatch-comparison.json": "f3fc9d23f7a1751b52ee5e93e2b0b91d59d200e79157ac2c26762b00c1f3b32a",
+    "standards/ocds-simulation.json": "74b1116e58129e9f25f4e103a90b5ac34d86fc15dcefc886655cbee64fb0a370",
+    "standards/oc4ids-simulation.json": "e608d775ceb1df77ed9ba968e2a2f9d12eb63734c803de35abf9b0a985d47e72",
+    "media/chart-data.csv": "8bfc5a4e87d83b645828e5fed90c20f2c314c6908202a18c6acb6243aaecebcf",
+    "media/collection-waiting.png": "60e0d061dcf4e98124829e875a8a8141f23995080c892b875e1abbd997ab80c6"
+  }
+}

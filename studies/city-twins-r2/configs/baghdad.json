@@ -1,0 +1,33 @@
+{
+  "slug": "baghdad",
+  "country": "IQ",
+  "label": "Baghdad",
+  "lat": 33.3,
+  "lon": 44.42,
+  "anchor": "collected",
+  "reported_t_day": 696.0739726027397,
+  "sample_share": 0.08,
+  "baseline_gate_share": 0.87,
+  "materials": [
+    0.42,
+    0.52,
+    0.06
+  ],
+  "origins": [
+    "الكرادة",
+    "حي بابل",
+    "حي الوحدة"
+  ],
+  "facilities": [
+    "النضال",
+    "Camp Sarah"
+  ],
+  "shift_hours": 8,
+  "center_capacity_t_day": 270,
+  "center_share": 0.3,
+  "recyclate_buy_lcu_kg": 80,
+  "recyclate_sell_lcu_kg": 125,
+  "households": 3600,
+  "facility_location_class": "Hypothetical receiving points anchored at mapped place labels. No facility address or throughput at these points has been verified.",
+  "source_year": 2025
+}

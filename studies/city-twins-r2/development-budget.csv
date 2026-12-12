@@ -1,0 +1,9 @@
+work_package,deliverable,assumed_person_hours,illustrative_usd_per_hour,illustrative_cost_usd,basis
+Data preparation,identify boundaries and assess facility and weather coverage,120,45,5400,planning allowance pending local quotations
+Domain modelling,calibrate collection access water and rail phasing,180,65,11700,planning allowance pending independent review
+Software and reproducibility,integrate replay release workflow and model interfaces,100,65,6500,planning allowance
+Public communication,Arabic editing print preparation and assisted workshops,64,45,2880,planning allowance
+Independent review,economic engineering and language review,64,75,4800,planning allowance
+Compute and hosting,benchmark archive and run institutional edition,1,300,300,illustrative one-off USD allowance
+Maintenance,quarterly data refresh and release checks for one year,96,55,5280,recurring allowance
+

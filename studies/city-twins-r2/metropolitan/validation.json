@@ -1,0 +1,21 @@
+{
+  "release": "baghdad-metropolitan-comparison-v1",
+  "date_utc": "2026-12-11",
+  "reference_environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "elapsed_seconds_one_full_run": 6.977,
+    "peak_child_rss_kib_linux": 34548,
+    "scope": "Four municipal/metropolitan options, 40 years, 108 financial re-price cases, source checks and HTML rendering. Existing local bytes, one run, warm filesystem. Excludes companion studies and optional exports."
+  },
+  "checks": {
+    "offline_replay_and_threshold_rerun": "passed",
+    "annual_amounts_and_material_balances": "passed",
+    "all_relative_workbench_links": "passed",
+    "chrome_arabic_english_switch_date_and_price": "passed",
+    "duckdb_csv_and_parquet_all_rows_equal": "passed",
+    "mcp_stdio_list_and_call_three_tools": "passed",
+    "historical_dossier_shared_receipt_schema": "passed"
+  },
+  "empirical_status": "District totals calibrate scale. Differing national survey total unresolved; comparative forecasts and Arabic usability await independent review."
+}

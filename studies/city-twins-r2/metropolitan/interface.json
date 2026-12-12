@@ -1,0 +1,60 @@
+{
+  "schema": "baghdad-study-interface/1",
+  "release": "baghdad-metropolitan-comparison-v1",
+  "geographic_reference_system": "OGC:CRS84 (longitude, latitude)",
+  "calendar": "Gregorian, actual daily dates; 2025 airport temperature shape repeated by month/day; rail uses a typical design year",
+  "currency": "constant 2026 USD; illustrative transfers described in README",
+  "entries": [
+    {
+      "owner": "OpenSourceRail",
+      "key": "candidate_id and publication_id",
+      "input": "inputs/rail.json, inputs/rail.geojson",
+      "output": "line IDs, unique sites, train-km/year, grid GWh/year, capex, opex and renewals by service age",
+      "status": "derived planning design, operating timetable and physical acceptance open"
+    },
+    {
+      "owner": "EcoCollect",
+      "key": [
+        "district",
+        "date",
+        "option"
+      ],
+      "input": "annual gate tonnes by district; maximum temperature, margin, facility access and recovery share",
+      "output": "daily queue, accepted, recovered, disposed, invoice and offline records",
+      "status": "reported annual anchor; hypothetical day-level operations"
+    },
+    {
+      "owner": "Cylinder Seal (source of civic rule); standalone study (cash model)",
+      "key": [
+        "year",
+        "option"
+      ],
+      "input": "invoice, settlement lag, wages, capex, fares, purchases, renewals and sale receipts",
+      "output": "annual cash, receivables, public envelope gap, crew-hour roster lower bound and workshop wage component",
+      "status": "bounded cash illustration; no financial service connection"
+    },
+    {
+      "owner": "OpenSourceDataCentre (example parameters); standalone study (workload model)",
+      "key": [
+        "year",
+        "option"
+      ],
+      "input": "positive invoices per year, assumed processing and storage, PUE, tariff and support hours",
+      "output": "storage increment in bytes across copies, facility kWh, annual hosting cost",
+      "status": "workload estimate; metering and live recovery outside this release"
+    },
+    {
+      "owner": "platform-automation",
+      "input": "inputs/dossier-receipt.json",
+      "output": "validates against inputs/evidence-receipt-schema.json",
+      "status": "applies to historical evidence receipt; standalone city receipts have their own schema identifier"
+    }
+  ],
+  "tools": [
+    "source_register",
+    "inspect_account",
+    "challenge_recovery"
+  ],
+  "published": "results",
+  "units_reference": "CSV headings encode units. tonne means metric tonne; tonne-day is a tonne in the closing queue for one day. PV is discounted to the start of 2027."
+}

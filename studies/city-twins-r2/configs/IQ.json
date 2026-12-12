@@ -1,0 +1,23 @@
+{
+  "currency": "IQD",
+  "price_year": 2026,
+  "quote_lcu_per_usd": 1310,
+  "wage_lcu_h": 5200,
+  "equipment_import_share": 0.55,
+  "annual_interest": 0.06,
+  "example_scenario_tax_rate": 0.08,
+  "income_month_lcu": [
+    420000,
+    900000,
+    2100000
+  ],
+  "electricity_lcu_kwh": 157.2,
+  "diesel_lcu_l": 850,
+  "fee_month_lcu": [
+    2000,
+    6000,
+    12000
+  ],
+  "budget_lcu_y": 650000000,
+  "scope": "Assumed constant scenario prices and finance parameters. Kenya household fees span the 2023 county report. Exchange, income, tax, credit and wage figures are illustrative."
+}

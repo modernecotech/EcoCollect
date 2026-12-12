@@ -1,0 +1,2126 @@
+[
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "existing",
+    "shock": "normal",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-existing",
+      "quoted_usd": 0.0,
+      "authorised_on": null,
+      "delivery_and_inspection_on": null,
+      "repair_slots_added": 0,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 0.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253866.334,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 200.666
+      },
+      "peak_backlog_t": {
+        "p05": 380.984,
+        "p50": 636.848,
+        "p95": 1313.133
+      },
+      "backlog_tonne_days": {
+        "p05": 12855.156,
+        "p50": 21835.676,
+        "p95": 46028.604
+      },
+      "returned_t": {
+        "p05": 546.867,
+        "p50": 1038.932,
+        "p95": 1448.435
+      },
+      "repair_jobs": {
+        "p05": 344.35,
+        "p50": 378.0,
+        "p95": 402.3
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 4999554.418,
+        "p50": 5021431.34,
+        "p95": 5029460.421
+      },
+      "pending_usd": {
+        "p05": 51715.329,
+        "p50": 59008.04,
+        "p95": 78795.662
+      },
+      "committed_including_capital_usd": {
+        "p05": 5077326.683,
+        "p50": 5081340.0,
+        "p95": 5081340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 647.7,
+        "p50": 1035.0,
+        "p95": 1557.25
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.276,
+        "p50": 4.388,
+        "p95": 4.528
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3977660.1,
+        "p50": 3990221.5,
+        "p95": 3999551.5
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2332897648.8,
+        "p50": 2340264909.5,
+        "p95": 2345736954.75
+      },
+      "rail_offered_places": {
+        "p05": 115417925.0,
+        "p50": 115783500.0,
+        "p95": 116054610.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42052.828,
+        "p50": 42186.026,
+        "p95": 42284.806
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "rehabilitation",
+    "shock": "normal",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-rehabilitation",
+      "quoted_usd": 35000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-01-22",
+      "repair_slots_added": 1,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 35000.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253925.859,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 141.141
+      },
+      "peak_backlog_t": {
+        "p05": 278.237,
+        "p50": 439.643,
+        "p95": 787.991
+      },
+      "backlog_tonne_days": {
+        "p05": 10000.891,
+        "p50": 14440.438,
+        "p95": 25433.28
+      },
+      "returned_t": {
+        "p05": 543.926,
+        "p50": 1034.59,
+        "p95": 1453.929
+      },
+      "repair_jobs": {
+        "p05": 346.7,
+        "p50": 381.0,
+        "p95": 407.0
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 5001135.682,
+        "p50": 5021617.72,
+        "p95": 5029460.421
+      },
+      "pending_usd": {
+        "p05": 51715.329,
+        "p50": 58448.32,
+        "p95": 79230.941
+      },
+      "committed_including_capital_usd": {
+        "p05": 5113517.171,
+        "p50": 5116340.0,
+        "p95": 5116340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 371.1,
+        "p50": 597.5,
+        "p95": 856.0
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.276,
+        "p50": 4.388,
+        "p95": 4.528
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3994561.7,
+        "p50": 4000784.5,
+        "p95": 4006187.85
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2342810437.2,
+        "p50": 2346460109.5,
+        "p95": 2349629174.35
+      },
+      "rail_offered_places": {
+        "p05": 115908800.0,
+        "p50": 116089750.0,
+        "p95": 116248230.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42231.68,
+        "p50": 42297.609,
+        "p95": 42355.352
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "expansion",
+    "shock": "normal",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-expansion",
+      "quoted_usd": 250000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-03-02",
+      "repair_slots_added": 0,
+      "trucks_added": 5,
+      "receiving_kg_per_day_added": 100000
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 250000.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253971.611,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 95.389
+      },
+      "peak_backlog_t": {
+        "p05": 186.243,
+        "p50": 309.196,
+        "p95": 558.957
+      },
+      "backlog_tonne_days": {
+        "p05": 4372.447,
+        "p50": 7104.266,
+        "p95": 12578.239
+      },
+      "returned_t": {
+        "p05": 539.362,
+        "p50": 1039.382,
+        "p95": 1458.951
+      },
+      "repair_jobs": {
+        "p05": 397.35,
+        "p50": 428.5,
+        "p95": 453.65
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 5001957.579,
+        "p50": 5022444.07,
+        "p95": 5029591.261
+      },
+      "pending_usd": {
+        "p05": 51689.87,
+        "p50": 58584.56,
+        "p95": 79065.947
+      },
+      "committed_including_capital_usd": {
+        "p05": 5329432.224,
+        "p50": 5331340.0,
+        "p95": 5331340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 819.85,
+        "p50": 1270.0,
+        "p95": 1837.65
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.277,
+        "p50": 4.39,
+        "p95": 4.532
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3970666.25,
+        "p50": 3984458.0,
+        "p95": 3995510.2
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2328795755.95,
+        "p50": 2336884617.0,
+        "p95": 2343366732.8
+      },
+      "rail_offered_places": {
+        "p05": 115221645.0,
+        "p50": 115619000.0,
+        "p95": 115934105.0
+      },
+      "rail_energy_mwh": {
+        "p05": 41981.313,
+        "p50": 42126.09,
+        "p95": 42240.9
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "existing",
+    "shock": "equipment-failure",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-existing",
+      "quoted_usd": 0.0,
+      "authorised_on": null,
+      "delivery_and_inspection_on": null,
+      "repair_slots_added": 0,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 0.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253866.334,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 200.666
+      },
+      "peak_backlog_t": {
+        "p05": 1131.415,
+        "p50": 2122.999,
+        "p95": 3758.731
+      },
+      "backlog_tonne_days": {
+        "p05": 43237.462,
+        "p50": 112749.625,
+        "p95": 247067.624
+      },
+      "returned_t": {
+        "p05": 545.08,
+        "p50": 1044.931,
+        "p95": 1448.013
+      },
+      "repair_jobs": {
+        "p05": 352.7,
+        "p50": 386.0,
+        "p95": 408.95
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 4999554.418,
+        "p50": 5021431.34,
+        "p95": 5029460.421
+      },
+      "pending_usd": {
+        "p05": 51715.329,
+        "p50": 59008.04,
+        "p95": 78795.662
+      },
+      "committed_including_capital_usd": {
+        "p05": 5077326.683,
+        "p50": 5081340.0,
+        "p95": 5081340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 802.35,
+        "p50": 1189.5,
+        "p95": 1745.65
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.278,
+        "p50": 4.388,
+        "p95": 4.527
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3973131.45,
+        "p50": 3986207.5,
+        "p95": 3995880.3
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2330241595.75,
+        "p50": 2337910699.0,
+        "p95": 2343583795.95
+      },
+      "rail_offered_places": {
+        "p05": 115286045.0,
+        "p50": 115675350.0,
+        "p95": 115946355.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42004.777,
+        "p50": 42146.622,
+        "p95": 42245.363
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "rehabilitation",
+    "shock": "equipment-failure",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-rehabilitation",
+      "quoted_usd": 35000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-01-22",
+      "repair_slots_added": 1,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 35000.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253925.859,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 141.141
+      },
+      "peak_backlog_t": {
+        "p05": 603.662,
+        "p50": 985.816,
+        "p95": 1602.983
+      },
+      "backlog_tonne_days": {
+        "p05": 17399.386,
+        "p50": 31449.174,
+        "p95": 68959.039
+      },
+      "returned_t": {
+        "p05": 554.667,
+        "p50": 1039.572,
+        "p95": 1447.705
+      },
+      "repair_jobs": {
+        "p05": 356.35,
+        "p50": 390.0,
+        "p95": 415.65
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 5001135.682,
+        "p50": 5021617.72,
+        "p95": 5029460.421
+      },
+      "pending_usd": {
+        "p05": 51715.329,
+        "p50": 58448.32,
+        "p95": 79230.941
+      },
+      "committed_including_capital_usd": {
+        "p05": 5113517.171,
+        "p50": 5116340.0,
+        "p95": 5116340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 490.0,
+        "p50": 722.5,
+        "p95": 932.65
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.276,
+        "p50": 4.391,
+        "p95": 4.529
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3992620.5,
+        "p50": 3997815.5,
+        "p95": 4003394.25
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2341671923.25,
+        "p50": 2344718790.5,
+        "p95": 2347990727.95
+      },
+      "rail_offered_places": {
+        "p05": 115855145.0,
+        "p50": 116002250.0,
+        "p95": 116165000.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42212.131,
+        "p50": 42265.729,
+        "p95": 42325.027
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "expansion",
+    "shock": "equipment-failure",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-expansion",
+      "quoted_usd": 250000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-03-02",
+      "repair_slots_added": 0,
+      "trucks_added": 5,
+      "receiving_kg_per_day_added": 100000
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 250000.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253971.611,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 95.389
+      },
+      "peak_backlog_t": {
+        "p05": 444.667,
+        "p50": 1066.206,
+        "p95": 2706.25
+      },
+      "backlog_tonne_days": {
+        "p05": 9655.401,
+        "p50": 24289.164,
+        "p95": 101502.972
+      },
+      "returned_t": {
+        "p05": 552.61,
+        "p50": 1039.805,
+        "p95": 1448.171
+      },
+      "repair_jobs": {
+        "p05": 405.0,
+        "p50": 435.0,
+        "p95": 459.0
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 5001957.579,
+        "p50": 5022444.07,
+        "p95": 5029591.261
+      },
+      "pending_usd": {
+        "p05": 51689.87,
+        "p50": 58584.56,
+        "p95": 79065.947
+      },
+      "committed_including_capital_usd": {
+        "p05": 5329432.224,
+        "p50": 5331340.0,
+        "p95": 5331340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 973.8,
+        "p50": 1434.5,
+        "p95": 2033.6
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.278,
+        "p50": 4.39,
+        "p95": 4.532
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3965944.15,
+        "p50": 3980537.0,
+        "p95": 3991670.55
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2326026244.3,
+        "p50": 2334584950.5,
+        "p95": 2341114777.4
+      },
+      "rail_offered_places": {
+        "p05": 115084480.0,
+        "p50": 115503850.0,
+        "p95": 115826340.0
+      },
+      "rail_energy_mwh": {
+        "p05": 41931.337,
+        "p50": 42084.135,
+        "p95": 42201.635
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "existing",
+    "shock": "receiving-closure",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-existing",
+      "quoted_usd": 0.0,
+      "authorised_on": null,
+      "delivery_and_inspection_on": null,
+      "repair_slots_added": 0,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 0.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253866.334,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 200.666
+      },
+      "peak_backlog_t": {
+        "p05": 4684.061,
+        "p50": 5046.868,
+        "p95": 5765.852
+      },
+      "backlog_tonne_days": {
+        "p05": 303439.683,
+        "p50": 395464.135,
+        "p95": 531140.876
+      },
+      "returned_t": {
+        "p05": 572.182,
+        "p50": 1053.555,
+        "p95": 1440.87
+      },
+      "repair_jobs": {
+        "p05": 344.35,
+        "p50": 378.0,
+        "p95": 402.3
+      },
+      "disputed_orders": {
+        "p05": 19.35,
+        "p50": 27.5,
+        "p95": 38.0
+      },
+      "settled_usd": {
+        "p05": 4999554.418,
+        "p50": 5021431.19,
+        "p95": 5029460.421
+      },
+      "pending_usd": {
+        "p05": 51715.329,
+        "p50": 59008.04,
+        "p95": 78795.662
+      },
+      "committed_including_capital_usd": {
+        "p05": 5077326.683,
+        "p50": 5081340.0,
+        "p95": 5081340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 647.7,
+        "p50": 1035.0,
+        "p95": 1557.25
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.271,
+        "p50": 4.387,
+        "p95": 4.528
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3977660.1,
+        "p50": 3990221.5,
+        "p95": 3999551.5
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2332897648.8,
+        "p50": 2340264909.5,
+        "p95": 2345736954.75
+      },
+      "rail_offered_places": {
+        "p05": 115417925.0,
+        "p50": 115783500.0,
+        "p95": 116054610.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42052.828,
+        "p50": 42186.026,
+        "p95": 42284.806
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "rehabilitation",
+    "shock": "receiving-closure",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-rehabilitation",
+      "quoted_usd": 35000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-01-22",
+      "repair_slots_added": 1,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 35000.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253925.859,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 141.141
+      },
+      "peak_backlog_t": {
+        "p05": 4684.061,
+        "p50": 4979.058,
+        "p95": 5410.038
+      },
+      "backlog_tonne_days": {
+        "p05": 278147.713,
+        "p50": 352370.137,
+        "p95": 456875.134
+      },
+      "returned_t": {
+        "p05": 562.83,
+        "p50": 1054.715,
+        "p95": 1446.96
+      },
+      "repair_jobs": {
+        "p05": 346.7,
+        "p50": 381.0,
+        "p95": 407.0
+      },
+      "disputed_orders": {
+        "p05": 19.35,
+        "p50": 27.5,
+        "p95": 38.0
+      },
+      "settled_usd": {
+        "p05": 5001135.682,
+        "p50": 5021617.72,
+        "p95": 5029460.421
+      },
+      "pending_usd": {
+        "p05": 51715.329,
+        "p50": 58448.32,
+        "p95": 79230.941
+      },
+      "committed_including_capital_usd": {
+        "p05": 5113517.171,
+        "p50": 5116340.0,
+        "p95": 5116340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 371.1,
+        "p50": 597.5,
+        "p95": 856.0
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.272,
+        "p50": 4.388,
+        "p95": 4.527
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3994561.7,
+        "p50": 4000784.5,
+        "p95": 4006187.85
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2342810437.2,
+        "p50": 2346460109.5,
+        "p95": 2349629174.35
+      },
+      "rail_offered_places": {
+        "p05": 115908800.0,
+        "p50": 116089750.0,
+        "p95": 116248230.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42231.68,
+        "p50": 42297.609,
+        "p95": 42355.352
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "expansion",
+    "shock": "receiving-closure",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-expansion",
+      "quoted_usd": 250000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-03-02",
+      "repair_slots_added": 0,
+      "trucks_added": 5,
+      "receiving_kg_per_day_added": 100000
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 250000.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253971.611,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 95.389
+      },
+      "peak_backlog_t": {
+        "p05": 4571.65,
+        "p50": 4918.782,
+        "p95": 5284.888
+      },
+      "backlog_tonne_days": {
+        "p05": 181234.699,
+        "p50": 235447.264,
+        "p95": 302811.615
+      },
+      "returned_t": {
+        "p05": 570.074,
+        "p50": 1046.802,
+        "p95": 1450.456
+      },
+      "repair_jobs": {
+        "p05": 397.35,
+        "p50": 428.5,
+        "p95": 453.65
+      },
+      "disputed_orders": {
+        "p05": 19.35,
+        "p50": 27.5,
+        "p95": 38.0
+      },
+      "settled_usd": {
+        "p05": 5001957.579,
+        "p50": 5022444.07,
+        "p95": 5029591.261
+      },
+      "pending_usd": {
+        "p05": 51689.87,
+        "p50": 58584.56,
+        "p95": 79065.947
+      },
+      "committed_including_capital_usd": {
+        "p05": 5329432.224,
+        "p50": 5331340.0,
+        "p95": 5331340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 819.85,
+        "p50": 1270.0,
+        "p95": 1837.65
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.274,
+        "p50": 4.387,
+        "p95": 4.527
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3970666.25,
+        "p50": 3984458.0,
+        "p95": 3995510.2
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2328795755.95,
+        "p50": 2336884617.0,
+        "p95": 2343366732.8
+      },
+      "rail_offered_places": {
+        "p05": 115221645.0,
+        "p50": 115619000.0,
+        "p95": 115934105.0
+      },
+      "rail_energy_mwh": {
+        "p05": 41981.313,
+        "p50": 42126.09,
+        "p95": 42240.9
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "existing",
+    "shock": "budget-cut",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-existing",
+      "quoted_usd": 0.0,
+      "authorised_on": null,
+      "delivery_and_inspection_on": null,
+      "repair_slots_added": 0,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 4390277.76,
+    "capital_usd": 0.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 219513.888,
+        "p50": 219513.888,
+        "p95": 219513.888
+      },
+      "closing_backlog_t": {
+        "p05": 34553.112,
+        "p50": 34553.112,
+        "p95": 34553.112
+      },
+      "peak_backlog_t": {
+        "p05": 34553.112,
+        "p50": 34553.112,
+        "p95": 34553.112
+      },
+      "backlog_tonne_days": {
+        "p05": 862425.267,
+        "p50": 899868.138,
+        "p95": 933984.671
+      },
+      "returned_t": {
+        "p05": 487.606,
+        "p50": 858.456,
+        "p95": 1293.77
+      },
+      "repair_jobs": {
+        "p05": 344.35,
+        "p50": 378.0,
+        "p95": 402.3
+      },
+      "disputed_orders": {
+        "p05": 17.0,
+        "p50": 24.0,
+        "p95": 33.65
+      },
+      "settled_usd": {
+        "p05": 4390277.76,
+        "p50": 4390277.76,
+        "p95": 4390277.76
+      },
+      "pending_usd": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "committed_including_capital_usd": {
+        "p05": 4390277.76,
+        "p50": 4390277.76,
+        "p95": 4390277.76
+      },
+      "rail_cancelled_trips": {
+        "p05": 647.7,
+        "p50": 1035.0,
+        "p95": 1557.25
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.266,
+        "p50": 4.385,
+        "p95": 4.532
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3977660.1,
+        "p50": 3990221.5,
+        "p95": 3999551.5
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2332897648.8,
+        "p50": 2340264909.5,
+        "p95": 2345736954.75
+      },
+      "rail_offered_places": {
+        "p05": 115417925.0,
+        "p50": 115783500.0,
+        "p95": 116054610.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42052.828,
+        "p50": 42186.026,
+        "p95": 42284.806
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "rehabilitation",
+    "shock": "budget-cut",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-rehabilitation",
+      "quoted_usd": 35000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-01-22",
+      "repair_slots_added": 1,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 4390277.76,
+    "capital_usd": 35000.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 217763.888,
+        "p50": 217763.888,
+        "p95": 217763.888
+      },
+      "closing_backlog_t": {
+        "p05": 36303.112,
+        "p50": 36303.112,
+        "p95": 36303.112
+      },
+      "peak_backlog_t": {
+        "p05": 36303.112,
+        "p50": 36303.112,
+        "p95": 36303.112
+      },
+      "backlog_tonne_days": {
+        "p05": 947039.671,
+        "p50": 981608.79,
+        "p95": 1006980.876
+      },
+      "returned_t": {
+        "p05": 477.469,
+        "p50": 855.433,
+        "p95": 1297.834
+      },
+      "repair_jobs": {
+        "p05": 346.7,
+        "p50": 381.0,
+        "p95": 407.0
+      },
+      "disputed_orders": {
+        "p05": 17.0,
+        "p50": 24.0,
+        "p95": 33.3
+      },
+      "settled_usd": {
+        "p05": 4355277.76,
+        "p50": 4355277.76,
+        "p95": 4355277.76
+      },
+      "pending_usd": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "committed_including_capital_usd": {
+        "p05": 4390277.76,
+        "p50": 4390277.76,
+        "p95": 4390277.76
+      },
+      "rail_cancelled_trips": {
+        "p05": 371.1,
+        "p50": 597.5,
+        "p95": 856.0
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.271,
+        "p50": 4.387,
+        "p95": 4.525
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3994561.7,
+        "p50": 4000784.5,
+        "p95": 4006187.85
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2342810437.2,
+        "p50": 2346460109.5,
+        "p95": 2349629174.35
+      },
+      "rail_offered_places": {
+        "p05": 115908800.0,
+        "p50": 116089750.0,
+        "p95": 116248230.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42231.68,
+        "p50": 42297.609,
+        "p95": 42355.352
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "expansion",
+    "shock": "budget-cut",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-expansion",
+      "quoted_usd": 250000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-03-02",
+      "repair_slots_added": 0,
+      "trucks_added": 5,
+      "receiving_kg_per_day_added": 100000
+    },
+    "funding_usd": 4390277.76,
+    "capital_usd": 250000.0,
+    "hosting": {
+      "downtime_hours": 0.0,
+      "facility_kwh": 21900.0,
+      "electricity_usd": 2628.0
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 207013.888,
+        "p50": 207013.888,
+        "p95": 207013.888
+      },
+      "closing_backlog_t": {
+        "p05": 47053.112,
+        "p50": 47053.112,
+        "p95": 47053.112
+      },
+      "peak_backlog_t": {
+        "p05": 47053.112,
+        "p50": 47053.112,
+        "p95": 47053.112
+      },
+      "backlog_tonne_days": {
+        "p05": 1577750.142,
+        "p50": 1623256.496,
+        "p95": 1657294.528
+      },
+      "returned_t": {
+        "p05": 433.245,
+        "p50": 822.283,
+        "p95": 1203.856
+      },
+      "repair_jobs": {
+        "p05": 397.35,
+        "p50": 428.5,
+        "p95": 453.65
+      },
+      "disputed_orders": {
+        "p05": 16.35,
+        "p50": 23.0,
+        "p95": 31.0
+      },
+      "settled_usd": {
+        "p05": 4140277.76,
+        "p50": 4140277.76,
+        "p95": 4140277.76
+      },
+      "pending_usd": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "committed_including_capital_usd": {
+        "p05": 4390277.76,
+        "p50": 4390277.76,
+        "p95": 4390277.76
+      },
+      "rail_cancelled_trips": {
+        "p05": 819.85,
+        "p50": 1270.0,
+        "p95": 1837.65
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.274,
+        "p50": 4.385,
+        "p95": 4.517
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3970666.25,
+        "p50": 3984458.0,
+        "p95": 3995510.2
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2328795755.95,
+        "p50": 2336884617.0,
+        "p95": 2343366732.8
+      },
+      "rail_offered_places": {
+        "p05": 115221645.0,
+        "p50": 115619000.0,
+        "p95": 115934105.0
+      },
+      "rail_energy_mwh": {
+        "p05": 41981.313,
+        "p50": 42126.09,
+        "p95": 42240.9
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "existing",
+    "shock": "grid-outage",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-existing",
+      "quoted_usd": 0.0,
+      "authorised_on": null,
+      "delivery_and_inspection_on": null,
+      "repair_slots_added": 0,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 0.0,
+    "hosting": {
+      "downtime_hours": 47.00105722222222,
+      "facility_kwh": 21782.497356944445,
+      "electricity_usd": 2613.8996828333334
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253866.334,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 200.666
+      },
+      "peak_backlog_t": {
+        "p05": 380.984,
+        "p50": 636.848,
+        "p95": 1313.133
+      },
+      "backlog_tonne_days": {
+        "p05": 12855.156,
+        "p50": 21835.676,
+        "p95": 46028.604
+      },
+      "returned_t": {
+        "p05": 546.867,
+        "p50": 1038.932,
+        "p95": 1448.435
+      },
+      "repair_jobs": {
+        "p05": 344.35,
+        "p50": 378.0,
+        "p95": 402.3
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 4999554.418,
+        "p50": 5021431.34,
+        "p95": 5029460.421
+      },
+      "pending_usd": {
+        "p05": 51715.329,
+        "p50": 59008.04,
+        "p95": 78795.662
+      },
+      "committed_including_capital_usd": {
+        "p05": 5077326.683,
+        "p50": 5081340.0,
+        "p95": 5081340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 647.7,
+        "p50": 1035.0,
+        "p95": 1557.25
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.29,
+        "p50": 4.404,
+        "p95": 4.543
+      },
+      "offline_orders_replayed": {
+        "p05": 2.0,
+        "p50": 2.0,
+        "p95": 2.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3977660.1,
+        "p50": 3990221.5,
+        "p95": 3999551.5
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2332897648.8,
+        "p50": 2340264909.5,
+        "p95": 2345736954.75
+      },
+      "rail_offered_places": {
+        "p05": 115417925.0,
+        "p50": 115783500.0,
+        "p95": 116054610.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42052.828,
+        "p50": 42186.026,
+        "p95": 42284.806
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "rehabilitation",
+    "shock": "grid-outage",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-rehabilitation",
+      "quoted_usd": 35000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-01-22",
+      "repair_slots_added": 1,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 35000.0,
+    "hosting": {
+      "downtime_hours": 47.00105722222222,
+      "facility_kwh": 21782.497356944445,
+      "electricity_usd": 2613.8996828333334
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253925.859,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 141.141
+      },
+      "peak_backlog_t": {
+        "p05": 278.237,
+        "p50": 439.643,
+        "p95": 787.991
+      },
+      "backlog_tonne_days": {
+        "p05": 10000.891,
+        "p50": 14440.438,
+        "p95": 25433.28
+      },
+      "returned_t": {
+        "p05": 543.926,
+        "p50": 1034.59,
+        "p95": 1453.929
+      },
+      "repair_jobs": {
+        "p05": 346.7,
+        "p50": 381.0,
+        "p95": 407.0
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 5001135.682,
+        "p50": 5021617.72,
+        "p95": 5029460.421
+      },
+      "pending_usd": {
+        "p05": 51715.329,
+        "p50": 58448.32,
+        "p95": 79230.941
+      },
+      "committed_including_capital_usd": {
+        "p05": 5113517.171,
+        "p50": 5116340.0,
+        "p95": 5116340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 371.1,
+        "p50": 597.5,
+        "p95": 856.0
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.291,
+        "p50": 4.406,
+        "p95": 4.543
+      },
+      "offline_orders_replayed": {
+        "p05": 2.0,
+        "p50": 2.0,
+        "p95": 2.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3994561.7,
+        "p50": 4000784.5,
+        "p95": 4006187.85
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2342810437.2,
+        "p50": 2346460109.5,
+        "p95": 2349629174.35
+      },
+      "rail_offered_places": {
+        "p05": 115908800.0,
+        "p50": 116089750.0,
+        "p95": 116248230.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42231.68,
+        "p50": 42297.609,
+        "p95": 42355.352
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "expansion",
+    "shock": "grid-outage",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-expansion",
+      "quoted_usd": 250000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-03-02",
+      "repair_slots_added": 0,
+      "trucks_added": 5,
+      "receiving_kg_per_day_added": 100000
+    },
+    "funding_usd": 5487847.2,
+    "capital_usd": 250000.0,
+    "hosting": {
+      "downtime_hours": 47.00105722222222,
+      "facility_kwh": 21782.497356944445,
+      "electricity_usd": 2613.8996828333334
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 253971.611,
+        "p50": 254067.0,
+        "p95": 254067.0
+      },
+      "closing_backlog_t": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 95.389
+      },
+      "peak_backlog_t": {
+        "p05": 186.243,
+        "p50": 309.196,
+        "p95": 558.957
+      },
+      "backlog_tonne_days": {
+        "p05": 4372.447,
+        "p50": 7104.266,
+        "p95": 12578.239
+      },
+      "returned_t": {
+        "p05": 539.362,
+        "p50": 1039.382,
+        "p95": 1458.951
+      },
+      "repair_jobs": {
+        "p05": 397.35,
+        "p50": 428.5,
+        "p95": 453.65
+      },
+      "disputed_orders": {
+        "p05": 20.0,
+        "p50": 28.0,
+        "p95": 38.65
+      },
+      "settled_usd": {
+        "p05": 5001957.579,
+        "p50": 5022444.07,
+        "p95": 5029591.261
+      },
+      "pending_usd": {
+        "p05": 51689.87,
+        "p50": 58584.56,
+        "p95": 79065.947
+      },
+      "committed_including_capital_usd": {
+        "p05": 5329432.224,
+        "p50": 5331340.0,
+        "p95": 5331340.0
+      },
+      "rail_cancelled_trips": {
+        "p05": 819.85,
+        "p50": 1270.0,
+        "p95": 1837.65
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.293,
+        "p50": 4.407,
+        "p95": 4.547
+      },
+      "offline_orders_replayed": {
+        "p05": 2.0,
+        "p50": 2.0,
+        "p95": 2.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3970666.25,
+        "p50": 3984458.0,
+        "p95": 3995510.2
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2328795755.95,
+        "p50": 2336884617.0,
+        "p95": 2343366732.8
+      },
+      "rail_offered_places": {
+        "p05": 115221645.0,
+        "p50": 115619000.0,
+        "p95": 115934105.0
+      },
+      "rail_energy_mwh": {
+        "p05": 41981.313,
+        "p50": 42126.09,
+        "p95": 42240.9
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "existing",
+    "shock": "combined",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-existing",
+      "quoted_usd": 0.0,
+      "authorised_on": null,
+      "delivery_and_inspection_on": null,
+      "repair_slots_added": 0,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 4390277.76,
+    "capital_usd": 0.0,
+    "hosting": {
+      "downtime_hours": 47.00105722222222,
+      "facility_kwh": 21782.497356944445,
+      "electricity_usd": 2613.8996828333334
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 219513.888,
+        "p50": 219513.888,
+        "p95": 219513.888
+      },
+      "closing_backlog_t": {
+        "p05": 34553.112,
+        "p50": 34553.112,
+        "p95": 34553.112
+      },
+      "peak_backlog_t": {
+        "p05": 34553.112,
+        "p50": 34553.112,
+        "p95": 34553.112
+      },
+      "backlog_tonne_days": {
+        "p05": 1196804.056,
+        "p50": 1353471.99,
+        "p95": 1549944.719
+      },
+      "returned_t": {
+        "p05": 478.521,
+        "p50": 861.896,
+        "p95": 1280.854
+      },
+      "repair_jobs": {
+        "p05": 352.7,
+        "p50": 386.0,
+        "p95": 408.95
+      },
+      "disputed_orders": {
+        "p05": 16.35,
+        "p50": 24.0,
+        "p95": 32.65
+      },
+      "settled_usd": {
+        "p05": 4390277.76,
+        "p50": 4390277.76,
+        "p95": 4390277.76
+      },
+      "pending_usd": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "committed_including_capital_usd": {
+        "p05": 4390277.76,
+        "p50": 4390277.76,
+        "p95": 4390277.76
+      },
+      "rail_cancelled_trips": {
+        "p05": 802.35,
+        "p50": 1189.5,
+        "p95": 1745.65
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.263,
+        "p50": 4.383,
+        "p95": 4.536
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3973131.45,
+        "p50": 3986207.5,
+        "p95": 3995880.3
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2330241595.75,
+        "p50": 2337910699.0,
+        "p95": 2343583795.95
+      },
+      "rail_offered_places": {
+        "p05": 115286045.0,
+        "p50": 115675350.0,
+        "p95": 115946355.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42004.777,
+        "p50": 42146.622,
+        "p95": 42245.363
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "rehabilitation",
+    "shock": "combined",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-rehabilitation",
+      "quoted_usd": 35000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-01-22",
+      "repair_slots_added": 1,
+      "trucks_added": 0,
+      "receiving_kg_per_day_added": 0
+    },
+    "funding_usd": 4390277.76,
+    "capital_usd": 35000.0,
+    "hosting": {
+      "downtime_hours": 47.00105722222222,
+      "facility_kwh": 21782.497356944445,
+      "electricity_usd": 2613.8996828333334
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 217763.888,
+        "p50": 217763.888,
+        "p95": 217763.888
+      },
+      "closing_backlog_t": {
+        "p05": 36303.112,
+        "p50": 36303.112,
+        "p95": 36303.112
+      },
+      "peak_backlog_t": {
+        "p05": 36303.112,
+        "p50": 36303.112,
+        "p95": 36303.112
+      },
+      "backlog_tonne_days": {
+        "p05": 1223880.776,
+        "p50": 1323857.502,
+        "p95": 1437492.844
+      },
+      "returned_t": {
+        "p05": 466.766,
+        "p50": 849.58,
+        "p95": 1294.001
+      },
+      "repair_jobs": {
+        "p05": 356.35,
+        "p50": 390.0,
+        "p95": 415.65
+      },
+      "disputed_orders": {
+        "p05": 16.35,
+        "p50": 23.5,
+        "p95": 32.65
+      },
+      "settled_usd": {
+        "p05": 4355277.76,
+        "p50": 4355277.76,
+        "p95": 4355277.76
+      },
+      "pending_usd": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "committed_including_capital_usd": {
+        "p05": 4390277.76,
+        "p50": 4390277.76,
+        "p95": 4390277.76
+      },
+      "rail_cancelled_trips": {
+        "p05": 490.0,
+        "p50": 722.5,
+        "p95": 932.65
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.267,
+        "p50": 4.384,
+        "p95": 4.525
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3992620.5,
+        "p50": 3997815.5,
+        "p95": 4003394.25
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2341671923.25,
+        "p50": 2344718790.5,
+        "p95": 2347990727.95
+      },
+      "rail_offered_places": {
+        "p05": 115855145.0,
+        "p50": 116002250.0,
+        "p95": 116165000.0
+      },
+      "rail_energy_mwh": {
+        "p05": 42212.131,
+        "p50": 42265.729,
+        "p95": 42325.027
+      }
+    }
+  },
+  {
+    "schema": "ecocollect.baghdad-digital-twin.v1",
+    "data_class": "simulated",
+    "district": "karrada",
+    "option": "expansion",
+    "shock": "combined",
+    "trials": 128,
+    "seed": 2025,
+    "annual_input_t": 254067.0,
+    "sensitivity": {
+      "demand_scale": 1,
+      "failure_scale": 1,
+      "funding_scale": 1
+    },
+    "investment": {
+      "order": "SIM-INV-expansion",
+      "quoted_usd": 250000.0,
+      "authorised_on": "2025-01-01",
+      "delivery_and_inspection_on": "2025-03-02",
+      "repair_slots_added": 0,
+      "trucks_added": 5,
+      "receiving_kg_per_day_added": 100000
+    },
+    "funding_usd": 4390277.76,
+    "capital_usd": 250000.0,
+    "hosting": {
+      "downtime_hours": 47.00105722222222,
+      "facility_kwh": 21782.497356944445,
+      "electricity_usd": 2613.8996828333334
+    },
+    "outcomes": {
+      "received_t": {
+        "p05": 207013.888,
+        "p50": 207013.888,
+        "p95": 207013.888
+      },
+      "closing_backlog_t": {
+        "p05": 47053.112,
+        "p50": 47053.112,
+        "p95": 47053.112
+      },
+      "peak_backlog_t": {
+        "p05": 47053.112,
+        "p50": 47053.112,
+        "p95": 47053.112
+      },
+      "backlog_tonne_days": {
+        "p05": 1796987.288,
+        "p50": 1893541.692,
+        "p95": 2046203.082
+      },
+      "returned_t": {
+        "p05": 427.209,
+        "p50": 828.603,
+        "p95": 1217.362
+      },
+      "repair_jobs": {
+        "p05": 405.0,
+        "p50": 435.0,
+        "p95": 459.0
+      },
+      "disputed_orders": {
+        "p05": 16.0,
+        "p50": 22.0,
+        "p95": 30.0
+      },
+      "settled_usd": {
+        "p05": 4140277.76,
+        "p50": 4140277.76,
+        "p95": 4140277.76
+      },
+      "pending_usd": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "committed_including_capital_usd": {
+        "p05": 4390277.76,
+        "p50": 4390277.76,
+        "p95": 4390277.76
+      },
+      "rail_cancelled_trips": {
+        "p05": 973.8,
+        "p50": 1434.5,
+        "p95": 2033.6
+      },
+      "invoice_weighted_settlement_delay_days": {
+        "p05": 4.27,
+        "p50": 4.385,
+        "p95": 4.518
+      },
+      "offline_orders_replayed": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "rail_passenger_journeys": {
+        "p05": 3965944.15,
+        "p50": 3980537.0,
+        "p95": 3991670.55
+      },
+      "rail_net_fares_iqd": {
+        "p05": 2326026244.3,
+        "p50": 2334584950.5,
+        "p95": 2341114777.4
+      },
+      "rail_offered_places": {
+        "p05": 115084480.0,
+        "p50": 115503850.0,
+        "p95": 115826340.0
+      },
+      "rail_energy_mwh": {
+        "p05": 41931.337,
+        "p50": 42084.135,
+        "p95": 42201.635
+      }
+    }
+  }
+]

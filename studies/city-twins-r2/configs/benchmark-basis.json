@@ -1,0 +1,11 @@
+{
+  "cpu_seconds_per_scenario": 0.072262,
+  "observed_seconds": [
+    0.07256414900000002,
+    0.07226420999999994,
+    0.07195704399999991,
+    0.07226206199999996,
+    0.07222849399999998
+  ],
+  "scope": "One 365-day bounded operational model; local single-process CPU seconds, five runs. Excludes GIS preparation, exports and UI."
+}

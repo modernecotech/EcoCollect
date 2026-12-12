@@ -1,0 +1,5 @@
+phase,active_lines,unique_stations,route_km,working_sets,reserve_sets,depot_allowances,illustrative_cumulative_installed_usd_m,annual_traction_gwh,station_land_envelope_ha,actual_displaced_households
+bus_only,,0,0,0,0,0,0.0,0.0,0.0,
+two_trunks,T01 T02,76,103.33831648591317,56,9,3,5527.601753280658,288.6301973968977,45.6,
+trunks_and_middle,T01 T02 T03 T04 M09,179,240.24950430331108,133,21,3,12230.828661967296,671.031464510303,107.39999999999999,
+full,M09 M15 M16 T01 T02 T03 T04 U01,256,350.25444799326385,197,30,3,17532.28493529193,978.2819567920684,153.6,

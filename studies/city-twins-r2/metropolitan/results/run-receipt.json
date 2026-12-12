@@ -1,0 +1,50 @@
+{
+  "schema": "baghdad.standalone-study.v1",
+  "config_sha256": "3ff36545b2ae70014918cacdb947f80dec2878997d04ed470201ace46db02c70",
+  "source_register_sha256": "30d152ce2653c56256acd43a3d387eb2a13e05e6d66de39428bf2698f5d739de",
+  "code": {
+    "study.py": "bab6d5adedae8367228ed46121f2596e97fa670efe5abf0d6f455e91d0feab21",
+    "publication.py": "3b5a867594b110830ee3b24817ad5ee6b9ee52952612c34dceac10c4d24612d8",
+    "sensitivity.py": "acb8f7cfff11f54d4a14914b8fa999d39d2939c4a074a5b5490c4e62eec9622f"
+  },
+  "python": "3.13.18",
+  "input_sha256": {
+    "rail.json": "88c500cb6a926726288107ecf0a24aeaa70d346a56c881a0f55a0d944559ce47",
+    "rail.geojson": "5c15b6e3d90caa944e4f18146d895dd93775894ebbfa85b318a0fe1894015121",
+    "rail-licensing.md": "4022d015acd0cc9b0721c64cb5a85d636560266ff2aba6a76dd16a45d881885d",
+    "CC-BY-SA-4.0.txt": "cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966",
+    "baghdad.json": "2a67105f255039808b9f5cc6b0a061998bf27d4ac681f79567d922f43e6c8da0",
+    "weather.csv": "9e724f347035a6ebbd45c799efc74c72d422f75c835e69bfd6aa8ca152df46c1",
+    "official-survey.json": "6868f1d07340e4791abe736bb7688a58ea6210334647b4cafd3e23085dbd568c",
+    "service.json": "016f182d37639aab7ae2ddc53915af6006a643270250a9dc50c924f785253687",
+    "hosting-country.json": "12007c20213d0370fd8292744291fa9154d96eef5fa20dc648ce319e03c9f18e",
+    "hosting-site.json": "5f0225750d3cd50ed6833c69f5acd2db9ec69c0140eeb474cf80a5a15155251e",
+    "civic.rs": "789d009f4784b6f440c6dc2c8a2dd9bf093412fb6ab04f937abbaf22c7d2a171",
+    "evidence-receipt-schema.json": "fd958427e8eec095802a55dce1cdbb3d0fc5e5cb10c295d9fde821c2adfdfa06",
+    "dossier-receipt.json": "44e67ee6f6c985a7dde468f16f529cb27517d56a22633fb157ab957aed5fcd5e",
+    "district-ensemble.json": "e1e31041eb7a6f71c37fe1df851f2f3c8b431a188d1ae5de91039dafebeadfa5",
+    "district-receipt.json": "c12877d24fbff96065d5f740be3733beec3530faf82cabbec0975d13073417cb",
+    "baghdad-roads.geojson": "a98b3c06ddd1ff519b1ada49098256096a7e372fb94e551a6985cb37b566133d",
+    "baghdad-water.geojson": "8e53fc2732066c962bd5b830883552dc11d55df0f14b5bb12fa442c3c0aceaa2"
+  },
+  "outputs": {
+    "comparison.json": "2827c72d90c4e2e3b6e358b395d0bf51248424c73b90946a68c51faa009234c7",
+    "scenario.json": "3ff36545b2ae70014918cacdb947f80dec2878997d04ed470201ace46db02c70",
+    "annual.csv": "9d3058200f035ed4f88c625745d74c640e1ec23e6b680e7c04253f3d4df76b3f",
+    "disrupted-year.csv": "b2e300854ad83cfe2bb7a606f04497f17a8bd28eb49bb560e1c2a512a582bb4d",
+    "districts.csv": "fc8615a09e2cb33fcc9d7290b92c4740dba38dd4e924b2e2ea68f5381b484c86",
+    "sensitivity.csv": "478c182f604658205b7aceb321aaf82846f3cdc5c9bbe71df91e0617a8c71bca",
+    "index.html": "000a68be98dc0c490a1ccaf0c8724ec69b3d7bed75edf8b39c203724620c03d2"
+  },
+  "checks": [
+    "district tonnes",
+    "weather calendar",
+    "network publication and line IDs",
+    "district ensemble digest",
+    "weekly roster parameter",
+    "annual district-to-city mass",
+    "accepted destinations",
+    "cash and receivables",
+    "shared hours ceiling"
+  ]
+}

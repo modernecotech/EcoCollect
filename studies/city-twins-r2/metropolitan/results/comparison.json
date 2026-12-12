@@ -1,0 +1,45 @@
+{
+  "study": "baghdad-metropolitan-comparison-v1",
+  "class_of_result": "simulation",
+  "price_year": 2026,
+  "options": {
+    "reference": {
+      "net_public_cash_pv_usd": 1154972153.4337082,
+      "recovered_pv_t": 8784702.573028712,
+      "peak_public_cash_usd": 59171527.34822864,
+      "years_over_budget": 0,
+      "unfunded_total_usd": 0,
+      "first_full_service_year": null,
+      "last_year_unpaid_usd": 1788142.8217059942
+    },
+    "recovery": {
+      "net_public_cash_pv_usd": 1057387843.988459,
+      "recovered_pv_t": 16837955.599966507,
+      "peak_public_cash_usd": 53964475.23838823,
+      "years_over_budget": 0,
+      "unfunded_total_usd": 0,
+      "first_full_service_year": null,
+      "last_year_unpaid_usd": 1774035.9
+    },
+    "metro_8y": {
+      "net_public_cash_pv_usd": 22475211147.295998,
+      "recovered_pv_t": 16837955.599966507,
+      "peak_public_cash_usd": 2266889693.3800917,
+      "years_over_budget": 9,
+      "unfunded_total_usd": 2225499396.698257,
+      "first_full_service_year": 2035,
+      "last_year_unpaid_usd": 1774035.9
+    },
+    "metro_12y": {
+      "net_public_cash_pv_usd": 20128305609.54116,
+      "recovered_pv_t": 16837955.599966507,
+      "peak_public_cash_usd": 2266871076.4000916,
+      "years_over_budget": 1,
+      "unfunded_total_usd": 266871076.40009165,
+      "first_full_service_year": 2039,
+      "last_year_unpaid_usd": 1774035.9
+    }
+  },
+  "recovery_cash_break_even_sale_usd_t": 22.882622200142755,
+  "note": "Break-even holds other quantities and prices fixed. This is fiscal cash, excluding unpaid closing invoices, wider benefits and terminal asset value."
+}

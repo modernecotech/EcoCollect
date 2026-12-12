@@ -1,0 +1,33 @@
+{
+  "slug": "kisumu",
+  "country": "KE",
+  "label": "Kisumu",
+  "lat": -0.1,
+  "lon": 34.76,
+  "anchor": "generated",
+  "reported_t_day": 400,
+  "sample_share": 0.12,
+  "baseline_gate_share": 0.75,
+  "materials": [
+    0.65,
+    0.26,
+    0.09
+  ],
+  "origins": [
+    "Nyalenda A",
+    "Manyatta A",
+    "Milimani"
+  ],
+  "facilities": [
+    "Kondele",
+    "Kisumu"
+  ],
+  "shift_hours": 11,
+  "center_capacity_t_day": 70,
+  "center_share": 1,
+  "recyclate_buy_lcu_kg": 22,
+  "recyclate_sell_lcu_kg": 35,
+  "households": 3000,
+  "facility_location_class": "Hypothetical receiving points anchored at mapped place labels. No facility address or throughput at these points has been verified.",
+  "source_year": 2022
+}

@@ -1,0 +1,95 @@
+{
+  "horizon_years": 20,
+  "discount_rate": 0.04,
+  "asset_life_years": 8,
+  "salvage_fraction": 0.12,
+  "import_fx_stress": 1.25,
+  "national_modules": {
+    "current": {
+      "loan_share": 0,
+      "tax_rate": 0,
+      "civic_share": 0,
+      "distribute_share": 0,
+      "resource_fund_share": 0,
+      "public_enterprise_share": 0
+    },
+    "investment_fund": {
+      "loan_share": 0.45,
+      "tax_rate": 0.08,
+      "civic_share": 0.2,
+      "distribute_share": 0.1,
+      "resource_fund_share": 0.35,
+      "public_enterprise_share": 0.15
+    }
+  },
+  "loan_years": 7,
+  "industries": {
+    "capital_shares": {
+      "fabrication": 0.32,
+      "electrical": 0.2,
+      "civil": 0.18,
+      "inspection": 0.1,
+      "repair": 0.12,
+      "training": 0.08
+    },
+    "domestic_wage_share_of_local_value": 0.55,
+    "capacity_hours": [
+      220,
+      140,
+      180,
+      95,
+      160,
+      64
+    ],
+    "package_hours": [
+      250,
+      190,
+      210,
+      110,
+      230,
+      110
+    ],
+    "depot_competing_hours": [
+      30,
+      20,
+      10,
+      14,
+      60,
+      16
+    ]
+  },
+  "regional_water": {
+    "flow_share": 0.00001,
+    "capacity_m3": 18000,
+    "initial_m3": 6000,
+    "environment_m3_day": 65,
+    "municipal_m3_day": 100,
+    "irrigation_m3_day": 300
+  },
+  "platform_editions": {
+    "local": {
+      "runs_day": 2,
+      "users": 1,
+      "retention_days": 30,
+      "read_mbit_user": 1,
+      "idle_w": 12,
+      "staff_h_month": 1
+    },
+    "institution": {
+      "runs_day": 80,
+      "users": 20,
+      "retention_days": 180,
+      "read_mbit_user": 2,
+      "idle_w": 65,
+      "staff_h_month": 12
+    },
+    "regional": {
+      "runs_day": 5000,
+      "users": 500,
+      "retention_days": 365,
+      "read_mbit_user": 2,
+      "idle_w": 90,
+      "staff_h_month": 160
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "year": 2025,
+  "waste": {
+    "kind": "reported annual collections, tonnes",
+    "url": "https://api.amanatbaghdad.gov.iq/files/2bcd79ee-b221-4c17-9c4e-73edb58a814a.pdf#page=10",
+    "printed_page": 9,
+    "reported_total_t": 3698749,
+    "district_t": {
+      "green-zone-airport": 76210,
+      "karkh-centre": 118128,
+      "maamil": 78871,
+      "kadhimiya": 132898,
+      "rusafa-centre": 156983,
+      "adhamiyah": 174950,
+      "bob-al-sham": 54110,
+      "ghadeer": 324156,
+      "karrada": 254067,
+      "shaab": 308895,
+      "sadr-2": 200624,
+      "new-baghdad": 350964,
+      "dora": 285836,
+      "sadr-1": 252166,
+      "mansour": 330769,
+      "shula": 248591,
+      "rashid": 350531
+    }
+  },
+  "weather": {
+    "station": "Baghdad International Airport",
+    "gsod_url": "https://noaa-gsod-pds.s3.amazonaws.com/2025/40650099999.csv",
+    "gsod_sha256": "cd167a3d037b62b2098b73bc456fd51b3c20fd07b0e2970bc4a16718247a4060",
+    "meteostat_url": "https://data.meteostat.net/daily/2025/40650.csv.gz",
+    "meteostat_sha256": "92cabd43fdee1e59dbe46650835210bed1d0acbe95a66303e168bfe16a922b22",
+    "attribution": "NOAA NCEI GSOD, Meteostat and Deutscher Wetterdienst MOSMIX. Meteostat data under CC BY 4.0. Temperatures converted, selected and rounded by EcoCollect.",
+    "processed_sha256": "9e724f347035a6ebbd45c799efc74c72d422f75c835e69bfd6aa8ca152df46c1"
+  },
+  "rail": {
+    "kind": "proposed Airport opening service, planning quantities",
+    "url": "https://github.com/modernecotech/OpenSourceRail/blob/c69fbf6e320a0f6217cceff17160593e11444e1f/cities/Baghdad/AIRPORT-OPENING.md",
+    "source_sha256": "5f38d484aef2bb87caf6c26920b4b68e23d82748e49a1222386a0b24d4ca278e",
+    "working_sets": 18,
+    "spares": 3,
+    "daily_trips": 456,
+    "route_km": 12,
+    "annual_energy_gwh": 42.45,
+    "annual_train_km": 1997280,
+    "places_per_train": 700,
+    "operations_url": "https://github.com/modernecotech/OpenSourceRail/blob/c69fbf6e320a0f6217cceff17160593e11444e1f/cities/Baghdad/airport-works.toml",
+    "fare_url": "https://github.com/modernecotech/OpenSourceRail/blob/c69fbf6e320a0f6217cceff17160593e11444e1f/cities/Baghdad/iraq-market.toml",
+    "airport_rail_share": 0.12,
+    "local_boardings_per_call": 5,
+    "eligible_calls": 4,
+    "workers_visitors_per_day": 500,
+    "paying_share": 0.92,
+    "posted_fare_iqd": 750,
+    "net_fare_fraction": 0.85
+  },
+  "civic": {
+    "kind": "prototype programme controls",
+    "url": "https://github.com/modernecotech/cylinder_seal/blob/253388b04fb87ad502367e85d11829a2fe999ce2/crates/cs-civic-work/src/lib.rs",
+    "source_sha256": "789d009f4784b6f440c6dc2c8a2dd9bf093412fb6ab04f937abbaf22c7d2a171",
+    "controls": {
+      "max_hours_per_week": 24,
+      "duplicate_risk_hold_threshold_bps": 8000,
+      "requires_local_authority": true,
+      "requires_supervisor": true,
+      "requires_geotagged_evidence": true,
+      "allow_payment_without_verification": false
+    }
+  },
+  "hosting": {
+    "kind": "Iraq example price and generic site design assumptions",
+    "price_url": "https://github.com/modernecotech/OpenSourceDataCentre/blob/510d03eb4950bc3db7e261e751bcbb8b6e29dd5e/data/country-profiles/iraq-example.json",
+    "design_url": "https://github.com/modernecotech/OpenSourceDataCentre/blob/510d03eb4950bc3db7e261e751bcbb8b6e29dd5e/examples/site-profile.json",
+    "usd_per_kwh": 0.12,
+    "pue": 1.25,
+    "battery_hours": 1,
+    "postgres_restore_seconds": 3.806,
+    "restore_url": "https://github.com/modernecotech/OpenSourceDataCentre/blob/510d03eb4950bc3db7e261e751bcbb8b6e29dd5e/docs/commissioning/evidence/baghdad-clean-host-recovery.json"
+  },
+  "airport": {
+    "kind": "2024 observed passenger movements; monthly shape replayed on 2025 calendar",
+    "url": "https://www.cosit.gov.iq/documents/transportation%20and%20communication/transportation/fullreports/eartrans/%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%88%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%20%D9%88%D8%A7%D9%84%D8%B9%D8%A7%D9%85%20%D9%84%D8%B3%D9%86%D8%A9%202024.pdf#page=30",
+    "table": 11,
+    "monthly_movements": [
+      348048,
+      412598,
+      283312,
+      277826,
+      315707,
+      380961,
+      391447,
+      488007,
+      407730,
+      255832,
+      300958,
+      336827
+    ],
+    "annual_movements": 4199253
+  }
+}

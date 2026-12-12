@@ -1,0 +1,39 @@
+{
+  "schema": "ecocollect.municipal-baseline.v1",
+  "case_id": "baghdad-municipal-services-2025",
+  "data_class": "public",
+  "reference_year": 2025,
+  "publisher": "Iraq Commission of Statistics and Geographic Information Systems",
+  "sources": {
+    "coverage": {
+      "table": 2,
+      "pdf_page": 24,
+      "title": "Population served by waste collection",
+      "url": "https://www.cosit.gov.iq/documents/environment/stat/Full%20Report/%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9%20%D9%84%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%202025.pdf#page=24"
+    },
+    "collection": {
+      "table": 3,
+      "pdf_page": 25,
+      "title": "Annual collected waste",
+      "url": "https://www.cosit.gov.iq/documents/environment/stat/Full%20Report/%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9%20%D9%84%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%202025.pdf#page=25"
+    }
+  },
+  "reporting_areas": [
+    {
+      "id": "baghdad-mayoralty",
+      "name": "Mayoralty of Baghdad",
+      "total_population": 6228134,
+      "served_population": 6112829,
+      "reported_coverage_percent": "98.1",
+      "annual_collected_tonnes": "3881997.2"
+    },
+    {
+      "id": "baghdad-outskirts",
+      "name": "Suburbs of Baghdad",
+      "total_population": 3552295,
+      "served_population": 1718074,
+      "reported_coverage_percent": "48.4",
+      "annual_collected_tonnes": "984000.0"
+    }
+  ]
+}

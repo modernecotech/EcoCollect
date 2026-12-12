@@ -2,6 +2,8 @@
 
 EcoCollect simulates how a community funds, delivers and maintains environmental services. Its Baghdad digital twins connect collection and material custody to civic-work finance, a proposed railway and a locally operated data service. Published data sets the baseline. The simulator supplies the people, work orders, assets, disputes and payments for each scenario.
 
+**[Baghdad and Kisumu city workbench](studies/city-twins-r2/GUIDE.md).** Explore the full proposed Baghdad railway, compare neighbourhood collection and recovery options, and follow their effects on budgets, workshops and households. [Download the offline Arabic–English release](https://github.com/modernecotech/EcoCollect/releases/download/city-twins-2026-12-r2/City-Twins-2026-12-R2.zip), extract it and open `index.html`. The [source register](studies/city-twins-r2/sources.json) identifies the observations and assumptions behind the simulated results.
+
 **[Explore the Baghdad digital twins](twin/README.md).** Compare existing provision, workshop rehabilitation and fleet expansion through a receiving closure, equipment failure, budget cut or power outage. The public service image serves the interactive dashboard at `/baghdad/twin`.
 
 [Read the public Karrada evidence](docs/Baghdad_Collection_Case.md) to see the data behind the simulation. [Find your task in the four-project roadmap](docs/EcoCollect_Consolidation_Plan.md#from-the-public-case-to-an-operating-service).

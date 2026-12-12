@@ -1,0 +1,44 @@
+{
+  "date_utc": "2026-12-11",
+  "release": "city-twins-2026-12-r2",
+  "simulation_packages": 12,
+  "sensitivity_runs": 48,
+  "policy_year_rows": 960,
+  "integrated_metropolitan_option_years": 240,
+  "core_local_replay": {
+    "elapsed_seconds": 8.6749,
+    "max_child_rss_kib": 60312,
+    "scope": "single local process, warm filesystem, full core release, excludes optional publication and dispatch experiments"
+  },
+  "checks": {
+    "R1 source package hashes": "passed",
+    "full two-city replay output hashes": "passed",
+    "Kisumu clean directory and byte-identical local results": "passed",
+    "annual cash and material accounting": "passed",
+    "water and treatment balances": "passed",
+    "invoice payments and outstanding claims": "passed",
+    "truck hours and aggregated load": "passed",
+    "metropolitan asset and 240 geographic replacement reconciliations": "passed",
+    "two language browser controls and six audience task paths": "passed",
+    "exact plotted chart data from comparison": "passed",
+    "four MCP tools over stdio": "passed",
+    "OR-Tools optimal shift and feasible reference on the same inputs": "passed",
+    "equal row content in 12 DuckDB / Parquet exports": "passed",
+    "OCDS and OC4IDS nested validation": "passed",
+    "nine formal station historical data and three heldout locations": "passed",
+    "two-city climate temporal holdout and station coverage check": "passed",
+    "three authority-level river balances": "passed",
+    "monthly supplier qualification and full-order quantity": "passed",
+    "full-network service-day request and capacity accounting": "passed",
+    "release upgrade, rollback and new PostgreSQL cluster restore": "passed",
+    "two synthetic tenant read scopes preserved after restore": "passed",
+    "read-only rootless OCI image serving actual result bytes": "passed"
+  },
+  "independent_evidence": {
+    "moderated_resident_journalist_planner_supplier_sessions": "not performed",
+    "independent_external_methodological_signoff": "not performed",
+    "adoption_by_independent_local_team": "not observed",
+    "production_facility_access_income_and_passenger_forecast_accuracy": "unestablished",
+    "recovery_at_an_independent_physical_site": "not exercised"
+  }
+}

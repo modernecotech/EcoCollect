@@ -1,0 +1,26 @@
+{
+  "edition": "offline and local reference publication",
+  "network": "bind published port only to 127.0.0.1",
+  "container_port": 8080,
+  "uid": 65532,
+  "root_filesystem": "read-only",
+  "capabilities": "drop all",
+  "base_image": "python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+  "release_files": [
+    "index.html",
+    "GUIDE.md",
+    "sources.json",
+    "results",
+    "metropolitan",
+    "configs",
+    "data",
+    "analytics"
+  ],
+  "default_page": "/results/index.html",
+  "database_service": "Optional native PostgreSQL snapshot API, isolated via Unix socket or operator-configured PGHOST. Static image serves public results independently. Recovery rehearsal tests the database service separately.",
+  "data_mount": {
+    "source": "extracted study package only",
+    "target": "/study",
+    "read_only": true
+  }
+}

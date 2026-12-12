@@ -1,0 +1,49 @@
+{
+  "uri": "https://example.invalid/simulation/oc4ids",
+  "version": "0.9",
+  "publishedDate": "2027-01-01T00:00:00Z",
+  "publisher": {
+    "name": "City twins simulation publisher"
+  },
+  "projects": [
+    {
+      "id": "oc4ids-bu9hgi-SIM-BGD-R2",
+      "updated": "2027-01-01T00:00:00Z",
+      "title": "Baghdad metropolitan railway — simulated planning record",
+      "language": "en",
+      "description": "Constant 2026 USD planning allowance. Open scope and engineering holds remain in the network study.",
+      "status": "preparation",
+      "sector": [
+        "transport"
+      ],
+      "publicAuthority": {
+        "id": "sim-buyer",
+        "name": "Simulated Baghdad infrastructure buyer"
+      },
+      "parties": [
+        {
+          "id": "sim-buyer",
+          "name": "Simulated Baghdad infrastructure buyer",
+          "roles": [
+            "publicAuthority"
+          ]
+        }
+      ],
+      "budget": {
+        "amount": {
+          "amount": 17532284935,
+          "currency": "USD"
+        }
+      },
+      "contractingProcesses": [
+        {
+          "id": "SIM-track",
+          "summary": {
+            "ocid": "ocds-213czf-SIM-BGD-R2",
+            "title": "Track and walkways planning scenario"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "previous": "8ce993728068247929fbbda4745143ff94ec12af615efd53bf802590b4e637ff",
+  "promoted": "91f32e31a8e309ee70f98e46a864d931ca74251b96b26c79c1de37ab60fcc979",
+  "document_sha256": "ee4bfad7f5bb902922ee0f928cfa816c04dbf74de48cb5c9612f67b8862fb9d0",
+  "descriptor": {
+    "api_sha256": "c6d95e0c5eaecb53a68f0ada6c9ff1217dd0ea4a4a15cf45074ae8d84c6fa849",
+    "deployment": "isolated local Unix socket and localhost HTTP; reader role has table SELECT",
+    "document_sha256": "ee4bfad7f5bb902922ee0f928cfa816c04dbf74de48cb5c9612f67b8862fb9d0",
+    "release": "city-twins-r2",
+    "runtime": "postgres (PostgreSQL) 18.7",
+    "schema": "city-twin.publication/2",
+    "scientific_receipt_sha256": "547ce2ec03c355ecc250600cb691b3485ad507e42d0c3767515c0b870538f5b7"
+  },
+  "backup_sha256": "8e739300f048ba9aed65eec586fd6480c91c42b4972cbc30284f63b2ffeb6091",
+  "pg_restore_seconds_after_new_cluster_started": 0.02694,
+  "same_physical_host": true,
+  "checks": [
+    "HTTP health, exact document and descriptor bytes",
+    "reader SELECT succeeds and DELETE rejected",
+    "promote, rollback, re-promote",
+    "fresh cluster restore and rollback to preserved prior release"
+  ]
+}

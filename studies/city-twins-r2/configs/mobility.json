@@ -1,0 +1,15 @@
+{
+  "rail_run_kmh": 36,
+  "dwell_minutes": 0.6,
+  "transfer_minutes": 4,
+  "headway_minutes": 6,
+  "walk_kmh": 4.5,
+  "feeder_kmh": 16,
+  "feeder_wait_minutes": 6,
+  "max_feeder_km": 4,
+  "bus_kmh": 17,
+  "bus_wait_minutes": 8,
+  "bus_detour": 1.45,
+  "access_detour": 1.3,
+  "station_ha": 0.6
+}

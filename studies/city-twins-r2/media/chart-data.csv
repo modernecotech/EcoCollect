@@ -1,0 +1,7 @@
+id,city,option,queue_tonne_days,recovered_formal_t,tailpipe_co2_t
+baghdad-current-disrupted,baghdad,current,8181.867444012425,1948.8927937542267,60.69408966689898
+baghdad-rehabilitate-disrupted,baghdad,rehabilitate,2635.128198127866,4181.581047248811,61.414937122692706
+baghdad-expand-disrupted,baghdad,expand,1584.8398545105867,5578.117940723988,61.81715262834718
+kisumu-current-disrupted,kisumu,current,1721.5639624044618,760.9816198678675,54.86275105316891
+kisumu-rehabilitate-disrupted,kisumu,rehabilitate,622.3726772832783,1945.3901032858012,50.00741848669852
+kisumu-expand-disrupted,kisumu,expand,349.0991360719453,2860.398645604471,50.310116519957454

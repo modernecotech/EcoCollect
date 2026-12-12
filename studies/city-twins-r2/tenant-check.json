@@ -1,0 +1,14 @@
+{
+  "type": "local synthetic database exercise",
+  "stage": [
+    "original",
+    "fresh local restore"
+  ],
+  "validated": [
+    "each of two named read roles sees only its own case",
+    "other city filter returns no rows",
+    "operators lack update permission",
+    "public evidence reader cannot read the tenant table"
+  ],
+  "boundary": "No real restricted data. Private socket, same physical workstation. Identity federation, production policies and independent-site continuity require separate testing."
+}

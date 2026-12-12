@@ -1,0 +1,20 @@
+{
+  "class": "simulated peak-load stress test, a single service-day envelope",
+  "base_boardings_per_station_6min": 25,
+  "peak_factor": 2.4,
+  "offers": {
+    "six_minutes": {
+      "every_nth_departure": 1,
+      "miss_every_nth_working": 0
+    },
+    "twelve_minutes": {
+      "every_nth_departure": 2,
+      "miss_every_nth_working": 0
+    },
+    "six_minutes_with_failure": {
+      "every_nth_departure": 1,
+      "miss_every_nth_working": 9
+    }
+  },
+  "boundary": "One independent boarding market per line/direction. Batches arrive at 6-minute opportunities and wait if no service/space. Requests are held fixed across offers. Three hypothetical downstream destinations per origin and opportunity. Rings cut at one terminal. Within-working stops are visited in order; no validated arrival-time diagram, passenger interchange or empirical demand. Outputs describe line boardings; unique metropolitan persons are unknown."
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "ecocollect.digital-twin-run.v1",
+  "data_class": "simulated",
+  "revision": "428e18fb2c604f46f1cce2fc3e052cf38a08bdb9",
+  "seed": 2025,
+  "trials_per_option": 128,
+  "scenario_count": 18,
+  "tools": {
+    "numpy": "2.5.5",
+    "duckdb": "2.0.1",
+    "mcp": "2.3.0"
+  },
+  "inputs": {
+    "model.py": "affe1159427394824281e768965d422fea501faf9a6046978ee67bdeb7988a7a",
+    "run.py": "9590b0db1d3072b4d10d3e103429a85e28f706bf07a8007cd7480c738b8199e9",
+    "dashboard.py": "5924ca273b26247071778179070da4e4cdd5521180c53c4d6c77c4ccbff85dff",
+    "dashboard.html": "c6c1acb69ee765e4abcbb3836597ca5d8c035c774a8ac77c1d9630bc0139f6cc",
+    "data/policies.json": "016f182d37639aab7ae2ddc53915af6006a643270250a9dc50c924f785253687",
+    "data/sources.json": "2a67105f255039808b9f5cc6b0a061998bf27d4ac681f79567d922f43e6c8da0",
+    "data/weather-2025.csv": "9e724f347035a6ebbd45c799efc74c72d422f75c835e69bfd6aa8ca152df46c1"
+  },
+  "outputs": {
+    "index.html": "a9d95e8567df4e05da536fbbf833da79094354dfe6424087c539740d54f55893",
+    "scenarios.json": "e1e31041eb7a6f71c37fe1df851f2f3c8b431a188d1ae5de91039dafebeadfa5",
+    "work-orders.parquet": "81889d64eb28d2475b9ef078554668a923ce95b042f2bbcb65a6bb5b7baac9c6"
+  }
+}

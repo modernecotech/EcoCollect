@@ -1,0 +1,61 @@
+{
+  "id": "baghdad-metropolitan-comparison-v1",
+  "base_currency": "USD",
+  "price_year": 2026,
+  "start_year": 2027,
+  "years": 40,
+  "assumptions": {
+    "capacity_margin": 1.03,
+    "improved_margin": 1.09,
+    "material_recovery_share": 0.12,
+    "improved_recovery_share": 0.23,
+    "recovery_sale_usd_t": 35,
+    "sorting_extra_usd_t": 2.5,
+    "service_renewal_years": 10,
+    "disruption_year": 2028,
+    "closure_start": "07-10",
+    "closure_days": 7,
+    "alternative_destination_fraction": 0.35,
+    "hosting_outage_start": "07-12",
+    "hosting_outage_days": 2,
+    "disputed_every_nth_invoice": 12,
+    "settlement_days": 7,
+    "dispute_extra_days": 21,
+    "crew_wage_usd_per_hour": 4,
+    "technician_hours_per_year": 85000,
+    "service_technician_hours_per_truck": 160,
+    "rail_package_total_hours": 400000,
+    "qualified_rail_fraction": 0.7,
+    "tech_wage_usd_h": 8,
+    "rail_journeys_per_train_km": 2,
+    "net_fare_usd_per_journey": 0.45,
+    "host_idle_w": 65,
+    "host_seconds_per_record": 0.4,
+    "host_dynamic_w": 55,
+    "host_bytes_per_record": 4096,
+    "host_copies": 3,
+    "host_support_hours_per_year": 100,
+    "host_support_usd_h": 12,
+    "host_equipment_usd": 1800,
+    "host_replace_years": 5,
+    "annual_budget_usd": 2000000000
+  },
+  "options": {
+    "reference": {
+      "rail_build_years": 0,
+      "upgrade": false
+    },
+    "recovery": {
+      "rail_build_years": 0,
+      "upgrade": true
+    },
+    "metro_8y": {
+      "rail_build_years": 8,
+      "upgrade": true
+    },
+    "metro_12y": {
+      "rail_build_years": 12,
+      "upgrade": true
+    }
+  }
+}

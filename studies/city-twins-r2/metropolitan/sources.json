@@ -1,0 +1,145 @@
+{
+  "rail.json": {
+    "revision": "b09c4baba5da2f2bd29751f7176107cfa57427a6",
+    "url": "https://github.com/modernecotech/OpenSourceRail/blob/b09c4baba5da2f2bd29751f7176107cfa57427a6/cities/Baghdad/metropolitan-network.json",
+    "sha256": "88c500cb6a926726288107ecf0a24aeaa70d346a56c881a0f55a0d944559ce47",
+    "coverage_and_terms": "Derived planning network, access, construction and cost. Constant 2026 USD."
+  },
+  "rail.geojson": {
+    "revision": "b09c4baba5da2f2bd29751f7176107cfa57427a6",
+    "url": "https://github.com/modernecotech/OpenSourceRail/blob/b09c4baba5da2f2bd29751f7176107cfa57427a6/cities/Baghdad/maps/baghdad-metropolitan-network.geojson",
+    "sha256": "5c15b6e3d90caa944e4f18146d895dd93775894ebbfa85b318a0fe1894015121",
+    "coverage_and_terms": "Proposed routes and stations, WGS84 degrees. OpenStreetMap contributors (ODbL), OpenSourceRail."
+  },
+  "rail-licensing.md": {
+    "revision": "b09c4baba5da2f2bd29751f7176107cfa57427a6",
+    "url": "https://github.com/modernecotech/OpenSourceRail/blob/b09c4baba5da2f2bd29751f7176107cfa57427a6/LICENSE.md",
+    "sha256": "4022d015acd0cc9b0721c64cb5a85d636560266ff2aba6a76dd16a45d881885d",
+    "coverage_and_terms": "Licence and attribution."
+  },
+  "CC-BY-SA-4.0.txt": {
+    "revision": "b09c4baba5da2f2bd29751f7176107cfa57427a6",
+    "url": "https://github.com/modernecotech/OpenSourceRail/blob/b09c4baba5da2f2bd29751f7176107cfa57427a6/LICENSES/CC-BY-SA-4.0.txt",
+    "sha256": "cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966",
+    "coverage_and_terms": "Licence text."
+  },
+  "baghdad.json": {
+    "revision": "428e18fb2c604f46f1cce2fc3e052cf38a08bdb9",
+    "url": "https://github.com/modernecotech/EcoCollect/blob/428e18fb2c604f46f1cce2fc3e052cf38a08bdb9/twin/data/sources.json",
+    "sha256": "2a67105f255039808b9f5cc6b0a061998bf27d4ac681f79567d922f43e6c8da0",
+    "coverage_and_terms": "2025 reported district collection tonnes, airport station attribution, civic controls and scenario references. Upstream licences apply; municipal reuse terms unspecified."
+  },
+  "weather.csv": {
+    "revision": "428e18fb2c604f46f1cce2fc3e052cf38a08bdb9",
+    "url": "https://github.com/modernecotech/EcoCollect/blob/428e18fb2c604f46f1cce2fc3e052cf38a08bdb9/twin/data/weather-2025.csv",
+    "sha256": "9e724f347035a6ebbd45c799efc74c72d422f75c835e69bfd6aa8ca152df46c1",
+    "coverage_and_terms": "2025 daily Baghdad Airport maximum \u00b0C, GSOD and Meteostat/DWD gap filling. See baghdad.json for attribution."
+  },
+  "official-survey.json": {
+    "revision": "428e18fb2c604f46f1cce2fc3e052cf38a08bdb9",
+    "url": "https://github.com/modernecotech/EcoCollect/blob/428e18fb2c604f46f1cce2fc3e052cf38a08bdb9/data/baghdad/municipal-services-2025.json",
+    "sha256": "6868f1d07340e4791abe736bb7688a58ea6210334647b4cafd3e23085dbd568c",
+    "coverage_and_terms": "2025 national municipal report, tables 2 and 3. Reporting boundaries differ."
+  },
+  "service.json": {
+    "revision": "428e18fb2c604f46f1cce2fc3e052cf38a08bdb9",
+    "url": "https://github.com/modernecotech/EcoCollect/blob/428e18fb2c604f46f1cce2fc3e052cf38a08bdb9/twin/data/policies.json",
+    "sha256": "016f182d37639aab7ae2ddc53915af6006a643270250a9dc50c924f785253687",
+    "coverage_and_terms": "Karrada reference truck, pricing and crew assumptions transferred to a city-level scenario."
+  },
+  "hosting-country.json": {
+    "revision": "be269b1fa57efda4135e6ad9d049f95e60f19944",
+    "url": "https://github.com/modernecotech/OpenSourceDataCentre/blob/be269b1fa57efda4135e6ad9d049f95e60f19944/data/country-profiles/iraq-example.json",
+    "sha256": "12007c20213d0370fd8292744291fa9154d96eef5fa20dc648ce319e03c9f18e",
+    "coverage_and_terms": "Illustrative Iraq electricity price USD/kWh."
+  },
+  "hosting-site.json": {
+    "revision": "be269b1fa57efda4135e6ad9d049f95e60f19944",
+    "url": "https://github.com/modernecotech/OpenSourceDataCentre/blob/be269b1fa57efda4135e6ad9d049f95e60f19944/examples/site-profile.json",
+    "sha256": "5f0225750d3cd50ed6833c69f5acd2db9ec69c0140eeb474cf80a5a15155251e",
+    "coverage_and_terms": "Transferred generic design PUE, battery duration; source models a Kenyan site."
+  },
+  "civic.rs": {
+    "revision": "08da49e359a4727bd6c7d579af712d9f04c96ee0",
+    "url": "https://github.com/modernecotech/cylinder_seal/blob/08da49e359a4727bd6c7d579af712d9f04c96ee0/crates/cs-civic-work/src/lib.rs",
+    "sha256": "789d009f4784b6f440c6dc2c8a2dd9bf093412fb6ab04f937abbaf22c7d2a171",
+    "coverage_and_terms": "Civic-work policy prototype, weekly roster constraint."
+  },
+  "evidence-receipt-schema.json": {
+    "revision": "dab8c069b41c034ea628e950c220dcc6caef7e98",
+    "url": "https://github.com/modernecotech/platform-automation/blob/dab8c069b41c034ea628e950c220dcc6caef7e98/execution_receipts/execution-receipt-v1.schema.json",
+    "sha256": "fd958427e8eec095802a55dce1cdbb3d0fc5e5cb10c295d9fde821c2adfdfa06",
+    "coverage_and_terms": "Schema for the historical public dossier evidence receipt."
+  },
+  "dossier-receipt.json": {
+    "sha256": "44e67ee6f6c985a7dde468f16f529cb27517d56a22633fb157ab957aed5fcd5e",
+    "origin": "EcoCollect/build/accepted-case-release/execution-receipt.json",
+    "coverage_and_terms": "Prior local EcoCollect publication, with source versions identified by its receipt."
+  },
+  "district-ensemble.json": {
+    "sha256": "e1e31041eb7a6f71c37fe1df851f2f3c8b431a188d1ae5de91039dafebeadfa5",
+    "origin": "EcoCollect/build/released-baghdad-twin/scenarios.json",
+    "coverage_and_terms": "Prior local EcoCollect publication, with source versions identified by its receipt."
+  },
+  "district-receipt.json": {
+    "sha256": "c12877d24fbff96065d5f740be3733beec3530faf82cabbec0975d13073417cb",
+    "origin": "EcoCollect/build/released-baghdad-twin/run-receipt.json",
+    "coverage_and_terms": "Prior local EcoCollect publication, with source versions identified by its receipt."
+  },
+  "baghdad-roads.geojson": {
+    "attribution": [
+      {
+        "license": "ODbL Produced Work",
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "license": "Public domain",
+        "name": "Natural Earth",
+        "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+      },
+      {
+        "license": "Basemap compilation; source attribution retained",
+        "name": "Protomaps",
+        "url": "https://protomaps.com"
+      }
+    ],
+    "feature_count": 282,
+    "kind": "roads",
+    "path": "baghdad-roads.geojson",
+    "sha256": "a98b3c06ddd1ff519b1ada49098256096a7e372fb94e551a6985cb37b566133d",
+    "source_build": "20261024",
+    "source_path": "cities/catalogue/west-asia/Iraq/Baghdad/map-context.json.gz",
+    "status": "observed",
+    "use": "Generalised mapped context. Verify access, restrictions and conditions with local operators.",
+    "coverage_and_terms": "Generalised geographic context. Snapshot copied from EcoCollect accepted case. See listed upstream attributions."
+  },
+  "baghdad-water.geojson": {
+    "attribution": [
+      {
+        "license": "ODbL Produced Work",
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "license": "Public domain",
+        "name": "Natural Earth",
+        "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+      },
+      {
+        "license": "Basemap compilation; source attribution retained",
+        "name": "Protomaps",
+        "url": "https://protomaps.com"
+      }
+    ],
+    "feature_count": 134,
+    "kind": "water",
+    "path": "baghdad-water.geojson",
+    "sha256": "8e53fc2732066c962bd5b830883552dc11d55df0f14b5bb12fa442c3c0aceaa2",
+    "source_build": "20261024",
+    "source_path": "cities/catalogue/west-asia/Iraq/Baghdad/map-context.json.gz",
+    "status": "observed",
+    "use": "Generalised mapped context. Verify access, restrictions and conditions with local operators.",
+    "coverage_and_terms": "Generalised geographic context. Snapshot copied from EcoCollect accepted case. See listed upstream attributions."
+  }
+}

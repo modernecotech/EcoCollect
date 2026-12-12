@@ -54,6 +54,12 @@ jobs:
           "$RUNNER_TEMP/twin-env/bin/pip" install -r twin/requirements.txt
           "$RUNNER_TEMP/twin-env/bin/python" -m unittest discover -s twin -v
           "$RUNNER_TEMP/twin-env/bin/python" twin/run.py build/baghdad-twin
+      - name: Verify and replay the Baghdad and Kisumu study
+        run: |
+          study=studies/city-twins-r2
+          python3 -B "$study/verify.py"
+          python3 -B "$study/run.py" --out "$RUNNER_TEMP/city-twins-r2"
+          cmp "$study/results/comparison.json" "$RUNNER_TEMP/city-twins-r2/comparison.json"
       - name: Retain the simulated dashboard, ledger and run receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

@@ -1,0 +1,88 @@
+[
+  {
+    "city": "baghdad",
+    "classification": "simulated single-shift comparison",
+    "solver_version": "9.15.6755",
+    "status": "OPTIMAL",
+    "date": "2027-07-17",
+    "available_trucks": 4,
+    "queued_and_assumed_new_kg": [
+      117636,
+      49213,
+      63220
+    ],
+    "site_limit_kg": [
+      81000,
+      20993
+    ],
+    "reference_kg": 69000,
+    "optimized_kg": 73600,
+    "served_difference_kg": 4600,
+    "allocations": [
+      {
+        "origin": "الكرادة",
+        "site": "النضال",
+        "trucks": 1,
+        "trips": 4,
+        "kg": 18400,
+        "minutes_per_round_trip": 117
+      },
+      {
+        "origin": "حي الوحدة",
+        "site": "النضال",
+        "trucks": 3,
+        "trips": 12,
+        "kg": 55200,
+        "minutes_per_round_trip": 107
+      }
+    ],
+    "scope": "Starting queue after the closure plus an approximate next-day formal inflow. One lane per truck for this shift; equal assumptions for both allocations. No change to the published annual cash or material accounts."
+  },
+  {
+    "city": "kisumu",
+    "classification": "simulated single-shift comparison",
+    "solver_version": "9.15.6755",
+    "status": "OPTIMAL",
+    "date": "2027-07-17",
+    "available_trucks": 4,
+    "queued_and_assumed_new_kg": [
+      50094,
+      10742,
+      41966
+    ],
+    "site_limit_kg": [
+      70000,
+      18096
+    ],
+    "reference_kg": 52142,
+    "optimized_kg": 55200,
+    "served_difference_kg": 3058,
+    "allocations": [
+      {
+        "origin": "Nyalenda A",
+        "site": "Kondele",
+        "trucks": 1,
+        "trips": 3,
+        "kg": 13800,
+        "minutes_per_round_trip": 150
+      },
+      {
+        "origin": "Milimani",
+        "site": "Kondele",
+        "trucks": 2,
+        "trips": 6,
+        "kg": 27600,
+        "minutes_per_round_trip": 130
+      },
+      {
+        "origin": "Milimani",
+        "site": "Kisumu",
+        "trucks": 1,
+        "trips": 3,
+        "kg": 13800,
+        "minutes_per_round_trip": 103
+      }
+    ],
+    "scope": "Starting queue after the closure plus an approximate next-day formal inflow. One lane per truck for this shift; equal assumptions for both allocations. No change to the published annual cash or material accounts."
+  }
+]

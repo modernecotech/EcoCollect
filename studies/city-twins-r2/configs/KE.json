@@ -1,0 +1,23 @@
+{
+  "currency": "KES",
+  "price_year": 2026,
+  "quote_lcu_per_usd": 130,
+  "wage_lcu_h": 220,
+  "equipment_import_share": 0.45,
+  "annual_interest": 0.09,
+  "example_scenario_tax_rate": 0.08,
+  "income_month_lcu": [
+    13000,
+    36000,
+    95000
+  ],
+  "electricity_lcu_kwh": 18.2,
+  "diesel_lcu_l": 160,
+  "fee_month_lcu": [
+    100,
+    300,
+    500
+  ],
+  "budget_lcu_y": 48000000,
+  "scope": "Assumed constant scenario prices and finance parameters. Kenya household fees span the 2023 county report. Exchange, income, tax, credit and wage figures are illustrative."
+}

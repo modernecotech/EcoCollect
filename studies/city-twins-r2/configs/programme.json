@@ -1,0 +1,126 @@
+{
+  "year": 2027,
+  "seed": 417,
+  "materials": [
+    "organic",
+    "dry",
+    "residual"
+  ],
+  "sources": [
+    "households",
+    "commerce",
+    "public_space"
+  ],
+  "zone_shares": [
+    0.45,
+    0.32,
+    0.23
+  ],
+  "source_shares": [
+    0.65,
+    0.27,
+    0.08
+  ],
+  "cohort_shares": [
+    0.45,
+    0.4,
+    0.15
+  ],
+  "daily_variability": 0.13,
+  "demand_factor": 1,
+  "vehicle_payload_kg": 4600,
+  "fleet": 5,
+  "travel_kmh": 22,
+  "loading_unload_h": 1.25,
+  "crew_per_vehicle": 2,
+  "fuel_l_per_km": 0.34,
+  "fuel_l_per_lift": 1.2,
+  "normal_shift_h": 8,
+  "open_wait_h": 0.25,
+  "contamination_share": 0.18,
+  "municipal_fee_lcu_per_t_usd_basis": 20,
+  "working_capital_days": 10,
+  "invoice_lag_days": 8,
+  "dispute_every": 8,
+  "retain_fraction": 0.27,
+  "appeal_days": 17,
+  "repair_h": 9,
+  "fail_prob_per_day": 0.035,
+  "shared_shop_h_day": 12,
+  "food_prevention": 0.025,
+  "repair_share_dry": 0.027,
+  "refill_share_dry": 0.012,
+  "informal_share_dry": 0.13,
+  "compost_yield": 0.72,
+  "store_capacity_m3": 8500,
+  "catchment_km2": 0.65,
+  "runoff_fraction": 0.15,
+  "environment_release_m3_day": 12,
+  "agriculture_demand_m3_day": 29,
+  "wash_m3_t": 0.5,
+  "treat_capacity_m3_day": 18,
+  "treat_yield": 0.78,
+  "reuse_share": 0.65,
+  "treated_kwh_m3": 0.65,
+  "backup_hours": 4,
+  "ityear_hours": 8760,
+  "options": {
+    "current": {
+      "trucks_added": 0,
+      "upgrade": false,
+      "capex_usd": 0,
+      "capture_dry": 0.23,
+      "capture_organic": 0.03
+    },
+    "rehabilitate": {
+      "trucks_added": 0,
+      "upgrade": true,
+      "capex_usd": 38000,
+      "capture_dry": 0.41,
+      "capture_organic": 0.14
+    },
+    "expand": {
+      "trucks_added": 2,
+      "upgrade": true,
+      "capex_usd": 155000,
+      "capture_dry": 0.55,
+      "capture_organic": 0.23
+    }
+  },
+  "stress": {
+    "normal": {
+      "closure_days": 0,
+      "outage_days": 0,
+      "funding": 1,
+      "repair_scale": 1
+    },
+    "disrupted": {
+      "closure_days": 7,
+      "outage_days": 2,
+      "funding": 0.78,
+      "repair_scale": 1.3
+    }
+  },
+  "sort_labor_hours_t": 0.16,
+  "processing_usd_t": 7,
+  "secondary_open_hour": 9,
+  "secondary_close_hour": 15,
+  "shift_start_hour": 7,
+  "diesel_kg_co2_l": 2.6971966545766954,
+  "merchant_sale_usd_unit": 0.34,
+  "merchant_goods_usd_unit": 0.23,
+  "merchant_handling_h_unit": 0.012,
+  "merchant_rent_usd_day": 9,
+  "merchant_space_m2": 16,
+  "crew_income_shares": [
+    0.6,
+    0.34,
+    0.06
+  ],
+  "informal_income_shares": [
+    0.82,
+    0.17,
+    0.01
+  ],
+  "alternative_earnings_share": 0.45
+}

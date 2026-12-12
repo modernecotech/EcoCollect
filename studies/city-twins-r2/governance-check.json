@@ -1,0 +1,224 @@
+{
+  "EcoCollect": {
+    "sha": "428e18fb2c604f46f1cce2fc3e052cf38a08bdb9",
+    "protected": true,
+    "required_rules": [
+      {
+        "type": "deletion",
+        "parameters": null
+      },
+      {
+        "type": "non_fast_forward",
+        "parameters": null
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "baghdad",
+              "integration_id": 15368
+            },
+            {
+              "context": "Baghdad API and recovery",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "runs": [
+      {
+        "name": "CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/EcoCollect/actions/runs/48880744728"
+      },
+      {
+        "name": "CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/EcoCollect/actions/runs/48880389736"
+      }
+    ],
+    "links": "https://github.com/modernecotech/EcoCollect/actions"
+  },
+  "cylinder_seal": {
+    "sha": "08da49e359a4727bd6c7d579af712d9f04c96ee0",
+    "protected": true,
+    "required_rules": [
+      {
+        "type": "deletion",
+        "parameters": null
+      },
+      {
+        "type": "non_fast_forward",
+        "parameters": null
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "civic-work-and-analytics",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "runs": [
+      {
+        "name": "CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/cylinder_seal/actions/runs/48880647697"
+      },
+      {
+        "name": "CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/cylinder_seal/actions/runs/48880496966"
+      }
+    ],
+    "links": "https://github.com/modernecotech/cylinder_seal/actions"
+  },
+  "OpenSourceDataCentre": {
+    "sha": "be269b1fa57efda4135e6ad9d049f95e60f19944",
+    "protected": true,
+    "required_rules": [
+      {
+        "type": "deletion",
+        "parameters": null
+      },
+      {
+        "type": "non_fast_forward",
+        "parameters": null
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "Assurance Evidence Bundle",
+              "integration_id": 15368
+            },
+            {
+              "context": "Dependency Vulnerability Audit",
+              "integration_id": 15368
+            },
+            {
+              "context": "Baghdad API and recovery",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "runs": [
+      {
+        "name": "CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/OpenSourceDataCentre/actions/runs/48880943269"
+      },
+      {
+        "name": "CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/OpenSourceDataCentre/actions/runs/48880501510"
+      }
+    ],
+    "links": "https://github.com/modernecotech/OpenSourceDataCentre/actions"
+  },
+  "OpenSourceRail": {
+    "sha": "b09c4baba5da2f2bd29751f7176107cfa57427a6",
+    "protected": true,
+    "required_rules": [
+      {
+        "type": "deletion",
+        "parameters": null
+      },
+      {
+        "type": "non_fast_forward",
+        "parameters": null
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "live-coherence",
+              "integration_id": 15368
+            },
+            {
+              "context": "report",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "runs": [
+      {
+        "name": "Standards evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/OpenSourceRail/actions/runs/48880826297"
+      },
+      {
+        "name": "Live specifications and publications",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/OpenSourceRail/actions/runs/48880826409"
+      },
+      {
+        "name": "v0.7 development fast checks",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/OpenSourceRail/actions/runs/48880826316"
+      },
+      {
+        "name": "Live specifications and publications",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/OpenSourceRail/actions/runs/48880536774"
+      },
+      {
+        "name": "Standards evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/OpenSourceRail/actions/runs/48880536652"
+      }
+    ],
+    "links": "https://github.com/modernecotech/OpenSourceRail/actions"
+  },
+  "platform-automation": {
+    "sha": "dab8c069b41c034ea628e950c220dcc6caef7e98",
+    "protected": false,
+    "required_rules": [],
+    "runs": [
+      {
+        "name": "Receipt compatibility",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/platform-automation/actions/runs/48862651463"
+      },
+      {
+        "name": "Receipt compatibility",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/modernecotech/platform-automation/actions/runs/48862651001"
+      }
+    ],
+    "links": "https://github.com/modernecotech/platform-automation/actions"
+  }
+}

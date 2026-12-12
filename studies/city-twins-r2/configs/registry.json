@@ -1,0 +1,36 @@
+{
+  "schema": "city-study.identifiers/1",
+  "identifiers": {
+    "city": "ISO country configuration + city slug",
+    "study": "city, option and stress",
+    "origin": "city / mapped label under origin list",
+    "asset": "city / simulated vehicle / ordinal",
+    "organization": "city / scenario ledger account",
+    "facility": "city / scenario receiver / label",
+    "invoice": "city-option-stress-day",
+    "transfer": "invoice ID, settlement day and currency minor units",
+    "rail_station": "OpenSourceRail stable site ID",
+    "factory_package": "sector, specification revision and priority",
+    "scientific_release": "sha256 of sources, configuration, code and canonical outputs"
+  },
+  "statuses": [
+    "proposed",
+    "authorised in scenario",
+    "scheduled",
+    "delivered",
+    "disputed",
+    "accepted",
+    "payment pending",
+    "partly settled",
+    "settled"
+  ],
+  "evidence_classes": [
+    "reported observation",
+    "source planning result",
+    "transferred parameter",
+    "assumption",
+    "simulated outcome",
+    "withheld comparison"
+  ],
+  "privacy": "The release contains aggregate public data and fictitious economic transactions. No participant-level case records are required."
+}

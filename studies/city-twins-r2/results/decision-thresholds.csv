@@ -1,0 +1,17 @@
+city,stress,currency,from_lcu_per_tonne_day,until_lcu_per_tonne_day,preferred_inside_interval,score_at_sample,sample_value,metric
+baghdad,disrupted,IQD,0.0,5614.716681304432,current,4541458335.106923,2807.358340652216,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+baghdad,disrupted,IQD,5614.716681304432,9024.92983382332,rehabilitate,4914684143.24985,7319.823257563876,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+baghdad,disrupted,IQD,9024.92983382332,27034.806116712898,rehabilitate,5298234965.468498,18029.86797526811,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+baghdad,disrupted,IQD,27034.806116712898,,expand,6203011004.55857,54069.612233425796,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+baghdad,normal,IQD,0.0,120725.78358805251,current,4832830780.7516575,60362.891794026255,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+baghdad,normal,IQD,120725.78358805251,139977.10710325206,current,5532606898.950153,130351.44534565229,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+baghdad,normal,IQD,139977.10710325206,163790.12775688808,expand,5679069437.453299,151883.61743007007,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+baghdad,normal,IQD,163790.12775688808,,expand,6420147656.488502,327580.25551377615,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+kisumu,disrupted,KES,0.0,2461.447758686304,current,374797520.9135892,1230.723879343152,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+kisumu,disrupted,KES,2461.447758686304,4024.2382944738156,rehabilitate,410201529.80993277,3242.84302658006,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+kisumu,disrupted,KES,4024.2382944738156,10310.268510911974,rehabilitate,443395165.21043944,7167.253402692895,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+kisumu,disrupted,KES,10310.268510911974,,expand,518895306.6539594,20620.537021823948,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+kisumu,normal,KES,0.0,36118.281561723314,current,376863828.32591677,18059.140780861657,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+kisumu,normal,KES,36118.281561723314,53214.74234929789,current,422332892.7769854,44666.51195551061,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+kisumu,normal,KES,53214.74234929789,104944.97814177681,expand,444657944.6057853,79079.86024553735,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
+kisumu,normal,KES,104944.97814177681,,expand,483686200.92921656,209889.95628355362,20-year discounted ordinary-budget cash plus stated value of repeated annual queue burden
