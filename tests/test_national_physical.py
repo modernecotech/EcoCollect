@@ -42,3 +42,33 @@ class Resources(unittest.TestCase):
         self.assertAlmostEqual(r["discharge_gwh"], r["charge_gwh"] * 0.75)
         self.assertAlmostEqual(r["water_residual"], 0)
         self.assertAlmostEqual(r["energy_residual"], 0)
+
+    def test_priority_dispatch_and_zero_supply(self):
+        from national.physical import allocate
+        r = dict(load_gwh=100, rail_gwh=1, host_gwh=1, served_gwh=60)
+        loads = dict(water=2, repair=2, digital=2)
+        a = allocate(T, r, loads, 5)
+        self.assertGreater(a["water"], a["repair"])
+        self.assertGreater(a["repair"], a["computing"])
+        self.assertGreater(a["computing"], a["digital"])
+        self.assertAlmostEqual(a["allocated_gwh"]+a["ordinary"]*(100-a["essential_gwh"]),60)
+        self.assertEqual(allocate(T, r | {"served_gwh":0}, loads, 1)["computing"],0)
+
+    def test_only_matched_resin_substitutes(self):
+        from national.physical import recovery
+        self.assertEqual(recovery(T,"mixed",80,1,50,1)["substitute_t"],0)
+        self.assertEqual(recovery(T,"pet",80,1,50,0)["substitute_t"],0)
+        b = recovery(T,"pet",80,0.4,5,1)
+        self.assertEqual(b["substitute_t"],5)
+        self.assertEqual(b["reject_t"],75)
+        self.assertGreater(b["cost_m"],0)
+        self.assertGreater(b["wash_mm3"],0)
+
+    def test_extended_schedule_and_qualified_storage(self):
+        import csv
+        from national.extend_city import extension
+        with (Path(__file__).resolve().parents[1] / "national/city-tail.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(rows,[{k:str(v) for k,v in r.items()} for r in extension()])
+        self.assertAlmostEqual(float(rows[0]["integrated_public_cash_usd"]),498660465.0646603)
+        self.assertEqual(recipe(T, {"id":"battery"}, "least cost", 0, 1)["path"],"LFP service")
