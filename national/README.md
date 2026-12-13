@@ -1,5 +1,7 @@
 # National resources
 
+[Understand Iraq today → choose a future → change a development plan → see who benefits and what it consumes → inspect the evidence.](https://github.com/modernecotech/cylinder_seal/tree/main/national/transition)
+
 [The Iraqi national comparison](https://github.com/modernecotech/cylinder_seal/tree/main/national) uses EcoCollect's [equations](physical.py) and [assumed technology profile](technology.json) to test electricity, water, cooling, storage and materials over 2027–2051. Cylinder Seal handles investment, payment, employment and household accounts. See [upkeep and renewal](https://github.com/modernecotech/cylinder_seal/tree/main/national/upkeep) and [paired portfolios sharing a budget](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy).
 
 ## How shortages affect computing
@@ -52,3 +54,14 @@ To regenerate only the five extension rows, run `python3 -B national/extend_city
 The [habitat account](habitat.py) carries mature, newly treated and degraded hectares between seasons. Start with 60 healthy hectares on a 100 ha site. At 10% loss, 54 survive. Even a crew able to treat 90 hectares can start only 46. With half establishing and no further losses, next season opens up to 77 healthy hectares. The [test](../tests/test_habitat.py) checks this lag and the site boundary.
 
 [Cylinder Seal’s society comparison](https://github.com/modernecotech/cylinder_seal/tree/main/national/society) supplies funded work, available hours, drought pressure and establishment assumptions. These are illustrative equivalent hectares. Interpreting them as changes to an actual Iraqi marsh would require mapped extent, field observations, water quality and a local succession model.
+
+## What do local shade and cell orders require?
+
+The [process model](materials.py) returns requirements for one unit of annual service capacity. Cylinder Seal multiplies them by actual domestic orders, charges electricity at the current tariff and reserves water, feedstock and operating funds during procurement. All values here are editable simulation assumptions. No field survey established these yields or tonnages.
+
+- One shade order targets 3,500 million comfortable square-metre hours annually. At 1,000 usable hours and 310 g/m², 1,085 tonnes of coated fabric contain 90% fibre. PET qualification and weaving yield 76% and 92%. Dust reduces effective service and the fraction recovered at retirement.
+- One storage order targets 135 million useful kWh annually. At 300 cycles, 450 MWh of cells require 5,400 tonnes of finished product. The final production yield is 92%. The dry input mix includes 11% sodium compound and 12% carbon. Assumed yields of useful solids are 77% for salt conversion, 19% for agricultural residues or 55% for refinery carbon. The national buyer requires separate qualification of each chosen precursor and the finished system.
+- Other dry inputs, wages and plant costs sit in the equipment bid. Incremental purchases and treatment of dry rejects add to it. Annual feed limits represent assumed accessible supply after competing uses. Process withdrawals and electricity scale with gross throughput. Rejects include removed mass and losses. Detailed effluent chemistry, emissions and discharge capacity remain unknown.
+- Retirement splits finished mass into potential secondary material and residual losses. The buyer prepays disposal at the time of purchase. No recovered material earns cash or offsets purchases without a separately evidenced buyer. A retired unit processed this way cannot also serve as a refurbishment core.
+
+Run `python3 -B -m unittest discover -s tests -p test_materials.py` from the EcoCollect root to check mass conservation, alternative inputs, supply limits and weathering. See the [national qualification experiment](https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/INNOVATION.md) for how trials, prices and competing technologies affect orders.
